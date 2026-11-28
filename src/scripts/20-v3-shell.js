@@ -89,7 +89,9 @@ function dockSync() {
   var dk = document.querySelector('nav.v3dock .dk'); if (!dk) return;
   var pill = dk.querySelector('.dkp'), on = dk.querySelector('button[aria-pressed="true"]:not([hidden])');
   if (!on || !dk.offsetWidth) { pill.style.opacity = '0'; return; }
-  pill.style.opacity = '1'; pill.style.width = on.offsetWidth + 'px'; pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+  pill.style.opacity = '1';
+  if (getComputedStyle(dk).flexDirection === 'column') { pill.style.width = ''; pill.style.height = on.offsetHeight + 'px'; pill.style.transform = 'translateY(' + on.offsetTop + 'px)'; }
+  else { pill.style.height = ''; pill.style.width = on.offsetWidth + 'px'; pill.style.transform = 'translateX(' + on.offsetLeft + 'px)'; }
 }
 function tab(v) {
   if (GUEST && (v === 'friends' || v === 'rewards')) { openJoin(); return; }

@@ -148,6 +148,11 @@ async def main():
         pg, errs = await page(b, 1440, 900)
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.wait_for_timeout(3600)
         check(await pg.evaluate("getComputedStyle(document.querySelector('#auth .v3au')).display==='grid'"), 'two-column hero on desktop')
+        await signup(pg)
+        check(await pg.evaluate("getComputedStyle(document.querySelector('nav.v3dock .dk')).flexDirection==='column' && document.querySelector('nav.v3dock').getBoundingClientRect().left<40"), 'desktop app has the sidebar')
+        check(await pg.evaluate("getComputedStyle($('hmA')).display==='grid'"), 'desktop Home is two columns')
+        await pg.evaluate("goFriend('soft_harbor')"); await pg.wait_for_timeout(600)
+        check(await pg.evaluate("document.querySelectorAll('#fBody .dsplit>.dcol').length===2"), 'desktop friend page is two columns')
         await shot(pg, 'desktop_landing')
         check(not errs, 'no page errors on desktop ' + '; '.join(errs)); await pg.close()
 
