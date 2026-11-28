@@ -247,6 +247,7 @@ const DESIGNS = {
   ny: { shape: 'burst', rim: 'chrome', dial: 'red', pat: 'sun', emb: [{ k: 'text', t: '27', s: .8 }], slime: { top: .45, drips: [[-.48, .22], [-.24, .36], [.02, .2, .8], [.24, .48, 1.1], [.48, .24]], blobs: [[-.95, .78, .06], [.98, .66, .05], [1.08, .15, .04], [-1.02, .1, .035]] } },
   val: { shape: 'heart', rim: 'chrome', dial: 'red', pat: 'rings', emb: [{ k: 'text', t: '14', s: .66, y: -.08 }], slime: { top: .4, drips: [[-.62, .2], [-.4, .34], [-.18, .18, .8], [.2, .24, .85], [.42, .44, 1.1], [.64, .18]], bottom: [[0, .24]] } },
   pduel: { shape: 'circle', rim: 'chrome', dial: 'split', pat: 'sun', emb: [{ k: 'swords', s: .78, y: .12 }, { k: 'plate', y: -.4 }], slime: { top: .45, drips: [[-.55, .2], [-.32, .3], [.25, .36, 1.1], [.5, .2]], bottom: [[.2, .2]] } },
+  ev: { shape: 'burst', rim: 'black', dial: 'red', pat: 'sun', emb: [{ k: 'text', t: '@wk', s: .17, y: .44 }, { k: 'plate', y: -.04, w: 1.34 }, { k: 'gem', y: 1 }], slime: { top: .45, drips: [[-.48, .22], [-.24, .36], [.02, .2, .8], [.24, .48, 1.1], [.48, .24]] } },
   pcrew: { shape: 'capsule', rim: 'chrome', dial: 'ink', pat: 'rings', fill: -.3, emb: [{ k: 'text', t: '@wk', s: .2, y: .3 }, { k: 'plate', y: .02, w: 1 }], slime: { top: .5, drips: [[-.3, .16], [-.1, .26, 1.05], [.3, .2]] } }
 };
 

@@ -14,6 +14,7 @@
     ['What is a crew tank?', 'One shared tank for up to 30 people. The creator picks a name, a goal in loads, sessions or minutes, and an optional deadline. Only the creator adds or removes members. Fill it and everyone gets a trophy with its name. You can be in up to 3 at a time.'],
     ['Does one session count everywhere?', 'Yes. A session counts in every duel and every crew tank you are in at that moment.'],
     ['Where are my notifications?', 'Tap the bell at the top. Invites and requests that need your answer are at the top, then updates and what your friends are up to.'],
+    ['What are surprise events?', 'Up to twice a month a surprise event goes live for one day, right at the top of Home. Meet its rule while it is live to get a secret 3D award or a liquid colour you cannot get any other way.'],
     ['What is the Locker?', 'Liquid colours, splashes, sounds and titles. They unlock as you log, win duels and fill tanks. Nothing to buy. Open Rewards, then Locker.'],
     ['Who can see my stats?', 'Only you, unless you pick My friends under Privacy. Then your accepted friends see your numbers.'],
     ['I forgot my password', 'Log out, tap Log in, then Forgot password. A reset link arrives by email.'],

@@ -2162,6 +2162,42 @@ html[data-theme] #auth .v4ld .autry{color:#d6d6e0;font:700 16px "Barlow Condense
 @keyframes hflip{0%{transform:rotateY(180deg) scale(.5);opacity:0}40%{opacity:1}100%{transform:rotateY(0) scale(1)}}
 @keyframes hshim{50%{filter:hue-rotate(60deg)}}
 .hk{margin:6px 0 0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+/* ===================== surprise event: glow card at the top of Home ===================== */
+@property --evang{syntax:'<angle>';inherits:false;initial-value:0deg}
+#evTop[hidden]{display:none!important}
+#evTop{align-self:stretch;width:100%;box-sizing:border-box}
+.evm{position:relative;margin:0 0 18px;border-radius:24px;padding:1.5px;--evang:0deg;background:conic-gradient(from var(--evang),#ff2d55,#5b0a1e 25%,#ffffff 40%,#5b0a1e 55%,#ff2d55 75%,#5b0a1e 90%,#ff2d55);box-shadow:0 0 0 1px rgba(255,45,85,.25),0 18px 50px -14px rgba(225,29,72,.75),0 0 70px -20px rgba(255,45,85,.8);animation:evspin 6s linear infinite;text-align:left}
+@keyframes evspin{to{--evang:360deg}}
+@media (prefers-reduced-motion:reduce){.evm{animation:none}}
+.evm.done{background:linear-gradient(160deg,rgba(255,255,255,.7),#5b0a1e 40%,#ff2d55);animation:none;box-shadow:0 14px 40px -16px rgba(225,29,72,.6)}
+.evm>.in{border-radius:23px;background:radial-gradient(120% 90% at 0% 0%,#3d0b1a,#16070c 55%,#0b0b0f);padding:16px;position:relative;overflow:hidden}
+.evm .top{display:flex;align-items:center;gap:8px}
+.evm .live{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:linear-gradient(180deg,#ff2d55,#c8103a);font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#fff;box-shadow:0 0 18px rgba(255,45,85,.7)}
+.evm .live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:ldpulse 1.6s ease-in-out infinite}
+.evm.done .live{background:linear-gradient(180deg,#3a3a46,#1c1c23);box-shadow:none}
+.evm.done .live i{display:none}
+.evm .k{font:800 11.5px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ff8aa2}
+.evm .cd{margin-left:auto;font:400 22px/1 "Bebas Neue",sans-serif;color:#fff;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+html[data-theme] .evm .row{display:flex;gap:14px;align-items:center;width:100%;margin:12px 0 0;padding:0;border:0;background:none;box-shadow:none;color:inherit;text-align:left;min-height:0;height:auto;cursor:pointer;font:inherit;white-space:normal}
+.evm .rw{flex:none;width:96px;height:96px;border-radius:20px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle at 50% 40%,rgba(255,45,85,.35),transparent 70%),#0c0c10;border:1px solid rgba(255,255,255,.12)}
+.evm .rw .awi{width:92px;height:92px;display:flex;align-items:center;justify-content:center}
+.evm .rw .awi img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.8))}
+.evm:not(.done) .rw .awi img{filter:brightness(.42) saturate(.2) drop-shadow(0 8px 12px rgba(0,0,0,.8))}
+.evm .rw .evq{position:absolute;font:400 46px/1 "Bebas Neue",sans-serif;color:#fff;text-shadow:0 0 18px rgba(255,45,85,.9),0 2px 6px #000;pointer-events:none}
+.evm .rw .evtk{line-height:0}
+.evm .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.evm .nm{font:400 32px/.95 "Bebas Neue",sans-serif;color:#fff;letter-spacing:.02em}
+.evm .rule{font:600 15px/1.3 "Barlow Condensed",sans-serif;color:#d6d6e0;margin-top:4px}
+.evm .rwd{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;border-radius:10px;font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2)}
+.evm .rwd b{color:#ff8aa2}
+/* trophy wall: the unrevealed secret award */
+.awt[data-aw="ev:secret"]{position:relative;border-style:dashed!important;border-color:rgba(255,77,109,.45)!important}
+.awt[data-aw="ev:secret"] .awi img{filter:brightness(.4) saturate(0)}
+.awt[data-aw="ev:secret"] .awi::after{content:"?";position:absolute;left:0;right:0;top:20%;text-align:center;font:400 48px/1 "Bebas Neue",sans-serif;color:#fff;text-shadow:0 0 18px rgba(255,45,85,.9)}
+.awt[data-aw="ev:secret"] .awi{position:relative}
+.awt[data-aw="ev:secret"]>span:last-child{color:#ff8aa2!important}
+/* locker: event-only items */
+.lkpc.ev{font:800 11px "Barlow Condensed",sans-serif!important;letter-spacing:.14em;color:#ff8aa2!important;padding:4px 8px;border:1px solid rgba(255,77,109,.45);border-radius:8px}
 /* ===== level pour ===== */
 #pour{position:fixed;inset:0;z-index:99;pointer-events:auto;overflow:hidden}
 #pour[hidden]{display:none}
@@ -2494,7 +2530,6 @@ html.nofx .livedot{animation:none}
 
 <div id="todayBox">
 <section class="card soft" id="crewHome" hidden></section>
-<section class="card evc" id="evCard" hidden></section>
 <section class="card b" id="dchCard">
 <h2 id="dchH" role="button" tabindex="0" aria-expanded="false">Today's challenge</h2>
 <p class="dsum" id="dchSum"></p>
@@ -4861,120 +4896,7 @@ document.addEventListener('visibilitychange', function () {
 });
 (function () { var rs = renderSettings; renderSettings = function () { rs.apply(this, arguments); renderPin(); }; })();
 
-/* ===== surprise events ===== */
-var EVENTS = [
-  {id: 'rush', n: 'Slime Rush', d: 'Every session pays extra.', r: 25, max: 2, w: 3},
-  {id: 'happy', n: 'Happy Hour', d: 'One session, big bonus. Be quick.', r: 45, max: 1, w: 1},
-  {id: 'perfect', n: 'Perfect Pour', d: 'Rate a session 8 or higher.', r: 40, max: 2, w: 'day', c: function (x) { return x.rate >= 8; }},
-  {id: 'slow', n: 'Slow Drip', d: 'A session of 20 minutes or more.', r: 45, max: 1, w: 'day', c: function (x) { return x.dur >= 20; }},
-  {id: 'quick', n: 'Quick Splash', d: 'A session under 6 minutes.', r: 30, max: 2, w: 4, c: function (x) { return x.dur < 6; }},
-  {id: 'midnight', n: 'Midnight Ooze', d: 'Late sessions only.', r: 50, max: 1, w: [21, 24]},
-  {id: 'dew', n: 'Morning Dew', d: 'Start the day wet.', r: 35, max: 1, w: [6, 11]},
-  {id: 'lunch', n: 'Lunch Break', d: 'A midday session pays extra.', r: 35, max: 1, w: [12, 14]},
-  {id: 'afterwork', n: 'After Work', d: 'Unwind and get paid for it.', r: 35, max: 1, w: [17, 20]},
-  {id: 'release', n: 'Full Release', d: 'A session that ends in a release.', r: 30, max: 2, w: 'day', c: function (x) { return x.rel; }},
-  {id: 'hold', n: 'Hold It', d: 'A session with no release.', r: 40, max: 1, w: 'day', c: function (x) { return !x.rel; }},
-  {id: 'lucky7', n: 'Lucky Seven', d: 'Rate a session exactly 7.', r: 77, max: 1, w: 'day', c: function (x) { return x.rate === 7; }},
-  {id: 'ten', n: 'Ten Out of Ten', d: 'A session you rate 10.', r: 100, max: 1, w: 'day', wt: 0.6, c: function (x) { return x.rate === 10; }},
-  {id: 'double', n: 'Double Trouble', d: 'Your second session of the day pays big.', r: 60, max: 1, w: 'day', c: function (x) { var k = dstart(x.t); return E.filter(function (e) { return dstart(e.t) === k; }).length >= 2; }},
-  {id: 'storm', n: 'Cream Storm', d: 'Small bonus on every session, up to 5.', r: 15, max: 5, w: 6},
-  {id: 'gold', n: 'Golden Drip', d: 'Rare. One session, huge bonus.', r: 120, max: 1, w: 2, wt: 0.35},
-  {id: 'haul', n: 'Long Haul', d: 'A session of 30 minutes or more.', r: 80, max: 1, w: 'day', wt: 0.6, c: function (x) { return x.dur >= 30; }},
-  {id: 'tag', n: 'Tag Team', d: 'Log a session with at least one tag.', r: 25, max: 2, w: 'day', c: function (x) { return (x.tags || []).length > 0; }},
-  {id: 'round', n: 'Round Number', d: 'A session lasting a multiple of 5 minutes.', r: 25, max: 2, w: 4, c: function (x) { return x.dur % 5 === 0; }},
-  {id: 'weekend', n: 'Weekend Flood', d: 'Every weekend session pays extra.', r: 30, max: 3, w: 'day', wk: 1},
-  {id: 'pal', n: 'Mirror Mirror', d: 'End a session at a mirror time like 12:21.', r: 111, max: 1, w: 'day', wt: 0.5, c: function (x) { var g = x.to.replace(':', ''); return g.charAt(0) === g.charAt(3) && g.charAt(1) === g.charAt(2); }},
-  {id: 'mystery', n: 'Mystery Goo', d: 'Each session pays a random 10 to 150.', r: 0, max: 2, w: 3},
-  {id: 'freeze', n: 'Ice Cream Social', d: 'A session earns a free streak freeze.', r: 0, max: 1, w: 'day', wt: 0.7},
-  {id: 'mid', n: 'Middle Ground', d: 'Rate a session 4, 5 or 6.', r: 30, max: 2, w: 'day', c: function (x) { return x.rate >= 4 && x.rate <= 6; }},
-  {id: 'early', n: 'Early Bird Squirt', d: 'A session that starts before 8:00.', r: 40, max: 1, w: [4, 8]},
-  {id: 'sync', n: 'Synchro Splash', d: 'Session at the top of the hour, ending at :00.', r: 60, max: 1, w: 'day', wt: 0.6, c: function (x) { return /:00$/.test(x.to); }}
-];
-var EVM = {}; EVENTS.forEach(function (e) { EVM[e.id] = e; });
-function evRng(seed) { var h = 1779033703 ^ seed.length; for (var i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return function () { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
-function evDay(t) {
-  var d = new Date(t); d.setHours(0, 0, 0, 0);
-  var key = ymd(d), rnd = evRng('creamer-ev-v1:' + key), out = [], wkd = d.getDay() === 0 || d.getDay() === 6, roll = rnd();
-  var cnt = roll < 0.35 ? 0 : roll < 0.8 ? 1 : 2, used = {};
-  for (var k = 0; k < cnt; k++) {
-    var pool = EVENTS.filter(function (e) { return !used[e.id] && (!e.wk || wkd); }), tw = pool.reduce(function (a, e) { return a + (e.wt || 1); }, 0), x = rnd() * tw, pick = pool[0];
-    for (var i = 0; i < pool.length; i++) { x -= pool[i].wt || 1; if (x <= 0) { pick = pool[i]; break; } }
-    used[pick.id] = 1;
-    var a, b;
-    if (pick.w === 'day') { a = 0; b = 24; }
-    else if (typeof pick.w === 'number') { a = 8 + Math.floor(rnd() * (23 - 8 - pick.w + 1)); b = a + pick.w; }
-    else { a = pick.w[0]; b = pick.w[1]; }
-    var s0 = new Date(d); s0.setHours(a); var s1 = new Date(d); s1.setHours(b);
-    if (k === 1 && pick.w === 'day' && out[0] && out[0].ev.w === 'day') continue;
-    out.push({ev: pick, key: key + ':' + pick.id, a: s0.getTime(), b: s1.getTime()});
-  }
-  return out;
-}
-function evNow(t) { t = t || Date.now(); return evDay(t).filter(function (o) { return t >= o.a && t < o.b; }); }
-function evLater(t) { t = t || Date.now(); return evDay(t).filter(function (o) { return o.a > t; }); }
-function evUsed(key) { return ((G.evlog || {})[key] || {}).n || 0; }
-function evAward(x) {
-  if (!x) return '';
-  var now = Date.now(), out = [];
-  evNow(now).forEach(function (o) {
-    var e = o.ev;
-    if (x.t < o.a || x.t > Math.min(o.b, now + 60000)) return;
-    if (evUsed(o.key) >= e.max) return;
-    if (e.c && !e.c(x)) return;
-    G.evlog = G.evlog || {};
-    var rec = G.evlog[o.key] || (G.evlog[o.key] = {id: e.id, n: 0, got: 0});
-    var gain = e.r;
-    if (e.id === 'mystery') gain = 10 + Math.floor(evRng('m' + x.id)() * 141);
-    if (e.id === 'freeze') { if ((G.fz || 0) < 3) { G.fz = (G.fz || 0) + 1; gain = 0; out.push(e.n + ': free streak freeze'); } else gain = 40; }
-    rec.n++; rec.got += gain;
-    if (gain) { G.bonus += gain; out.push(e.n + ' +' + gain + ' LDs'); }
-  });
-  if (out.length) { saveG(); }
-  return out.join(' · ');
-}
-function evRule(e) {
-  return e.id === 'mystery' ? 'Random 10–150 LDs per session, up to ' + e.max :
-    e.id === 'freeze' ? 'A free streak freeze for one session' :
-    '+' + e.r + ' LDs' + (e.max > 1 ? ' per session, up to ' + e.max : ' for one session');
-}
-function renderEvents() {
-  if (!uid) return;
-  var now = Date.now(), act = evNow(now), later = evLater(now), el = $('evCard');
-  if (!act.length && !later.length) { el.hidden = true; el.classList.remove('up'); updUp(); return; }
-  el.hidden = false;
-  G.evack = G.evack || {};
-  var h = '', fresh = act.filter(function (o) { return !G.evack[o.key] && !evUsed(o.key); });
-  el.classList.toggle('up', fresh.length > 0);
-  if (act.length) {
-    h += '<div class="evh"><span class="evlive">Live</span><span class="eyb">Surprise event' + (act.length > 1 ? 's' : '') + '</span></div>';
-    h += act.map(function (o) {
-      var e = o.ev, u = evUsed(o.key), done = u >= e.max;
-      return '<div class="evi' + (done ? ' done' : '') + '"><div class="evn">' + e.n + '</div><p class="evd">' + e.d + '</p>' +
-        '<div class="evr"><b>' + evRule(e) + '</b>' + (e.max > 1 || done ? '<span>' + Math.min(u, e.max) + ' of ' + e.max + (done ? ', all caught' : '') + '</span>' : '') + '</div>' +
-        '<div class="evt">' + (o.b - o.a >= 86400000 ? 'All day, ends' : 'Ends') + ' in <b data-evend="' + o.b + '">' + fmtGap(o.b - now) + '</b></div>' + (!done && !G.evack[o.key] && !u ? '<button type="button" class="go evack" data-k="' + o.key + '">Got it</button>' : '') + '</div>';
-    }).join('');
-  } else {
-    h += '<div class="evh"><span class="eyb">Something is brewing</span></div><div class="evi soon"><div class="evn">A surprise event is coming later today</div><p class="evd">Keep an eye on Home. It shows up here when it goes live.</p></div>';
-  }
-  el.innerHTML = h; updUp();
-}
 function updUp() { var n = document.querySelectorAll('#todayBox > .up:not([hidden])').length; $('tHome').classList.toggle('dot', n > 0); }
-$('evCard').addEventListener('click', function (e) {
-  var b = e.target.closest('.evack'); if (!b) return;
-  G.evack = G.evack || {}; G.evack[b.getAttribute('data-k')] = 1; var ks = Object.keys(G.evack); if (ks.length > 40) delete G.evack[ks[0]]; saveG(); renderEvents();
-});
-function evTick() {
-  if (!uid) return;
-  var now = Date.now(), act = evNow(now), key = act.map(function (o) { return o.key; }).join(',');
-  if (key !== (evTick.k || '')) { evTick.k = key; renderEvents(); }
-  else Array.prototype.forEach.call(document.querySelectorAll('[data-evend]'), function (b) { b.textContent = fmtGap(+b.getAttribute('data-evend') - now); });
-  G.evseen = G.evseen || {};
-  act.forEach(function (o) {
-    if (G.evseen[o.key]) return;
-    G.evseen[o.key] = 1; var ks = Object.keys(G.evseen); if (ks.length > 40) delete G.evseen[ks[0]]; saveG();
-    notify({id: 'ev:' + o.key, title: 'Surprise event: ' + o.ev.n, text: o.ev.d + ' ' + evRule(o.ev) + '.', go: function () { goTab('home'); }});
-  });
-}
 
 /* ===== crew tank ===== */
 var CREW = CREW || null, crewAt = crewAt || 0, crewMsg = crewMsg || '';
@@ -5484,6 +5406,7 @@ function awItems() {
   });
   paList('d').forEach(function (p) { var nm = nickOf(p.n) || p.n.charAt(0).toUpperCase() + p.n.slice(1); out.push({key: 'pa:' + p.key, id: 'pd', des: 'pduel', name: nm, n: 'Beat ' + nm, d: 'Duel win against @' + p.n + '.', sub: awShort(p.t), on: true, stack: p.c, p: p}); });
   paList('c').forEach(function (p) { out.push({key: 'pa:' + p.key, id: 'pc', des: 'pcrew', name: p.n, wk: 'WK ' + wkNo(p.t), n: p.n, d: 'Filled the crew tank.', sub: 'Week ' + wkNo(p.t), on: true, stack: p.c, p: p}); });
+  evAwards().forEach(function (x) { out.push(x); });
   return out;
 }
 function awItem(key) { return awItems().filter(function (x) { return x.key === key; })[0]; }
@@ -5500,7 +5423,7 @@ function awCase() {
   var ms = L.filter(function (x) { return x.b && !x.lim; }).sort(function (a, b) { return (b.on ? 1 : 0) - (a.on ? 1 : 0); });
   return '<div class="awhd"><b>' + got + '</b><span>' + (got === 1 ? 'award' : 'awards') + ' earned</span></div>' +
     sec('Limited edition', L.filter(function (x) { return x.lim; })) + sec('Milestones', ms) +
-    sec('Duel wins', L.filter(function (x) { return x.id === 'pd'; })) + sec('Crew tanks', L.filter(function (x) { return x.id === 'pc'; })) +
+    sec('Duel wins', L.filter(function (x) { return x.id === 'pd'; })) + sec('Crew tanks', L.filter(function (x) { return x.id === 'pc'; })) + sec('Secret awards', L.filter(function (x) { return x.id === 'ev' || x.id === 'evq'; })) +
     (paList('d').length + paList('c').length ? '' : '<p class="note" style="margin-top:14px">Every duel you win and every crew tank you fill adds its own award here, with their name on it.</p>');
 }
 function awThumbs() {
@@ -5520,6 +5443,7 @@ function awThumbs() {
 function awStats(x) {
   var c = ctxOf(E), s = E.slice().sort(function (a, b) { return a.t - b.t; }), T = function (k, v, sub) { return {k: k, v: String(v), sub: sub || ''}; };
   var wins = (G.du || []).filter(function (q) { return q.done && q.res === 'w'; }).sort(function (a, b) { return b.b - a.b; }), et = G.awt && G.awt[x.id];
+  if (x.id === 'evq') return {t: [T('How to get it', 'Surprise events', 'Up to twice a month, one day each. Meet the rule while it is live.')], f: ''};
   if (!x.on) return {t: [T('Progress', x.sub || 'Not yet', x.d)], f: x.lim ? (x.sub === 'Missed' ? 'This edition has ended.' : 'Limited edition. Only on its dates.') : ''};
   switch (x.id) {
     case 'm1': var f = s[0]; return {t: [T('First session', awShort(f.t), new Date(f.t).getFullYear() + ', ' + f.to), T('Rating', f.rate + ' / 10'), T('Length', fmtDur(f.dur)), T('Sessions since', E.length - 1)], f: 'Where it started.'};
@@ -5534,6 +5458,7 @@ function awStats(x) {
       return {t: [T('Session', q ? q.to : '—', q ? awShort(q.t) + ' 2027' : ''), T('Rating', q ? q.rate + ' / 10' : '—'), T('Length', q ? fmtDur(q.dur) : '—'), T('Edition', x.id === 'ny27' ? 'Jan 1' : 'Feb 14', '2027 only')], f: 'Limited edition.'};
     case 'pd': var p = x.p, i = p.i || {}, ws = (G.du || []).filter(function (q) { return q.done && q.f === p.n; }), w = ws.filter(function (q) { return q.res === 'w'; }).length, l = ws.filter(function (q) { return q.res === 'l'; }).length;
       return {t: [T('Score', i.st ? dfmt(i.st, i.my) + ' – ' + dfmt(i.st, i.th) : '—', i.st ? DS[i.st][0] : ''), T('Head to head', w + ' – ' + l, w > l ? 'You lead @' + p.n : w === l ? 'Level' : '@' + p.n + ' leads'), T('Wins over them', p.c, p.c > 1 ? 'Stacked ×' + p.c : 'First one'), T('Last win', awShort(p.t), String(new Date(p.t).getFullYear()))], f: 'First win over @' + p.n + ': ' + awDate(p.t0)};
+    case 'ev': return {t: [T('Event', x.n), T('Won', awShort(x.p.t), String(new Date(x.p.t).getFullYear()))], f: 'Secret award. Only people who met the rule on that day have it.'};
     case 'pc': var pc = x.p, ms = CREW && CREW.name === pc.n ? crewMembersIn() : [];
       return {t: [T('Crew', pc.n), T('Full tanks', pc.c, pc.c > 1 ? 'Stacked ×' + pc.c : 'First one'), T('Last filled', 'Week ' + wkNo(pc.t), awShort(pc.t)), T('Members', ms.length || '—', ms.length ? ms.map(function (m) { return m.me ? 'you' : m.n; }).slice(0, 4).join(', ') : '')], f: 'First full tank: ' + awDate(pc.t0)};
   }
@@ -6961,9 +6886,11 @@ function lkHtml() {
       all++; var has = !it.cost || (G.owned && G.owned[it.id]), on = eqOf(it.kind) === it.id, p = lkProg(it, c), g = LKG[it.id];
       if (has) owned++;
       var goal = !it.cost ? 'Starter' : has ? (g ? 'Unlocked: ' + g[0].charAt(0).toLowerCase() + g[0].slice(1) : 'Yours') : (g ? g[0] : 'Locked');
+      if (it.ev) goal = has ? 'From a surprise event' : 'Only from surprise events';
       var right = on ? '<button type="button" class="lkbt on" disabled>ON</button>' : has ? '<button type="button" class="lkbt" data-lkeq="' + it.id + '">USE</button>' : '<span class="lkpc">' + Math.floor(p * 100) + '%</span>';
+      if (it.ev && !has) right = '<span class="lkpc ev">EVENT</span>';
       if ((it.kind === 'snd' || it.kind === 'pour') && has && !on) right = '<button type="button" class="lkbt" data-prev="' + it.id + '">TRY</button>' + right;
-      return '<div class="lkr' + (has ? '' : ' lk') + '">' + lkSw(it) + '<span class="lkt"><b>' + esc(it.name) + (G.lkNew && G.lkNew[it.id] ? '<span class="lknew">NEW</span>' : '') + '</b><small>' + esc(goal) + '</small>' + (has ? '' : '<span class="v3bar red"><i style="width:' + Math.round(p * 100) + '%"></i></span>') + '</span><span style="display:flex;gap:6px;align-items:center">' + right + '</span></div>';
+      return '<div class="lkr' + (has ? '' : ' lk') + '">' + lkSw(it) + '<span class="lkt"><b>' + esc(it.name) + (G.lkNew && G.lkNew[it.id] ? '<span class="lknew">NEW</span>' : '') + '</b><small>' + esc(goal) + '</small>' + (has || it.ev ? '' : '<span class="v3bar red"><i style="width:' + Math.round(p * 100) + '%"></i></span>') + '</span><span style="display:flex;gap:6px;align-items:center">' + right + '</span></div>';
     }).join('') + '</div>';
   });
   h += '<div class="v3hero lkpv">' + v3tank(.64, 84, 128, '', '') + '<div><span class="v3k" style="color:#ff6b88;font-size:11px">Your look</span><div class="v3big" style="margin-top:2px">' + esc((cur ? cur.name : 'Cream').toUpperCase()) + '<br>' + esc((sp ? sp.name : 'Classic').toUpperCase()) + ' SPLASH</div><p class="v3note" style="margin-top:4px">' + owned + ' of ' + all + ' unlocked. Nothing to buy: you unlock by doing.</p></div></div>';
@@ -7169,6 +7096,7 @@ var BOOT = {fin: false, t0: Date.now()};
     ['What is a crew tank?', 'One shared tank for up to 30 people. The creator picks a name, a goal in loads, sessions or minutes, and an optional deadline. Only the creator adds or removes members. Fill it and everyone gets a trophy with its name. You can be in up to 3 at a time.'],
     ['Does one session count everywhere?', 'Yes. A session counts in every duel and every crew tank you are in at that moment.'],
     ['Where are my notifications?', 'Tap the bell at the top. Invites and requests that need your answer are at the top, then updates and what your friends are up to.'],
+    ['What are surprise events?', 'Up to twice a month a surprise event goes live for one day, right at the top of Home. Meet its rule while it is live to get a secret 3D award or a liquid colour you cannot get any other way.'],
     ['What is the Locker?', 'Liquid colours, splashes, sounds and titles. They unlock as you log, win duels and fill tanks. Nothing to buy. Open Rewards, then Locker.'],
     ['Who can see my stats?', 'Only you, unless you pick My friends under Privacy. Then your accepted friends see your numbers.'],
     ['I forgot my password', 'Log out, tap Log in, then Forgot password. A reset link arrives by email.'],
@@ -7444,6 +7372,145 @@ function ldTank(lv, w, h, liq, top) { return '<span class="ldtk"' + (liq ? ' sty
   big(); window.addEventListener('resize', big);
 })();
 
+/* ===================== surprise events =====================
+   One or two a month, on random days (the same days for everyone, local time).
+   Each one lasts the whole day and has one rule. Meet it while it is live and you get
+   either a secret 3D award or a liquid colour you can only get from events. */
+var EVENTS = [
+  {id: 'perfect', n: 'Perfect Pour', d: 'Rate a session 8 or higher.', c: function (x) { return x.rate >= 8; }},
+  {id: 'slow', n: 'Slow Drip', d: 'A session of 20 minutes or more.', c: function (x) { return x.dur >= 20; }},
+  {id: 'quick', n: 'Quick Splash', d: 'A session under 6 minutes.', c: function (x) { return x.dur < 6; }},
+  {id: 'midnight', n: 'Midnight Ooze', d: 'A session that ends between 21:00 and midnight.', c: function (x) { return new Date(x.t).getHours() >= 21; }},
+  {id: 'dew', n: 'Morning Dew', d: 'A session that starts between 6:00 and 11:00.', c: function (x) { var h = new Date(x.t - x.dur * 60000).getHours(); return h >= 6 && h < 11; }},
+  {id: 'lunch', n: 'Lunch Break', d: 'A session that starts between 12:00 and 14:00.', c: function (x) { var h = new Date(x.t - x.dur * 60000).getHours(); return h >= 12 && h < 14; }},
+  {id: 'afterwork', n: 'After Work', d: 'A session that starts between 17:00 and 20:00.', c: function (x) { var h = new Date(x.t - x.dur * 60000).getHours(); return h >= 17 && h < 20; }},
+  {id: 'release', n: 'Full Release', d: 'A session that ends in a release.', c: function (x) { return x.rel; }},
+  {id: 'hold', n: 'Hold It', d: 'A session with no release.', c: function (x) { return !x.rel; }},
+  {id: 'lucky7', n: 'Lucky Seven', d: 'Rate a session exactly 7.', c: function (x) { return x.rate === 7; }},
+  {id: 'ten', n: 'Ten Out of Ten', d: 'A session you rate 10.', c: function (x) { return x.rate === 10; }},
+  {id: 'double', n: 'Double Trouble', d: 'Log two sessions in one day.', c: function (x) { var k = dstart(x.t); return E.filter(function (e) { return dstart(e.t) === k; }).length >= 2; }},
+  {id: 'haul', n: 'Long Haul', d: 'A session of 30 minutes or more.', c: function (x) { return x.dur >= 30; }},
+  {id: 'tag', n: 'Tag Team', d: 'Log a session with at least one tag.', c: function (x) { return (x.tags || []).length > 0; }},
+  {id: 'round', n: 'Round Number', d: 'A session lasting a multiple of 5 minutes.', c: function (x) { return x.dur % 5 === 0; }},
+  {id: 'pal', n: 'Mirror Mirror', d: 'End a session at a mirror time like 12:21.', c: function (x) { var g = String(x.to || '').replace(':', ''); return g.length === 4 && g.charAt(0) === g.charAt(3) && g.charAt(1) === g.charAt(2); }},
+  {id: 'mid', n: 'Middle Ground', d: 'Rate a session 4, 5 or 6.', c: function (x) { return x.rate >= 4 && x.rate <= 6; }},
+  {id: 'early', n: 'Early Bird', d: 'A session that starts before 8:00.', c: function (x) { var h = new Date(x.t - x.dur * 60000).getHours(); return h >= 4 && h < 8; }},
+  {id: 'sync', n: 'Synchro Splash', d: 'A session that ends exactly on the hour, like 22:00.', c: function (x) { return /:00$/.test(x.to || ''); }}
+];
+var EVM = {}; EVENTS.forEach(function (e) { EVM[e.id] = e; });
+/* liquids that only events give out */
+var EV_DROPS = ['sl_ev_synchro', 'sl_ev_ink', 'sl_ev_chrome', 'sl_ev_gold', 'sl_ev_rose', 'sl_ev_cherry'];
+SHOP.push(
+  {id: 'sl_ev_synchro', kind: 'slime', name: 'Synchro red', cost: 1, ev: 1, f: '#ff4d6d', b: 'linear-gradient(180deg,#ff8aa2,#ff2d55 45%,#9d0f30)', e: '#7d0c26', c: '#ff6b88'},
+  {id: 'sl_ev_ink', kind: 'slime', name: 'Midnight ink', cost: 1, ev: 1, f: '#3a3a48', b: 'linear-gradient(180deg,#6a6a7c,#2a2a36 50%,#0b0b0e)', e: '#14141a', c: '#5a5a6a'},
+  {id: 'sl_ev_chrome', kind: 'slime', name: 'Liquid chrome', cost: 1, ev: 1, f: '#d7dade', b: 'linear-gradient(180deg,#ffffff,#c9ccd3 40%,#6b6f78)', e: '#5b5e66', c: '#ffffff'},
+  {id: 'sl_ev_gold', kind: 'slime', name: 'Molten gold', cost: 1, ev: 1, f: '#f2c14e', b: 'linear-gradient(180deg,#fff1b8,#f2c14e 45%,#a26a12)', e: '#8a5a0c', c: '#ffe08a'},
+  {id: 'sl_ev_rose', kind: 'slime', name: 'Rose quartz', cost: 1, ev: 1, f: '#ffc2d4', b: 'linear-gradient(180deg,#fff0f5,#ffc2d4 50%,#d97a98)', e: '#b85c7a', c: '#ffd9e5'},
+  {id: 'sl_ev_cherry', kind: 'slime', name: 'Black cherry', cost: 1, ev: 1, f: '#5a0a1e', b: 'linear-gradient(180deg,#a3173a,#5a0a1e 50%,#1a0308)', e: '#2a0410', c: '#c8103a'}
+);
+SHOP.forEach(function (i) { SMAP[i.id] = i; });
+
+function evRng(seed) { var h = 1779033703 ^ seed.length; for (var i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return function () { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+/* the month's events: 1 or 2 days, at least 6 days apart */
+function evMonth(y, m) {
+  var key = y + '-' + ('0' + (m + 1)).slice(-2), r = evRng('creamer-ev-v2:' + key), days = new Date(y, m + 1, 0).getDate();
+  var n = r() < 0.3 ? 1 : 2, out = [], used = {};
+  for (var k = 0; k < n; k++) {
+    var day = 0;
+    for (var tries = 0; tries < 20; tries++) { var d = 1 + Math.floor(r() * days); if (out.every(function (o) { return Math.abs(o.day - d) >= 6; })) { day = d; break; } }
+    if (!day) continue;
+    var pool = EVENTS.filter(function (e) { return !used[e.id]; }), ev = pool[Math.floor(r() * pool.length)]; used[ev.id] = 1;
+    var a = new Date(y, m, day).getTime(), b = new Date(y, m, day + 1).getTime();
+    out.push({ev: ev, day: day, key: key + '-' + ('0' + day).slice(-2) + ':' + ev.id, a: a, b: b, rw: r() < 0.5 ? 'aw' : 'lk', dr: Math.floor(r() * EV_DROPS.length)});
+  }
+  return out;
+}
+function evNow(t) {
+  t = t || Date.now();
+  var d = new Date(t), list = evMonth(d.getFullYear(), d.getMonth());
+  try { var f = localStorage.getItem('creamer:evtest'); if (f && EVM[f.split(':')[0]]) { var a = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); list = [{ev: EVM[f.split(':')[0]], key: 'test:' + f, a: a, b: a + 86400000, rw: f.split(':')[1] === 'lk' ? 'lk' : 'aw', dr: 0}]; } } catch (e) {}
+  return list.filter(function (o) { return t >= o.a && t < o.b; });
+}
+function evGot(o) { return (G.evd || {})[o.key]; }
+/* which liquid an event drops: its own pick, or the next one you do not own yet */
+function evDrop(o) { for (var i = 0; i < EV_DROPS.length; i++) { var id = EV_DROPS[(o.dr + i) % EV_DROPS.length]; if (!(G.owned && G.owned[id])) return id; } return ''; }
+function evReward(o) { return o.rw === 'lk' && evDrop(o) ? 'lk' : 'aw'; }
+/* called when a session is saved: returns a line for the save message */
+function evAward(x) {
+  if (!x || !uid) return '';
+  var out = [];
+  evNow(Date.now()).forEach(function (o) {
+    if (evGot(o) || x.t < o.a || x.t >= o.b || !o.ev.c(x)) return;
+    G.evd = G.evd || {}; G.evlog = G.evlog || {};
+    var rw = evReward(o), rec = {t: Date.now(), id: o.ev.id, n: o.ev.n, rw: rw};
+    if (rw === 'lk') { var id = evDrop(o); rec.item = id; G.owned = G.owned || {}; G.lkNew = G.lkNew || {}; G.owned[id] = 1; G.lkNew[id] = 1; }
+    G.evd[o.key] = rec; G.evlog[o.key] = {id: o.ev.id, n: 1, got: 0};
+    var what = rw === 'lk' ? SMAP[rec.item].name + ', a liquid only events give' : 'a secret award: ' + o.ev.n;
+    out.push(o.ev.n + ' done: you got ' + what);
+    notify({id: 'evd:' + o.key, title: rw === 'lk' ? 'Event drop: ' + SMAP[rec.item].name : 'Secret award: ' + o.ev.n, text: rw === 'lk' ? 'A liquid you can only get from events. It is in your Locker.' : 'Unlocked in your trophy wall.', go: function () { if (rw === 'lk') RWV = 'lk'; goTab('rewards'); }});
+  });
+  if (out.length) saveG();
+  return out.join(' · ');
+}
+/* awards won at events, for the trophy wall */
+function evAwards() {
+  var d = G.evd || {}, out = [];
+  Object.keys(d).forEach(function (k) { var r = d[k]; if (r.rw !== 'aw') return; var dt = new Date(r.t); out.push({key: 'ev:' + k, id: 'ev', des: 'ev', name: r.n.toUpperCase(), wk: dt.toLocaleDateString('en-US', {month: 'short'}).toUpperCase() + ' ' + String(dt.getFullYear()).slice(2), n: r.n, d: 'Secret award from the ' + r.n + ' surprise event.', sub: awShort(r.t), on: true, p: {t: r.t}}); });
+  out.sort(function (a, b) { return b.p.t - a.p.t; });
+  out.push({key: 'ev:secret', id: 'evq', des: 'ev', name: '?', wk: '? ? ?', n: 'Secret award', d: 'Appears during a surprise event. Meet its rule while it is live to reveal it', sub: 'Appears during an event', on: false});
+  return out;
+}
+
+/* ---------- the glow card at the top of Home ---------- */
+function evClock(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return ('0' + Math.floor(s / 3600)).slice(-2) + ':' + ('0' + Math.floor(s % 3600 / 60)).slice(-2) + ':' + ('0' + s % 60).slice(-2); }
+var EVSEC = '';
+function evPreview(o, got) {
+  var rw = got ? got.rw : evReward(o);
+  if (rw === 'lk') {
+    var it = SMAP[got ? got.item : evDrop(o)] || SMAP.sl_ev_synchro;
+    return '<span class="evtk" style="--tkLiq:' + it.b + ';--tkTop:' + it.c + '">' + frTank(.72, true, 52, 84) + '</span>';
+  }
+  var dt = got ? new Date(got.t) : null, k = awKey({des: 'ev', name: got ? got.n.toUpperCase() : '?', wk: got ? dt.toLocaleDateString('en-US', {month: 'short'}).toUpperCase() + ' ' + String(dt.getFullYear()).slice(2) : '? ? ?'}), src = AWC[k];
+  return '<span class="awi evaw" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span>' + (got ? '' : '<span class="evq">?</span>');
+}
+function renderEvents() {
+  var box = $('evTop'); if (!box) return;
+  if (!uid || GUEST) { box.hidden = true; return; }
+  var o = evNow()[0];
+  $('tHome').classList.toggle('dot', !!(o && !evGot(o)));
+  if (!o) { box.hidden = true; box.innerHTML = ''; return; }
+  var got = evGot(o), rw = got ? got.rw : evReward(o), now = Date.now();
+  var reward = rw === 'lk' ? (got ? SMAP[got.item].name : 'Event-only liquid') : (got ? 'Secret award unlocked' : 'Secret award');
+  box.hidden = false;
+  box.className = 'evm' + (got ? ' done' : '');
+  box.innerHTML = '<div class="in"><div class="top"><span class="live"><i></i>' + (got ? 'DONE' : 'LIVE') + '</span><span class="k">Surprise event</span><span class="cd" data-evend="' + o.b + '">' + evClock(o.b - now) + '</span></div>' +
+    '<button type="button" class="row" data-evgo="' + rw + '"><span class="rw">' + evPreview(o, got) + '</span><span class="tx"><span class="nm">' + esc(o.ev.n.toUpperCase()) + '</span><span class="rule">' + esc(got ? 'You did it. It is yours.' : o.ev.d) + '</span><span class="rwd">' + (got ? '' : 'Reward: ') + '<b>' + esc(reward) + '</b></span></span></button></div>';
+  setTimeout(awThumbs, 30);
+}
+function evTick() {
+  if (!uid || GUEST) return;
+  var o = evNow()[0], k = o ? o.key + (evGot(o) ? '+' : '') : '';
+  if (k !== EVSEC) { EVSEC = k; renderEvents(); }
+  if (o && !evGot(o)) {
+    G.evseen = G.evseen || {};
+    if (!G.evseen[o.key]) { G.evseen[o.key] = 1; var ks = Object.keys(G.evseen); if (ks.length > 40) delete G.evseen[ks[0]]; saveG(); notify({id: 'ev:' + o.key, title: 'Surprise event: ' + o.ev.n, text: o.ev.d + ' Today only. Reward: ' + (evReward(o) === 'lk' ? 'a liquid only events give.' : 'a secret award.'), go: function () { goTab('home'); }}); }
+  }
+}
+(function () {
+  var a = $('hmA'); if (!a) return;
+  var d = document.createElement('div'); d.id = 'evTop'; d.hidden = true; a.insertBefore(d, a.firstChild);
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-evgo]') : null; if (!b) return;
+    var o = evNow()[0]; if (!o) return; var got = evGot(o);
+    if (b.getAttribute('data-evgo') === 'lk') { RWV = 'lk'; goTab('rewards'); }
+    else if (got) awOpen('ev:' + o.key); else awOpen('ev:secret');
+  });
+  setInterval(function () {
+    if (document.hidden || $('homeView').hidden) return;
+    var c = document.querySelector('#evTop [data-evend]'); if (c) c.textContent = evClock(+c.getAttribute('data-evend') - Date.now());
+    evTick();
+  }, 1000);
+})();
 /* ===== start-up: runs after every other script has set itself up ===== */
 if (CLOUD) cloudInit();
 else {

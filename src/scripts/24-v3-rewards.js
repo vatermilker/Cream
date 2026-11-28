@@ -66,9 +66,11 @@ function lkHtml() {
       all++; var has = !it.cost || (G.owned && G.owned[it.id]), on = eqOf(it.kind) === it.id, p = lkProg(it, c), g = LKG[it.id];
       if (has) owned++;
       var goal = !it.cost ? 'Starter' : has ? (g ? 'Unlocked: ' + g[0].charAt(0).toLowerCase() + g[0].slice(1) : 'Yours') : (g ? g[0] : 'Locked');
+      if (it.ev) goal = has ? 'From a surprise event' : 'Only from surprise events';
       var right = on ? '<button type="button" class="lkbt on" disabled>ON</button>' : has ? '<button type="button" class="lkbt" data-lkeq="' + it.id + '">USE</button>' : '<span class="lkpc">' + Math.floor(p * 100) + '%</span>';
+      if (it.ev && !has) right = '<span class="lkpc ev">EVENT</span>';
       if ((it.kind === 'snd' || it.kind === 'pour') && has && !on) right = '<button type="button" class="lkbt" data-prev="' + it.id + '">TRY</button>' + right;
-      return '<div class="lkr' + (has ? '' : ' lk') + '">' + lkSw(it) + '<span class="lkt"><b>' + esc(it.name) + (G.lkNew && G.lkNew[it.id] ? '<span class="lknew">NEW</span>' : '') + '</b><small>' + esc(goal) + '</small>' + (has ? '' : '<span class="v3bar red"><i style="width:' + Math.round(p * 100) + '%"></i></span>') + '</span><span style="display:flex;gap:6px;align-items:center">' + right + '</span></div>';
+      return '<div class="lkr' + (has ? '' : ' lk') + '">' + lkSw(it) + '<span class="lkt"><b>' + esc(it.name) + (G.lkNew && G.lkNew[it.id] ? '<span class="lknew">NEW</span>' : '') + '</b><small>' + esc(goal) + '</small>' + (has || it.ev ? '' : '<span class="v3bar red"><i style="width:' + Math.round(p * 100) + '%"></i></span>') + '</span><span style="display:flex;gap:6px;align-items:center">' + right + '</span></div>';
     }).join('') + '</div>';
   });
   h += '<div class="v3hero lkpv">' + v3tank(.64, 84, 128, '', '') + '<div><span class="v3k" style="color:#ff6b88;font-size:11px">Your look</span><div class="v3big" style="margin-top:2px">' + esc((cur ? cur.name : 'Cream').toUpperCase()) + '<br>' + esc((sp ? sp.name : 'Classic').toUpperCase()) + ' SPLASH</div><p class="v3note" style="margin-top:4px">' + owned + ' of ' + all + ' unlocked. Nothing to buy: you unlock by doing.</p></div></div>';
