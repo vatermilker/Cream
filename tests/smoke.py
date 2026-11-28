@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Smoke tests for Creamer in demo mode. The Supabase client is blocked, so tests never reach the real backend.
+
+Run: python3 tests/smoke.py            (builds first, serves the repo, runs every check)
+Env: VENDOR=/path   folder with three/ and @fontsource/ to serve CDN files offline (optional)
+     SHOTS=1        save screenshots to tests/shots/
+Exit code 1 if any check fails.
+"""
+import asyncio, os, sys, threading, http.server, functools, subprocess, mimetypes
+from playwright.async_api import async_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = int(os.environ.get('PORT', '8799'))
+VENDOR = os.environ.get('VENDOR')
+SHOTS = os.environ.get('SHOTS')
+FAILS = []
+
+def check(ok, what):
+    print(('  ok   ' if ok else '  FAIL ') + what)
+    if not ok: FAILS.append(what)
+
+def serve():
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    h = functools.partial(Q, directory=ROOT)
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), h)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+async def vendor_route(route):
+    u = route.request.url
+    if '@supabase/supabase-js' in u or 'supabase.co' in u:
+        return await route.fulfill(body='', content_type='text/javascript')  # always demo mode, never touch the real backend
+    if VENDOR and '/__vendor/' in u:
+        p = os.path.join(VENDOR, u.split('/__vendor/', 1)[1])
+        if os.path.exists(p): return await route.fulfill(path=p, content_type=mimetypes.guess_type(p)[0] or 'application/octet-stream')
+    if VENDOR and 'cdn.jsdelivr.net/npm/three@' in u:
+        rel = u.split('/npm/three@', 1)[1].split('/', 1)[1].replace('three.module.min.js', 'three.module.js')
+        p = os.path.join(VENDOR, 'three', rel)
+        if os.path.exists(p): return await route.fulfill(path=p, content_type='text/javascript')
+    if VENDOR and 'fonts.googleapis.com' in u:
+        css = ''.join(open(os.path.join(VENDOR, '@fontsource', f)).read().replace('./files/', f'/__vendor/@fontsource/{f.split("/")[0]}/files/') for f in ['bebas-neue/400.css', 'barlow-condensed/500.css', 'barlow-condensed/600.css', 'barlow-condensed/700.css', 'barlow-condensed/800.css'] if os.path.exists(os.path.join(VENDOR, '@fontsource', f)))
+        return await route.fulfill(body=css, content_type='text/css')
+    if VENDOR and ('cdn.jsdelivr.net' in u or 'fonts.gstatic' in u):
+        return await route.fulfill(body='', content_type='text/javascript')
+    await route.continue_()
+
+SETUP = """()=>{ const now=Date.now(); for(let i=0;i<14;i++){ const t=now-i*20*3600000-1800000; E.push({id:t,t:t,from:'20:00',to:'20:10',dur:10+i*3,rate:5+(i%5),rel:i%3!==1,tags:i%2?['late night']:[]}); } saveE(); F.push('soft_harbor','quiet_fox','dusk_wren'); saveF();
+ G.du=[{id:now-1,f:'soft_harbor',st:'l',a:now-3600000,b:now+2*86400000,mins:4320,k:0,done:false},{id:now-5,f:'soft_harbor',st:'n',a:now-9*86400000,b:now-6*86400000,done:true,res:'w',my:5,th:3}]; saveG();
+ cxDemoPut([{id:11,name:'The Boys',desc:'',unit:'l',goal:10,dl:now+3*86400000,st:now-86400000,members:['soft_harbor','quiet_fox']}]); crewAt=0; render(); }"""
+
+async def page(b, w=390, h=844):
+    pg = await b.new_page(viewport={'width': w, 'height': h})
+    errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.route('**/*', vendor_route)
+    return pg, errs
+
+async def shot(pg, name):
+    if SHOTS:
+        os.makedirs(os.path.join(ROOT, 'tests', 'shots'), exist_ok=True)
+        await pg.screenshot(path=os.path.join(ROOT, 'tests', 'shots', name + '.png'))
+
+async def signup(pg):
+    await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.wait_for_timeout(3600)
+    await pg.evaluate("document.querySelector('[data-au=\"up\"]').click()"); await pg.wait_for_timeout(400)
+    await pg.fill('#aUser', 'test_user'); await pg.fill('#aEmail', 't@e.st'); await pg.fill('#aPass', 'password123')
+    await pg.click('#auAge'); await pg.click('#aGo'); await pg.wait_for_timeout(1500)
+    await pg.evaluate("onbClose()"); await pg.evaluate(SETUP); await pg.wait_for_timeout(900)
+    await pg.evaluate("if(!$('awOv').hidden) awClose()")
+
+async def main():
+    srv = serve()
+    async with async_playwright() as p:
+        b = await p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+        print('landing')
+        pg, errs = await page(b)
+        await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.wait_for_timeout(3600)
+        check(await pg.evaluate("!$('auth').hidden"), 'landing shows for a new visitor')
+        try: await pg.wait_for_function("$('boot').hidden || getComputedStyle($('boot')).display==='none'", timeout=12000); gone = True
+        except Exception: gone = False
+        check(gone, 'loading screen goes away')
+        await pg.click('#auth .aumore'); await pg.wait_for_timeout(1300)
+        check(await pg.evaluate("$('auth').scrollTop>300"), '"What it is" scrolls to the new page')
+        check(await pg.evaluate("document.querySelectorAll('#auth .v4ld .lds').length>=10"), 'landing has all chapters')
+        await shot(pg, 'landing')
+        check(not errs, 'no page errors on landing ' + '; '.join(errs)); await pg.close()
+
+        print('sign-up and tabs')
+        pg, errs = await page(b)
+        await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.wait_for_timeout(3600)
+        await pg.evaluate("document.querySelector('[data-au=\"up\"]').click()"); await pg.wait_for_timeout(400)
+        await pg.fill('#aUser', 'test_user'); await pg.fill('#aEmail', 't@e.st'); await pg.fill('#aPass', 'password123')
+        await pg.click('#aGo'); await pg.wait_for_timeout(400)
+        check(not await pg.evaluate("!!uid"), 'sign-up blocked without the 18+ tick')
+        await pg.click('#auAge'); await pg.click('#aGo'); await pg.wait_for_timeout(1500)
+        check(await pg.evaluate("!!uid"), 'sign-up works with the 18+ tick')
+        await pg.evaluate("onbClose()"); await pg.evaluate(SETUP); await pg.wait_for_timeout(900)
+        await pg.evaluate("if(!$('awOv').hidden) awClose()")
+        for t in ['home', 'friends', 'rewards', 'profile']:
+            await pg.evaluate(f"goTab('{t}')"); await pg.wait_for_timeout(900); await shot(pg, 'tab_' + t)
+            check(await pg.evaluate(f"!$('{t}View').hidden"), f'{t} tab opens')
+        await pg.evaluate("goTab('home')"); await pg.wait_for_timeout(400)
+        check(await pg.evaluate("!!document.querySelector('#hmTk svg, #hmTk .fqtk')"), 'home tank renders')
+        await pg.evaluate("goTab('friends')"); await pg.wait_for_timeout(900)
+        n = await pg.evaluate("document.querySelectorAll('#lnRow .lnc[data-lnt], #lnRow .lnc:not([data-lnt]):not(:has(.lnempty))').length")
+        check(n >= 2, f'live duel and tank cards on Friends ({n})')
+        check(await pg.evaluate("!document.querySelector('#frE .fbar')"), 'weekly league bar is gone')
+        check(await pg.evaluate("getComputedStyle($('feedWrap')).display==='none'"), 'activity feed is not on Friends')
+        await pg.click('.flr:not(.me) >> nth=0 >> .fqtk'); await pg.wait_for_timeout(500)
+        check(await pg.evaluate("!$('hx').hidden && document.querySelectorAll('#hx .hxr').length>0"), 'tapping a friend tank opens their history')
+        await pg.evaluate("hxClose()")
+        await pg.evaluate("$('bell').click()"); await pg.wait_for_timeout(500)
+        check(await pg.evaluate("!$('ibx').hidden && !!document.querySelector('#ibx .ibact')"), 'inbox opens with friends activity')
+        await shot(pg, 'inbox'); await pg.evaluate("ibClose()")
+        await pg.evaluate("openSet()"); await pg.wait_for_timeout(500)
+        for g in ['priv', 'log', 'feel', 'help']:
+            await pg.evaluate(f"SETOPEN='{g}'; setSync()"); await pg.wait_for_timeout(150)
+        check(await pg.evaluate("document.querySelectorAll('#faqCard details').length>=10"), 'settings FAQ is the new one')
+        await pg.evaluate("closeSet()")
+        await pg.evaluate("$('pinSet').click()"); await pg.wait_for_timeout(300)
+        check(await pg.evaluate("!$('pinLock').hidden && !!document.querySelector('#pinLock .pl-logo svg')"), 'PIN screen opens in the new look')
+        await pg.evaluate("$('pinCancel').click()")
+        await pg.evaluate("goTab('home'); $('add').click()"); await pg.wait_for_timeout(500)
+        check(await pg.evaluate("!$('ov').hidden"), 'log sheet opens')
+        await pg.evaluate("$('cancel').click()"); await pg.wait_for_timeout(300)
+        await pg.reload(); await pg.wait_for_timeout(3800)
+        check(await pg.evaluate("!!uid && $('auth').hidden && !$('homeView').hidden"), 'reload keeps you logged in on Home')
+        check(await pg.evaluate("!!document.querySelector('#hmA') && !!document.querySelector('.v3dock')"), 'redesigned home and dock after reload')
+        check(not errs, 'no page errors in the app ' + '; '.join(errs)); await pg.close()
+
+        print('returning visitor')
+        pg, errs = await page(b)
+        await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.evaluate("localStorage.setItem('creamer:had','1')")
+        await pg.reload(); await pg.wait_for_timeout(3800)
+        check(await pg.evaluate("!$('auSh').hidden && AU.m==='in'"), 'returning visitor gets the log-in sheet')
+        await pg.evaluate("auClose()"); await pg.click('#auth .aumore'); await pg.wait_for_timeout(1300)
+        check(await pg.evaluate("$('auth').scrollTop>300"), '"What it is" works for a returning visitor')
+        check(not errs, 'no page errors for a returning visitor ' + '; '.join(errs)); await pg.close()
+
+        print('desktop')
+        pg, errs = await page(b, 1440, 900)
+        await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.wait_for_timeout(3600)
+        check(await pg.evaluate("getComputedStyle(document.querySelector('#auth .v3au')).display==='grid'"), 'two-column hero on desktop')
+        await shot(pg, 'desktop_landing')
+        check(not errs, 'no page errors on desktop ' + '; '.join(errs)); await pg.close()
+
+        print('3D awards')
+        pg, errs = await page(b)
+        await signup(pg)
+        ok = await pg.evaluate("""() => new Promise(r => { const go = () => AW3D.thumb('ten', {size: 120}).then(u => r(!!u)).catch(() => r(false)); window.AW3D ? go() : addEventListener('aw3d', go, {once: true}); setTimeout(() => r(false), 60000); })""")
+        check(ok, '3D award renders')
+        check(not errs, 'no page errors with 3D ' + '; '.join(errs)); await pg.close()
+        await b.close()
+    srv.shutdown()
+    print('\n' + ('ALL PASSED' if not FAILS else f'{len(FAILS)} FAILED'))
+    sys.exit(1 if FAILS else 0)
+
+if __name__ == '__main__':
+    if '--no-build' not in sys.argv: subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build.py')], check=True)
+    asyncio.run(main())

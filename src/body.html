@@ -1,0 +1,406 @@
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="inkA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a33"/><stop offset="1" stop-color="#0b0b0f"/></linearGradient><symbol id="lg" viewBox="0 0 160 160"><rect width="160" height="160" rx="36" fill="#f4f4f6"/><g transform="translate(80 80) scale(0.62) translate(-80 -80)"><path d="M80 24 C80 24 40 66 40 98 A40 40 0 0 0 120 98 C120 66 80 24 80 24 Z" fill="none" stroke="url(#inkA)" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="68 24 8"/><path d="M53 100 Q52 80 64 62" fill="none" stroke="#9aa0b4" stroke-width="4.5" stroke-linecap="round" opacity=".85"/></g><g fill="#14141a" transform="translate(80 80) scale(0.86) translate(-80 -80)"><g transform="rotate(-72 80 80) translate(126 80)"><path d="M0 0 Q11.7 -2.3 24.4 -4.9 A5.2 5.2 0 1 1 24.4 4.9 Q11.7 2.3 0 0 Z"/></g><g transform="rotate(-38 80 80) translate(128 80)"><path d="M0 0 Q9.0 -1.9 18.7 -4.0 A4.2 4.2 0 1 1 18.7 4.0 Q9.0 1.9 0 0 Z"/></g><g transform="rotate(-8 80 80) translate(130 80)"><path d="M0 0 Q12.6 -2.5 26.3 -5.3 A5.6 5.6 0 1 1 26.3 5.3 Q12.6 2.5 0 0 Z"/></g><g transform="rotate(26 80 80) translate(127 80)"><path d="M0 0 Q8.1 -1.8 16.8 -3.8 A4 4 0 1 1 16.8 3.8 Q8.1 1.8 0 0 Z"/></g><g transform="rotate(58 80 80) translate(126 80)"><path d="M0 0 Q10.8 -2.2 22.5 -4.8 A5 5 0 1 1 22.5 4.8 Q10.8 2.2 0 0 Z"/></g><g transform="rotate(96 80 80) translate(128 80)"><path d="M0 0 Q7.2 -1.6 14.9 -3.4 A3.6 3.6 0 1 1 14.9 3.4 Q7.2 1.6 0 0 Z"/></g><g transform="rotate(132 80 80) translate(127 80)"><path d="M0 0 Q11.7 -2.4 24.4 -5.1 A5.4 5.4 0 1 1 24.4 5.1 Q11.7 2.4 0 0 Z"/></g><g transform="rotate(166 80 80) translate(129 80)"><path d="M0 0 Q9.0 -2.0 18.7 -4.2 A4.4 4.4 0 1 1 18.7 4.2 Q9.0 2.0 0 0 Z"/></g><g transform="rotate(200 80 80) translate(126 80)"><path d="M0 0 Q12.6 -2.6 26.3 -5.5 A5.8 5.8 0 1 1 26.3 5.5 Q12.6 2.6 0 0 Z"/></g><g transform="rotate(236 80 80) translate(128 80)"><path d="M0 0 Q8.1 -1.8 16.8 -3.8 A4 4 0 1 1 16.8 3.8 Q8.1 1.8 0 0 Z"/></g><circle cx="122.0" cy="7.3" r="3.4"/><circle cx="160.8" cy="50.6" r="4.4"/><circle cx="159.2" cy="91.1" r="2.6"/><circle cx="140.9" cy="134.9" r="3.8"/><circle cx="100.3" cy="161.5" r="2.8"/><circle cx="47.8" cy="159.7" r="4"/><circle cx="7.3" cy="122.0" r="3"/><circle cx="-6.0" cy="80.0" r="4.6"/><circle cx="10.4" cy="33.0" r="3.2"/><circle cx="45.0" cy="1.4" r="3.8"/><circle cx="85.7" cy="-1.8" r="2.6"/><circle cx="141.1" cy="16.7" r="2.2"/></g></symbol></defs></svg>
+<div id="pinLock" hidden role="dialog" aria-modal="true" aria-labelledby="pinT"><div class="pl-in">
+<div class="pl-logo">Creamer</div><div class="pl-t" id="pinT">Enter your PIN</div><div class="pl-s" id="pinS"></div>
+<div class="pl-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+<div class="pl-pad" id="pinPad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="x" class="pl-alt" id="pinCancel">Cancel</button><button type="button" data-k="0">0</button><button type="button" data-k="b" class="pl-alt" aria-label="Delete">&#9003;</button></div>
+<button type="button" class="pl-link" id="pinForgot">Forgot PIN? Log out</button>
+</div></div>
+<div id="splash" aria-hidden="true"><div class="sbody"></div><svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 0H400V34C388 34 384 56 382 96C380 140 366 140 364 96C362 52 356 32 340 32C324 32 320 62 318 110C316 170 300 170 298 110C296 54 290 34 272 34C256 34 252 40 250 60C248 84 238 84 236 60C234 38 226 32 212 32C196 32 192 74 190 130C188 196 170 196 168 130C166 70 160 32 142 32C126 32 122 44 120 74C118 106 106 106 104 74C102 44 94 32 78 32C62 32 58 60 56 100C54 150 40 150 38 100C36 50 28 34 14 34C8 34 4 34 0 36Z"/></svg></div>
+<div id="goo" aria-hidden="true"><div id="tl"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><i class="bl b4"></i></div><div class="slimewrap"><svg class="slime" viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="slGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#f3d06b"/></linearGradient><linearGradient id="slGalaxy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe6ff"/><stop offset=".5" stop-color="#d4c6ff"/><stop offset="1" stop-color="#b8cdfb"/></linearGradient><linearGradient id="slRainbow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd1dc"/><stop offset=".25" stop-color="#ffe9b8"/><stop offset=".5" stop-color="#d8f5c8"/><stop offset=".75" stop-color="#cde6ff"/><stop offset="1" stop-color="#e5d4ff"/></linearGradient></defs><g class="sl-edge" transform="translate(0,7)"><path d="M0 0H400V30H391C379 30 371.5 42.2 371.5 57.5A6.5 6.5 0 0 1 358.5 57.5C358.5 42.2 351 30 339 30H331C319 30 312 50.5 312 81A7 7 0 0 1 298 81C298 50.5 291 30 279 30H271C259 30 251 38.2 251 46A6 6 0 0 1 239 46C239 38.2 231 30 219 30H198C186 30 180 55.7 180 96A8 8 0 0 1 164 96C164 55.7 158 30 146 30H131C119 30 111.5 40.1 111.5 51.5A6.5 6.5 0 0 1 98.5 51.5C98.5 40.1 91 30 79 30H66C54 30 47 45.5 47 67A7 7 0 0 1 33 67C33 45.5 26 30 14 30H0Z"/></g><path class="sl-main" d="M0 0H400V30H391C379 30 371.5 42.2 371.5 57.5A6.5 6.5 0 0 1 358.5 57.5C358.5 42.2 351 30 339 30H331C319 30 312 50.5 312 81A7 7 0 0 1 298 81C298 50.5 291 30 279 30H271C259 30 251 38.2 251 46A6 6 0 0 1 239 46C239 38.2 231 30 219 30H198C186 30 180 55.7 180 96A8 8 0 0 1 164 96C164 55.7 158 30 146 30H131C119 30 111.5 40.1 111.5 51.5A6.5 6.5 0 0 1 98.5 51.5C98.5 40.1 91 30 79 30H66C54 30 47 45.5 47 67A7 7 0 0 1 33 67C33 45.5 26 30 14 30H0Z"/><g class="sl-d d1"><path d="M298.6 78V94A6.4 6.4 0 0 0 311.4 94V78Z"/></g><g class="sl-d d2"><path d="M164.6 93V110A7.4 7.4 0 0 0 179.4 110V93Z"/></g><g class="sl-d d3"><path d="M33.6 64V80A6.4 6.4 0 0 0 46.4 80V64Z"/></g><g class="sl-d d4"><path d="M359.1 54.5V70A5.9 5.9 0 0 0 370.9 70V54.5Z"/></g><ellipse class="sl-gl" cx="120" cy="14" rx="90" ry="4"/><ellipse class="sl-gl" cx="300" cy="12" rx="70" ry="3.5"/></svg><i class="fall f1"></i><i class="fall f2"></i><i class="fall f3"></i><i class="fall xr r1"></i><i class="fall xr r2"></i><i class="fall xr r3"></i><i class="fall xr r4"></i><i class="fall xr r5"></i><i class="fall xr r6"></i></div></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="peOv" hidden role="dialog" aria-modal="true" aria-labelledby="peT"><div class="pesh">
+<div class="pegrab"></div>
+<div class="pehd"><button type="button" id="peX">Cancel</button><b id="peT">Edit profile</b><button type="button" id="peSave">Save</button></div>
+<div class="pef"><label for="peName"><span>Name</span><span id="peCount">0 / 30</span></label><input type="text" id="peName" maxlength="30" autocomplete="nickname" placeholder="Your name"><p>Friends see this above your @. Any language.</p></div>
+<div class="pef"><span class="pel">Username</span><div class="peu">@<b id="peUser"></b></div><p>Change it in Settings, Account.</p></div>
+<div class="pef"><label for="peBio">Bio</label><input type="text" id="peBio" maxlength="80" placeholder="A line about you" autocomplete="off"></div>
+<div class="pef" id="peWordF"><label for="peWord">Your word</label><select id="peWord" class="nolw"><option value="load">Load</option><option value="nut">Nut</option><option value="bust">Bust</option><option value="drop">Drop</option><option value="release">Release</option><option value="finish">Finish</option><option value="own">Your own</option></select><input type="text" id="peWordOwn" maxlength="16" placeholder="Your word" autocomplete="off" hidden style="margin-top:8px"><p class="nolw">Used everywhere in the app instead of "load".</p></div>
+<div class="pef"><span class="pel"><span>Pinned awards</span><span>Pick 3</span></span><div id="pePick"></div></div>
+<div class="pef"><span class="pel">How friends see you</span><div id="pePrev"></div></div>
+</div></div>
+<div id="edOv" hidden role="dialog" aria-modal="true" aria-labelledby="edT"><div class="pesh">
+<div class="pegrab"></div>
+<div class="pehd"><button type="button" id="edX">Cancel</button><b id="edT">Edit session</b><button type="button" id="edSave">Save</button></div>
+<div class="pef"><label for="edStart">Started</label><input type="datetime-local" id="edStart"></div>
+<div class="pef"><label for="edDur">Length in minutes</label><input type="number" id="edDur" min="1" max="600" inputmode="numeric"></div>
+<div class="pef"><span class="pel">Rating</span><div id="edRate" role="group" aria-label="Rating from 1 to 10"></div></div>
+<div class="pef"><span class="pel">Released?</span><div class="seg" id="edRel"><button type="button" data-v="1" aria-pressed="true">Yes</button><button type="button" data-v="0" aria-pressed="false">No</button></div></div>
+<p class="pef" id="edMsg" role="alert" style="color:#ff8aa2;margin-top:10px;min-height:1em"></p>
+<button type="button" id="edDel">Delete this session</button>
+</div></div>
+<div id="lvOv" hidden role="dialog" aria-modal="true" aria-label="Live session">
+<div class="lvtop"><button type="button" id="lvMin" aria-label="Minimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="lvpill"><i class="lvdot"></i>LIVE</span><span style="width:44px"></span></div>
+<div class="lvmid"><div class="lvring"><i class="lvp"></i><i class="lvp b"></i><div class="lvchr"><i></i></div><div class="lvtx"><div class="lvt" id="lvT" role="timer">0:00</div><div class="lvst" id="lvSt"></div></div></div>
+<p class="lvhint">Tap the arrow to keep it running at the bottom while you use the app.</p></div>
+<div class="lvb"><button type="button" id="lvStop">STOP AND SAVE</button><button type="button" id="lvCan">Cancel session</button></div>
+</div>
+<div id="lvBar" hidden><button type="button" id="lvOpen" aria-label="Open live session"><i class="lvdot"></i><span class="lvbl"><span class="lvbk">LIVE SESSION</span><span class="lvbt" id="lvBT">0:00</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" id="lvBStop">STOP</button></div>
+<div id="awOv" hidden role="dialog" aria-modal="true" aria-label="Award"><div class="awin">
+<div class="awtop"><button type="button" id="awX" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="awNew" hidden>New award</span><span class="awsp"></span></div>
+<div id="awStage"></div>
+<p class="awhint" id="awHint">Drag to spin · tap to flip</p>
+<h2 id="awN"></h2><p id="awD"></p>
+<div id="awS" class="awst"></div>
+<p id="awF" class="awft"></p>
+<div id="awCl"></div>
+</div></div>
+<svg id="cream" aria-hidden="true"><defs><filter id="gooF" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter><radialGradient id="crG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e4df"/></radialGradient></defs><g filter="url(#gooF)" fill="#f6f4ef"></g></svg>
+<div id="boot" aria-hidden="true"><div class="bv3"><svg class="bplate" viewBox="0 0 420 106" role="img" aria-label="Creamer"><defs><linearGradient id="bpc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".32" stop-color="#c3c7cf"/><stop offset=".5" stop-color="#3b3e45"/><stop offset=".68" stop-color="#dfe2e7"/><stop offset="1" stop-color="#8a8f98"/></linearGradient><linearGradient id="bpv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b9bdc5"/><stop offset=".55" stop-color="#4a4d55"/><stop offset="1" stop-color="#e6e8ec"/></linearGradient><radialGradient id="bpg" cx=".25" cy=".15" r="1.1"><stop offset="0" stop-color="#4a0c1e"/><stop offset=".5" stop-color="#14060a"/><stop offset="1" stop-color="#050507"/></radialGradient></defs>
+<rect x="2" y="2" width="416" height="102" rx="51" fill="url(#bpc)"/><rect x="8" y="8" width="404" height="90" rx="45" fill="url(#bpg)"/><rect x="8" y="8" width="404" height="40" rx="20" fill="#fff" opacity=".05"/>
+<g transform="translate(30 10) scale(.54)"><path d="M80 22 C80 22 38 66 38 99 A42 42 0 0 0 122 99 C122 66 80 22 80 22 Z" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="71 21 8" transform="translate(0 4)" opacity=".55"/><path d="M80 22 C80 22 38 66 38 99 A42 42 0 0 0 122 99 C122 66 80 22 80 22 Z" fill="none" stroke="url(#bpc)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="71 21 8"/></g>
+<text x="104" y="84" textLength="282" lengthAdjust="spacingAndGlyphs" style="font-family:'Bebas Neue',sans-serif;font-size:82px" fill="url(#bpv)">REAMER</text></svg>
+<div class="btk"><div class="btki"><div class="bliq"><svg class="bwv" viewBox="0 0 14 400" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0 Q0 25 6 50 T6 100 T6 150 T6 200 T6 250 T6 300 T6 350 T6 400 H0 V0Z" fill="#ffffff"/></svg><i class="bb1"></i><i class="bb2"></i></div><div class="bgls"></div><b class="bpct" id="bootPct">0%</b></div></div>
+<div class="bcap">Filling up</div></div></div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+<div class="card gc">
+<h2 id="gt" style="font-size:34px">18+ only</h2>
+<p>This site contains adult content. Confirm that you are 18 or older to continue.</p>
+<div class="row">
+<button type="button" id="yes">I am 18 or older</button>
+<button type="button" id="no">Leave</button>
+</div>
+</div>
+</div>
+
+<div class="wrap" hidden>
+<header>
+<h1><svg class="lgh" viewBox="0 0 160 160" aria-hidden="true"><use href="#lg"/></svg>Creamer</h1>
+<div class="who">
+<button id="gear" class="gear" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
+</div>
+</header>
+<div id="homeView">
+<div class="stack home">
+<section class="card" id="guestBar" hidden><h2>Guest mode</h2><p class="sub" style="margin:0 0 10px">Saved on this device only. Create a free account to keep your data, get +100 LDs and unlock friends, duels, crews and rewards.</p><div class="row"><button type="button" class="go" id="gbUp">Create account</button><button type="button" id="gbIn">Log in</button></div></section>
+<div id="nudgeBar" hidden></div>
+<section class="card hero">
+<div class="hrow">
+<div class="tank" id="tank" aria-label="Tank level"><svg viewBox="0 0 80 132" aria-hidden="true"><defs><clipPath id="tclip"><rect x="8" y="10" width="64" height="114" rx="24"/></clipPath></defs>
+<rect class="tg" x="5" y="7" width="70" height="120" rx="27"/>
+<g clip-path="url(#tclip)"><g id="tLiq" style="transform:translateY(124px)"><g id="tRot"><g class="twv b"><path d="M-120 2Q-110 -4 -100 2T-80 2T-60 2T-40 2T-20 2T0 2T20 2T40 2T60 2T80 2T100 2T120 2T140 2T160 2T180 2T200 2V200H-120Z"/></g><g class="twv f"><path d="M-120 0Q-105 -7 -90 0T-60 0T-30 0T0 0T30 0T60 0T90 0T120 0T150 0T180 0T210 0V200H-120Z"/></g></g><g class="tbub" id="tBub"><circle cx="22" cy="0" r="2.4"/><circle cx="36" cy="0" r="1.5"/><circle cx="50" cy="0" r="2.8"/><circle cx="60" cy="0" r="1.7"/><circle cx="29" cy="0" r="1.2"/></g></g></g>
+<path class="tm" d="M60 38h8M60 67h8M60 96h8"/><path class="tgl" d="M18 30C18 22 22 18 28 16"/>
+</svg><div class="tpc" id="tPct">100%</div><div class="tsub" id="tSub">Full</div></div>
+</div>
+<button type="button" class="rxh" id="rxHome" hidden></button>
+<div class="hact"><button class="logb" id="add" type="button" hidden aria-label="Log a past session"><span class="hb1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Log past</span><span class="hb2">already happened</span></button><div id="runBox"><button type="button" class="go" id="runGo" aria-label="Start now, counts live"><span class="hb1"><i class="livedot" aria-hidden="true"></i>Start now</span><span class="hb2">counts live</span></button><div id="runOn" hidden><div class="runl"><i class="livedot" aria-hidden="true"></i>Live</div><div class="runt" id="runT">0:00</div><div class="runb"><button type="button" class="go" id="runStop">Stop and save</button><button type="button" id="runX">Cancel</button></div></div></div></div>
+<p class="note runhint" id="runHint" hidden>Start now counts the time for you. Tap Stop when you are done.</p>
+<div id="hStreak"></div>
+</section>
+
+<div id="todayBox">
+<section class="card soft" id="crewHome" hidden></section>
+<section class="card evc" id="evCard" hidden></section>
+<section class="card b" id="dchCard">
+<h2 id="dchH" role="button" tabindex="0" aria-expanded="false">Today's challenge</h2>
+<p class="dsum" id="dchSum"></p>
+<div id="dch"></div>
+</section>
+</div>
+
+</div>
+</div>
+
+<div id="entriesView" hidden>
+<div class="stack">
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">All sessions</h2><button type="button" id="enBack">Back</button></div>
+<p class="sub" id="enCount"></p>
+<div class="chips" id="enTags"></div>
+<div class="seg" id="enSort"><button type="button" data-s="new" aria-pressed="true">Newest first</button><button type="button" data-s="old" aria-pressed="false">Oldest first</button></div>
+<ul id="enList" style="margin-top:8px"></ul>
+<div class="row" style="margin-top:8px"><button type="button" id="enMore" hidden>Show more</button></div>
+</section>
+</div>
+</div>
+<div id="statsView" hidden>
+<div class="sgrid" id="sg"></div>
+</div>
+
+<div id="friendsView" hidden>
+<div id="fList" class="stack home">
+<div class="fhd"><h2 class="fht">Friends <span class="cnt" id="frCount"></span></h2><div class="fha"><button type="button" id="fInvite">Invite</button><button type="button" class="go" id="fAddBtn" aria-expanded="false">+ Add</button></div></div>
+<form id="addForm" class="fadd" hidden><label for="fq" style="margin-top:0">Friend's username</label><div style="display:flex;gap:10px"><input type="text" id="fq" maxlength="21" placeholder="username" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex:1;width:auto;min-width:0"><button type="submit" class="go">Add</button></div></form>
+<p class="note" id="fMsg" role="status"></p>
+<section class="card b" id="rqCard" hidden></section>
+<div id="frE"></div>
+<div id="feedWrap" hidden><div class="fey"><span>Activity</span><button type="button" id="feedAll">See all</button></div><div id="feedTop" class="feedl"></div></div>
+<div id="cmpWrap"><div class="eyebrow">Compete</div>
+<div class="cmpt">
+<button type="button" class="ctile" data-cmp="duCard"><span class="ck">Duel</span><b id="ctDu">Duel a friend</b><span id="ctDuS">1 vs 1, from 5 minutes to 30 days</span></button>
+<button type="button" class="ctile" data-cmp="crewCard"><span class="ck">Crew tank</span><b id="ctCr">Start a crew</b><span id="ctCrS">Fill one tank together, up to 30 people</span><i class="ctbar" id="ctCrB" hidden><u></u></i></button>
+</div></div>
+<div class="fempty" id="fEmpty" hidden><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 14c3 0 6 1.5 6 5"/></svg><h3>Add your first friend</h3><p>See how long it has been since their last load. They see yours too, and you can hide your stats in Settings.</p><div class="row"><button type="button" class="go" data-fadd="1">Add friend</button><button type="button" data-finv="1">Invite</button></div></div>
+<p class="note" id="fNote">Demo: the user list is three sample names with made-up sessions. Real usernames need the Supabase backend. Your logs stay in this browser only.</p>
+</div>
+<div id="fDetail" hidden>
+<div class="fhead"><button type="button" id="fBack">Back</button><button type="button" id="fMore" aria-label="More options" aria-expanded="false">&#8943;</button></div><div class="fwho"><span id="fAv"></span><div id="fName"></div></div><div class="fnick"><input type="text" id="fNick" maxlength="24" placeholder="Add a nickname" aria-label="Nickname"><button type="button" id="fNickSave" class="go">Save</button></div><p class="sub fnickh" style="margin:6px 4px 12px">Only you can see this name. It replaces the username everywhere in your app.</p>
+<div id="fBody"></div>
+</div>
+</div>
+
+<div id="rewardsView" hidden>
+<div class="sgrid" id="rw"></div>
+</div>
+
+<div id="profileView" hidden>
+<div class="sgrid" id="pf"></div>
+<div class="stack home" style="margin-top:10px"><section class="card" id="socCard"><h2>Your social</h2>
+<div hidden><label for="psBio">Bio</label><input type="text" id="psBio" maxlength="80" autocomplete="off"></div>
+<label for="psNm" style="margin-top:0">Nudge message</label><input type="text" id="psNm" maxlength="80" placeholder="thinks your tank is full" autocomplete="off">
+<p class="note">Friends see: <b id="psNmP"></b></p>
+<label for="psInv">Invite message</label><input type="text" id="psInv" maxlength="100" placeholder="Add me on Creamer" autocomplete="off">
+<p class="note">Sent with Invite: <b id="psInvP"></b></p>
+</section></div>
+</div>
+
+<div id="settingsView" class="sov" hidden>
+<div class="sbox" role="dialog" aria-modal="true" aria-label="Settings">
+<div class="sbh"><button type="button" id="setBack" hidden aria-label="Back to settings">Back</button><h2 id="setT">Settings</h2><button type="button" id="setX">Close</button></div>
+<div class="stack home">
+<div id="setMenu"></div>
+<section class="card">
+<h2>Account</h2>
+<div class="kv"><span>Username</span><b id="sName">–</b></div>
+<div class="kv"><span>Email</span><b id="sMail">–</b></div>
+<form id="nameForm" novalidate>
+<label for="nn" class="fl">Change username</label>
+<input type="text" id="nn" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="new username" style="width:100%" aria-describedby="nMsg">
+<p class="note" id="nMsg" role="status" style="min-height:1.4em"></p>
+<button type="submit" class="go" id="nGo" disabled style="width:100%">Change username</button>
+</form>
+</section>
+<section class="card b">
+<h2>Password</h2>
+<form id="pwForm" novalidate>
+<label for="pCur" class="fl">Current password</label>
+<input type="password" id="pCur" autocomplete="current-password" style="width:100%">
+<label for="pNew" class="fl">New password (8+ characters)</label>
+<input type="password" id="pNew" autocomplete="new-password" style="width:100%">
+<p class="note" id="pMsg" role="status" style="min-height:1.4em"></p>
+<button type="submit" style="width:100%">Change password</button>
+</form>
+</section>
+<section class="card">
+<h2>Profile</h2>
+<label for="bio" class="fl" style="margin-top:0">Bio (up to 80 characters)</label>
+<input type="text" id="bio" maxlength="80" placeholder="Say something" style="width:100%">
+<p class="note">Shown on your profile and to friends.</p>
+</section>
+<section class="card" id="pinCard">
+<h2>PIN lock</h2>
+<div class="kv"><span>PIN</span><b id="pinState">Off</b></div>
+<div class="row" style="flex-wrap:wrap;gap:10px;margin-top:10px"><button type="button" class="go" id="pinSet">Set a PIN</button><button type="button" id="pinOff" hidden>Remove PIN</button></div>
+<label for="pinAfter">Lock again after leaving the app for</label>
+<select id="pinAfter"><option value="0">Right away</option><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="60">1 hour</option></select>
+<p class="note">The PIN is stored on this device only. If you forget it, log out from the lock screen and log back in with your password.</p>
+</section>
+<section class="card b">
+<h2>Privacy</h2>
+<div class="lab"><span>Who can see my stats</span></div>
+<div class="seg" id="visSeg"><button type="button" data-v="0" aria-pressed="true">Only me</button><button type="button" data-v="1" aria-pressed="false">My friends</button></div>
+<div class="kv" style="margin-top:12px"><span>Findable by username</span><button type="button" id="tFind" role="switch" aria-checked="true">On</button></div>
+<p class="note">Private: friends see no stats. Findable off: nobody can add you by username.</p>
+</section>
+<section class="card">
+<h2>Preferences</h2>
+<div class="lab" style="margin-top:0"><span>Time format</span></div>
+<div class="seg" id="fmtSeg"><button type="button" data-v="1" aria-pressed="true">24-hour</button><button type="button" data-v="0" aria-pressed="false">12-hour</button></div>
+<div class="sec" data-nosub>Wording</div>
+<p class="sub" data-nosub style="margin-top:0">Word used for a load (a released session), everywhere in the app. Pick from the list.</p>
+<select id="wSel" data-nosub aria-label="Word for a load"></select>
+<div id="wCustom" hidden data-nosub>
+<label for="wS">Singular</label>
+<input type="text" id="wS" maxlength="20" autocomplete="off" spellcheck="false" placeholder="one word" style="width:100%">
+<label for="wP">Plural (empty keeps the same word)</label>
+<input type="text" id="wP" maxlength="20" autocomplete="off" spellcheck="false" placeholder="optional" style="width:100%">
+</div>
+<p class="sub" data-nosub>Preview: <b id="wEx">1 load, 5 loads</b></p>
+<div class="sec">New session defaults</div>
+<div hidden><label for="dRate">Rating <b id="dRateV">5</b></label><input type="range" id="dRate" min="1" max="10" value="5"></div>
+<label for="dLen" style="margin-top:0">Length <b id="dLenV">10 min</b></label>
+<input type="range" id="dLen" min="1" max="60" value="10">
+<div class="lab setrow"><span id="dRelLab">Released?</span></div>
+<div class="seg" id="dRel"><button type="button" data-v="1" aria-pressed="true">Yes</button><button type="button" data-v="0" aria-pressed="false">No</button></div>
+</section>
+<section class="card">
+<h2>Tank</h2>
+<label for="tankSel" style="margin-top:0">Recharge time</label>
+<select id="tankSel"><option value="1">1 hour</option><option value="3">3 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24">1 day</option><option value="36">1.5 days</option><option value="48">2 days</option><option value="72">3 days</option><option value="120">5 days</option><option value="168">1 week</option><option value="336">2 weeks</option><option value="custom">Custom</option></select><div id="tankC" hidden style="display:none;gap:8px;margin-top:8px"><input type="number" id="tankN" min="1" max="999" inputmode="numeric" aria-label="Amount" style="flex:1"><select id="tankU" aria-label="Unit" style="width:auto"><option value="1">hours</option><option value="24">days</option></select></div>
+<p class="note">The tank on Home shows how full you are. It empties when you log a load (a released session) and fills back up over this time. For some people that is an hour, for others 3 days. Friends see a small version of your tank next to your name.</p>
+</section>
+<section class="card b">
+<h2>Tags</h2>
+<form id="tagForm" style="display:flex;gap:10px;margin-top:0">
+<input type="text" id="tagIn" maxlength="24" placeholder="New tag" autocomplete="off" aria-label="New tag" style="flex:1;width:auto;min-width:0">
+<button type="submit" class="go">Add</button>
+</form>
+<p class="note" id="tagMsg" role="status" style="min-height:1.4em"></p>
+<div class="chips" id="tagList"></div>
+<p class="note">Add as many as you like. They show up when you log a session, and you can pick any of them. Removing a tag keeps it on old sessions.</p>
+</section>
+<section class="card">
+<h2>Feedback</h2>
+<div class="kv"><span>Tap sounds</span><button type="button" id="tSnd" role="switch" aria-checked="true">On</button></div>
+<div class="kv"><span>Tap vibration</span><button type="button" id="tHap" role="switch" aria-checked="true">On</button></div>
+<div class="kv"><span>Save effect</span><button type="button" id="tFx" role="switch" aria-checked="true">On</button></div>
+<div class="kv"><span>Notifications</span><button type="button" id="tNot" role="switch" aria-checked="true">On</button></div>
+<div class="kv"><span>Pop-up messages</span><button type="button" id="tPop" role="switch" aria-checked="true">On</button></div>
+</section>
+<section class="card">
+<h2>Data</h2>
+<p class="note" id="dWhere" style="margin-top:0">Everything is stored in this browser only.</p>
+<div class="col"><button type="button" id="dCopy">Copy my data</button><button type="button" id="dReset">Erase my data</button></div>
+<p class="note" id="dMsg" role="status" style="min-height:1.4em"></p>
+<p class="note legal"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></p>
+</section>
+<section class="card b">
+<h2>Session</h2>
+<div class="col"><button type="button" id="dLogout">Log out</button><button type="button" id="dDelete">Delete account</button></div>
+</section>
+<section class="card" id="faqCard">
+<h2>Common questions</h2>
+<details><summary>What is Creamer?</summary><p>A private tracker. You log sessions with a rating, a from and to time, a yes or no and optional tags. The app turns them into stats, streaks, challenges and rewards. It stores numbers and times only.</p></details>
+<details><summary>How do I add a session?</summary><p>Tap Log a session on the Home screen. Set the rating and times, pick tags, then save. Defaults come from Settings.</p></details>
+<details><summary>How do I remove a session?</summary><p>On Home tap Show more, or open All sessions. Tap Remove on the session, then tap again to confirm.</p></details>
+<details><summary>What is a crew?</summary><p>A crew is you and up to 7 friends sharing one tank. Every session anyone in the crew logs this week fills it. Fill it to the goal before Monday and everyone gets an award with the crew's name on it. Crew members see how many sessions each member logged this week, even if their stats are private. You can be in one crew at a time.</p></details>
+<details><summary>What are surprise events?</summary><p>Events pop up at random times and last from one hour to a whole day. When one is live it shows on Home with its rule and a countdown. Log a session that fits the rule while it is live and you get the bonus. Everyone gets the same events at the same time.</p></details>
+<details><summary>What are LoadDrops?</summary><p>LoadDrops (LDs for short) are the currency. You earn them from sessions, streaks, challenges and badges. Your balance is the white drop at the top. Spend LDs in the Shop: open Rewards, then Shop.</p></details>
+<details><summary>What are XP and levels?</summary><p>XP counts every drop you have ever earned, spent or not. Levels use XP, so spending LDs never lowers your level.</p></details>
+<details><summary>Who can see my stats?</summary><p>Only you, unless you pick "My friends" under Privacy. Then your accepted friends can see your sessions.</p></details>
+<details><summary>How do friends and duels work?</summary><p>Open Friends and type a username. They have to accept. Duels and the weekly league need friends whose stats are set to "My friends".</p></details>
+<details><summary>Can I change the word used in the app?</summary><p>Yes. Pick or type a word under Wording in Settings. It changes everywhere in the app on your screen.</p></details>
+<details><summary>I forgot my password</summary><p>Log out, type your email on the login screen and tap Forgot password. A reset link arrives by email.</p></details>
+<details><summary>How do I erase my data or delete my account?</summary><p>Both buttons are under Data in Settings. Each needs a second tap to confirm.</p></details>
+<div class="row" style="margin-top:12px"><button type="button" id="welAgain">Show the welcome tour</button></div>
+</section>
+<section class="card">
+<h2>About</h2>
+<div class="kv"><span>Version</span><b>Creamer 0.2 (demo)</b></div>
+<div class="kv"><span>Age confirmation</span><b>18+ confirmed</b></div>
+</section>
+</div>
+</div>
+</div>
+</div>
+
+<p class="toast" id="toast" role="status" hidden></p>
+<div id="nots" aria-live="polite"></div>
+<div class="wel" id="gjoin" hidden role="dialog" aria-modal="true" aria-label="Create an account">
+<div class="card welBox"><div id="gjBody"><h2>Unlock the full app</h2><p class="gjp">You are in guest mode. Your sessions stay on this device only.</p>
+<ul class="gjl"><li>+100 LDs welcome bonus</li><li>Your guest sessions carry over</li><li>Saved to your account, on any device</li><li>Friends, duels and crews</li><li>Shop, challenges, badges and leagues</li></ul></div>
+<div class="welNav"><button type="button" id="gjNo">Keep trying</button><button type="button" id="gjYes" class="go">Create account</button></div></div>
+</div>
+<div id="onb" hidden role="dialog" aria-modal="true" aria-label="Set up your profile"><div class="onbin">
+<div class="onbtop"><button type="button" id="onbBack">Back</button><div id="onbDots"></div><span style="width:44px"></span></div>
+<section class="onbc"><p class="onbk">Step 1 of 5</p><h2 class="onbh">What should friends call you?</h2><p class="onbp">Your name shows above your @ on your profile, in friends lists and in the feed. Any name, any language.</p>
+<label class="onbl" for="onbName">Your name</label><input type="text" id="onbName" maxlength="30" autocomplete="nickname" placeholder="Name or nickname" style="margin-top:6px"><p class="onbnote" id="onbHello"></p></section>
+<section class="onbc"><p class="onbk">Step 2 of 5</p><h2 class="onbh">Pick your word</h2><p class="onbp">What do you call it? The app will use your word everywhere.</p>
+<div id="onbWord"></div><label class="onbl" for="onbOwn">Or type your own</label><input type="text" id="onbOwn" maxlength="16" autocomplete="off" placeholder="Your word" style="margin-top:6px"><div id="onbPrev" class="nolw"></div></section>
+<section class="onbc"><p class="onbk">Step 3 of 5</p><h2 class="onbh nolw" id="onbQT">How fast do you recharge?</h2><p class="onbp nolw" id="onbPT">After a load your tank empties. This is how long it takes to fill back up.</p><div id="onbTank" role="group" aria-label="Recharge time"></div><div class="onbrow" id="onbTC" hidden><input type="number" id="onbTN" min="1" max="999" inputmode="numeric" aria-label="Amount" style="margin-top:12px"><select id="onbTU" aria-label="Unit" class="onbsel"><option value="1">hours</option><option value="24">days</option></select></div><p class="onbnote" id="onbTMsg"></p></section>
+<section class="onbc"><p class="onbk">Step 4 of 5</p><h2 class="onbh nolw" id="onbQ3">When was your last load?</h2><p class="onbp">This starts your timer and your tank from the right moment.</p>
+<label class="onbl" for="onbWhen">Date and time</label><input type="datetime-local" id="onbWhen" style="margin-top:6px">
+<p class="onbl">How was it?</p><div id="onbRate" role="group" aria-label="Rating from 1 to 10"></div><p class="onbnote" id="onbLMsg" role="alert"></p></section>
+<section class="onbc"><p class="onbk">Step 5 of 5</p><h2 class="onbh">Add a friend</h2><p class="onbp">Creamer is better with friends. Add someone by their username, or skip and do it later from Friends.</p><button type="button" id="onbPub" class="onbsw" role="switch" aria-checked="true"><span><b>Friends can see my stats</b><small>Turn it off any time in Settings</small></span><i></i></button>
+<label class="onbl" for="onbFr">Their username</label><div class="onbrow"><input type="text" id="onbFr" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="username" style="margin-top:6px"><button type="button" id="onbFrGo">Add</button></div><p class="onbnote" id="onbFrMsg" role="status"></p></section>
+<div class="onbfoot"><button type="button" id="onbNext">Continue</button><button type="button" id="onbSkip">Skip</button></div>
+</div></div>
+<div class="wel" id="wel" hidden role="dialog" aria-modal="true" aria-label="Welcome">
+<div class="card welBox"><div class="welDots" id="welDots"></div><div id="welBody"></div>
+<div class="welNav"><button type="button" id="welSkip">Skip</button><button type="button" id="welNext" class="go">Next</button></div></div>
+</div>
+<nav class="tabs" aria-label="Sections" hidden><button type="button" id="tHome" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button><button type="button" id="tStats" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-8"/></svg>Stats</button><button type="button" id="tFriends" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.7 0 4.5 1.8 4.5 4.5"/></svg>Friends</button><button type="button" id="tRewards" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3"/><path d="M12 13v4M8 20h8M10 17h4"/></svg>Rewards</button><button type="button" id="tProfile" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</button></nav>
+
+
+<div class="gate" id="auth" hidden role="dialog" aria-modal="true" aria-label="Creamer" style="z-index:95">
+<div class="lp">
+<section class="wsec wfinal"><div class="wc wnarrow">
+<div class="card gc" id="authCard">
+<div class="seg" id="authTabs"><button type="button" data-m="in" aria-pressed="true">Log in</button><button type="button" data-m="up" aria-pressed="false">Create account</button></div>
+<form id="authForm" novalidate>
+<div id="fUser" hidden>
+<label for="aUser" class="fl">Username</label>
+<input type="text" id="aUser" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Letters, numbers, underscore" style="width:100%" aria-describedby="aUMsg">
+<p class="note" id="aUMsg" role="status" style="min-height:1.4em;margin:6px 0 0"></p>
+<p class="note hint" id="uHint">3 to 20 characters. Friends add you by this. You can add a display name later in your profile.</p>
+</div>
+<div id="fEmail">
+<label for="aEmail" class="fl">Email</label>
+<input type="email" id="aEmail" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" style="width:100%">
+<p class="note hint" id="eHint" hidden>Used only to sign in and reset your password. Never shown to anyone.</p>
+</div>
+<label for="aPass" class="fl" id="lblPass">Password</label>
+<div class="pw"><input type="password" id="aPass" autocomplete="current-password" placeholder="8+ characters" style="flex:1;width:auto"><button type="button" id="aShow" aria-pressed="false">Show</button></div>
+<div id="fConf" hidden>
+<label for="aConf" class="fl">Repeat password</label>
+<input type="password" id="aConf" autocomplete="new-password" placeholder="Same password again" style="width:100%">
+</div>
+<p class="note" id="aMsg" role="alert" style="min-height:1.4em"></p>
+<button type="submit" class="go" id="aGo" style="width:100%">Log in</button>
+<p class="note hide-in agree">By creating an account you confirm you are 18 or older and agree to the <a href="terms.html">Terms of use</a> and <a href="privacy.html">Privacy policy</a>, including storing the sessions you log.</p>
+<button type="button" class="linkb" id="aForgot">Forgot password?</button>
+</form>
+<div class="lbot"><b>No account? No problem.</b><p>You can try Creamer first, with nothing to sign up for.</p><button type="button" data-go="guest" id="aGuest">Try it as a guest</button></div>
+<p class="note" id="aNote" style="text-align:center">Demo mode: accounts live in this browser only. Real sign-in comes with the backend.</p>
+</div>
+</div></section>
+<footer class="wfoot"><div class="wc"><span>Creamer · 18+</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div></footer>
+</div>
+</div>
+
+<div class="ov cmpov" id="cmpOv" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Compete"><div class="cmphd"><button type="button" id="cmpX" aria-label="Close">&#215;</button></div><div id="cmpBody">
+<section class="card crewc" id="crewCard"></section>
+<section class="card soft" id="duView" hidden></section>
+<section class="card soft" id="duCard">
+<div class="duhd"><h2 class="duh">Throw down</h2></div>
+<div class="dupost" id="duPost"></div>
+<label for="duQ" class="duk">Opponent</label>
+<div class="duq"><span>@</span><input type="text" id="duQ" placeholder="type a username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24"></div>
+<div class="dusug" id="duSug" role="group" aria-label="Friends"></div>
+<p class="dunone" id="duNone" hidden></p>
+<select id="duF" class="vh" tabindex="-1" aria-hidden="true"></select>
+<span class="duk">What counts</span>
+<div class="dust" id="duSt" role="radiogroup" aria-label="What counts"></div>
+<select id="duS" class="vh" tabindex="-1" aria-hidden="true"><option value="n">Most sessions</option><option value="l">Most loads</option><option value="m">Most minutes</option><option value="a">Best average rating</option><option value="d">Most active days</option></select>
+<span class="duk">Length</span>
+<div class="dulen" id="duLen" role="group" aria-label="Length"></div>
+<select id="duD" class="vh" tabindex="-1" aria-hidden="true"><option value="60">1 hour</option><option value="1440">1 day</option><option value="4320" selected>3 days</option><option value="10080">7 days</option><option value="custom">Custom</option></select><div id="duDC" hidden style="display:none;gap:8px;margin-top:8px"><input type="number" id="duN" min="1" max="999" inputmode="numeric" aria-label="Duel length" placeholder="45" style="flex:1"><select id="duU" aria-label="Unit" style="width:auto"><option value="1">minutes</option><option value="60">hours</option><option value="1440">days</option></select></div>
+<div hidden><label for="duK">Stake</label><select id="duK"><option value="0">No stake</option></select></div>
+<button type="button" class="go dugo" id="duGo">THROW DOWN</button>
+<p class="note" id="duMsg" role="status" style="min-height:1.4em"></p>
+<div id="duList" hidden></div><div id="duHist" hidden></div>
+<p class="note" id="duNote">They get a notification and need to accept. Win and you get an award with their name on it.</p>
+</section>
+</div></div></div>
+<div class="ov sov2" id="feedOv" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Activity"><div class="cmphd"><h2 style="margin:0;flex:1">Activity</h2><button type="button" class="ovx" data-close="feedOv" aria-label="Close">&#215;</button></div><div id="feedFull" class="feedl"></div></div></div>
+<div class="ov sov2" id="rxOv" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Pick a reaction"><div class="cmphd"><h2 style="margin:0;flex:1">React</h2><button type="button" class="ovx" data-close="rxOv" aria-label="Close">&#215;</button></div><div class="rxpick" id="rxPick"></div><p class="note" style="text-align:center">One reaction each. Tap yours again to remove it.</p></div></div>
+<div class="ov sov2" id="nmOv" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="nmT"><h2 id="nmT" style="margin:0 0 6px">Your nudge message</h2><p class="sub" style="margin:0 0 10px">Write it once. Every nudge you send uses it. You can change it in Profile.</p><label for="nmIn" style="margin-top:0">Message</label><input type="text" id="nmIn" maxlength="80" placeholder="thinks your tank is full" autocomplete="off"><p class="note">Your friend sees: <b id="nmPrev"></b></p><div class="row"><button type="button" data-close="nmOv">Cancel</button><button type="button" class="go" id="nmGo">Save and nudge</button></div></div></div>
+<div class="ov lgov" id="ov" hidden>
+<div class="card lg" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="lggrab"></div>
+<div class="lghd"><h2 id="mt">Log a load</h2><button type="button" id="cancel" class="lgx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="lghero"><div class="lghl"><div class="lgk" id="rtLab">Rating</div><div class="lgnum"><span id="lgN">?</span><small>/10</small></div><div class="lgsum" id="lgSum"></div></div><div class="lgtk"><span id="lgTk"></span><span id="lgTkT"></span></div></div>
+<span class="rtq" id="rtV" hidden></span>
+<div class="rtg lgrt" id="rtG" role="radiogroup" aria-labelledby="rtLab"><button type="button" role="radio" aria-checked="false" data-r="1">1</button><button type="button" role="radio" aria-checked="false" data-r="2">2</button><button type="button" role="radio" aria-checked="false" data-r="3">3</button><button type="button" role="radio" aria-checked="false" data-r="4">4</button><button type="button" role="radio" aria-checked="false" data-r="5">5</button><button type="button" role="radio" aria-checked="false" data-r="6">6</button><button type="button" role="radio" aria-checked="false" data-r="7">7</button><button type="button" role="radio" aria-checked="false" data-r="8">8</button><button type="button" role="radio" aria-checked="false" data-r="9">9</button><button type="button" role="radio" aria-checked="false" data-r="10">10</button></div>
+<p class="note rterr" id="rtErr" role="alert" hidden>Pick a rating from 1 to 10 first.</p>
+<input type="hidden" id="rt" value="">
+<div class="seg lgrel" id="rel" role="group" aria-label="Released or held"><button type="button" data-v="1" aria-pressed="true" id="relYes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg><span>Released</span></button><button type="button" data-v="0" aria-pressed="false">Held</button></div>
+<p class="lgnote"><span id="relLab" hidden>Released?</span>Released empties your tank and restarts your timer. <span id="holdHint"></span></p>
+<div class="lgc">
+<div class="lgrow"><span class="lgk">Started</span><div class="lgdt"><input type="date" id="td" aria-label="Start date" min="2000-01-01"><input type="time" id="tf" aria-label="Start time"></div></div>
+<span class="lgk">Lasted</span>
+<div class="lglen" id="lgLen" role="group" aria-label="How long it lasted"><button type="button" data-m="5" aria-pressed="false">5 min</button><button type="button" data-m="10" aria-pressed="false">10 min</button><button type="button" data-m="20" aria-pressed="false">20 min</button><button type="button" data-m="30" aria-pressed="false">30 min</button><button type="button" data-m="45" aria-pressed="false">45 min</button><button type="button" data-m="c" aria-pressed="false">Custom</button></div>
+<div class="lgrow" id="lgEnd" hidden><span class="lgk">Ended</span><div class="lgdt"><input type="date" id="te" aria-label="End date" min="2000-01-01"><input type="time" id="tt" aria-label="End time"></div></div>
+<div class="note" id="durV" role="alert"></div>
+</div>
+<span class="lgk" id="tagLab">Tags</span>
+<div class="lgtags"><div class="chips" id="tagBox"></div><button type="button" class="lgadd" id="lgTagAdd">+ Add</button></div>
+<div class="lgtagin" id="lgTagIn" hidden><input type="text" id="lgTagT" maxlength="24" placeholder="New tag" aria-label="New tag" autocomplete="off"><button type="button" id="lgTagGo">Add</button></div>
+<p class="note" id="tagNone" hidden></p>
+<button type="button" id="save" class="go lgsave">SAVE</button>
+<button type="button" id="lgDel" hidden>Delete this session</button>
+</div>
+</div>
+

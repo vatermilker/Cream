@@ -1,0 +1,117 @@
+/* ===================== v4: settings internals, PIN lock, inbox activity ===================== */
+/* settings sheet header: full width, frosted, no half-cut card behind it */
+html[data-theme] #settingsView .sbh{position:sticky!important;top:-18px!important;z-index:6!important;margin:-18px -16px 10px!important;padding:18px 16px 14px!important;border-radius:36px 36px 0 0;background:rgba(12,7,9,.88)!important;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+
+/* section labels */
+html[data-theme] #settingsView .acc .acb>section.card{padding:14px 0 6px!important}
+html[data-theme] #settingsView .acc .acb>section.card>h2{display:flex;align-items:center;gap:10px;font:800 11.5px "Barlow Condensed",sans-serif!important;letter-spacing:.22em!important;color:#8d8d9b!important;margin:2px 0 10px!important}
+html[data-theme] #settingsView .acc .acb>section.card>h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent)}
+html[data-theme] #settingsView .acc .acb>section.card+section.card{border-top:0!important}
+
+/* rows */
+html[data-theme] #settingsView .acb .kv,html[data-theme] #settingsView .acb .lab,html[data-theme] #settingsView .acb .setrow{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:50px;margin:0!important;padding:4px 0!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.06)!important;background:none!important}
+html[data-theme] #settingsView .acb .kv>span,html[data-theme] #settingsView .acb .lab>span{font:600 16px "Barlow Condensed",sans-serif!important;color:#f4f4f7!important;letter-spacing:0!important;text-transform:none!important}
+html[data-theme] #settingsView .acb .kv>b{font:700 16px "Barlow Condensed",sans-serif!important;color:#b9b9c7!important;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme] #settingsView .acb .lab{flex-wrap:wrap}
+
+/* field labels */
+html[data-theme] #settingsView .acb label,html[data-theme] #settingsView .acb .sub,html[data-theme] #settingsView .acb .fl{display:block;font:600 14px "Barlow Condensed",sans-serif!important;color:#b9b9c7!important;margin:14px 0 6px!important;letter-spacing:.01em!important;text-transform:none!important}
+html[data-theme] #settingsView .acb .sec{margin:0!important;padding:0!important;border:0!important;background:none!important}
+
+/* inputs and selects: inset metal wells */
+html[data-theme] #settingsView .acb :is(input[type="text"],input[type="password"],input[type="number"],input[type="email"],select){display:block;width:100%!important;box-sizing:border-box;height:50px!important;min-height:50px!important;margin:6px 0 0!important;padding:0 16px!important;border-radius:14px!important;border:1px solid #2c2c37!important;border-top-color:#0a0a0d!important;border-bottom-color:#3a3a46!important;background:linear-gradient(180deg,#07070a,#111116)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.7)!important;color:#f4f4f7!important;font:600 17px "Barlow Condensed",sans-serif!important;letter-spacing:.01em!important;outline:none;transition:border-color .15s,box-shadow .15s}
+html[data-theme] #settingsView .acb :is(input,select)::placeholder{color:#5d5d69!important}
+html[data-theme] #settingsView .acb :is(input[type="text"],input[type="password"],input[type="number"],select):focus{border-color:#e11d48!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 0 3px rgba(225,29,72,.2)!important}
+html[data-theme] #settingsView .acb select{-webkit-appearance:none;appearance:none;padding-right:44px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff6b88' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/16px,linear-gradient(180deg,#07070a,#111116)!important}
+html[data-theme] #settingsView .acb label>input,html[data-theme] #settingsView .acb label>select{margin-top:6px!important}
+
+/* buttons: metal by default, red for the main action, outline red for destructive */
+html[data-theme] #settingsView .acb button:not([role="switch"]):not(.seg button):not(.seg>button):not(.chips button){display:flex;align-items:center;justify-content:center;width:100%;height:48px!important;min-height:48px!important;margin:12px 0 0!important;padding:0 18px!important;border-radius:14px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.22)!important;background:linear-gradient(180deg,#26262e,#131318)!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)!important;color:#f4f4f7!important;font:700 17px "Barlow Condensed",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;text-shadow:none!important;transition:transform .12s,filter .12s}
+html[data-theme] #settingsView .acb button:not([role="switch"]):active{transform:scale(.98);filter:brightness(1.15)}
+html[data-theme] #settingsView .acb button.go{border-color:#ff4d6d!important;border-bottom-color:#7d0c26!important;background:linear-gradient(180deg,#ff2d55,#e11d48 55%,#9d0f30)!important;box-shadow:0 10px 22px -10px rgba(225,29,72,.75),inset 0 1px 0 rgba(255,255,255,.28)!important;color:#fff!important}
+html[data-theme] #settingsView .acb :is(#dReset,#dDelete,#pinOff){background:linear-gradient(180deg,#1a0a0f,#0e0709)!important;border-color:#5a1a2a!important;border-top-color:#7a2438!important;color:#ff8aa2!important}
+html[data-theme] #settingsView .acb .row,html[data-theme] #settingsView .acb .col{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin:4px 0 0!important}
+html[data-theme] #settingsView .acb .row>button,html[data-theme] #settingsView .acb .col>button{margin-top:8px!important}
+html[data-theme] #settingsView .acb .row>button[hidden]{display:none!important}
+html[data-theme] #settingsView .acb .row:has(>button[hidden]){grid-template-columns:1fr}
+html[data-theme] #settingsView .acb #dLogout{grid-column:1/-1}
+
+/* segmented controls */
+html[data-theme] #settingsView .acb .seg{display:inline-grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px!important;padding:3px!important;margin:0!important;border-radius:13px!important;border:1px solid #2c2c37!important;border-top-color:#08080a!important;background:#08080b!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.7)!important;flex:none;min-width:170px}
+html[data-theme] #settingsView .acb .seg>button{height:36px!important;min-height:36px!important;margin:0!important;padding:0 14px!important;border-radius:10px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#8d8d9b!important;font:700 15px "Barlow Condensed",sans-serif!important;letter-spacing:.02em!important;white-space:nowrap;width:auto}
+html[data-theme] #settingsView .acb .seg>button[aria-pressed="true"]{background:linear-gradient(180deg,#ff2d55,#c8103a)!important;color:#fff!important;box-shadow:0 4px 12px -4px rgba(225,29,72,.7),inset 0 1px 0 rgba(255,255,255,.3)!important}
+html[data-theme] #settingsView .acb .lab>.seg,html[data-theme] #settingsView .acb .setrow>.seg{margin-left:auto!important}
+
+/* sliders */
+html[data-theme] #settingsView .acb input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:8px 0 4px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html[data-theme] #settingsView .acb input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#9d0f30,#e11d48 var(--rp,50%),#26262e var(--rp,50%));box-shadow:inset 0 1px 2px rgba(0,0,0,.7)}
+html[data-theme] #settingsView .acb input[type="range"]::-moz-range-track{height:6px;border-radius:3px;background:#26262e}
+html[data-theme] #settingsView .acb input[type="range"]::-moz-range-progress{height:6px;border-radius:3px;background:#e11d48}
+html[data-theme] #settingsView .acb input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;border:0;background:var(--v3chr);box-shadow:0 3px 8px rgba(0,0,0,.7)}
+html[data-theme] #settingsView .acb input[type="range"]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:0;background:#d7dade;box-shadow:0 3px 8px rgba(0,0,0,.7)}
+html[data-theme] #settingsView .acb label:has(>input[type="range"]){display:block}
+html[data-theme] #settingsView .acb label:has(>input[type="range"]) b{float:right;color:#f4f4f7}
+
+/* notes */
+html[data-theme] #settingsView .acb .note,html[data-theme] #settingsView .acb p:not(.sub){font:500 13.5px/1.45 "Barlow Condensed",sans-serif!important;color:#7d7d8a!important;margin:10px 0 0!important}
+html[data-theme] #settingsView .acb .note b{color:#d9d9e0!important}
+
+/* tags */
+html[data-theme] #settingsView .acb .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px!important}
+html[data-theme] #settingsView .acb .chips>*{border-radius:999px!important;border:1px solid #3a3a46!important;border-top-color:rgba(255,255,255,.2)!important;background:linear-gradient(180deg,#22222a,#131318)!important;color:#f4f4f7!important;font:700 14px "Barlow Condensed",sans-serif!important;height:34px!important;min-height:34px!important;padding:0 12px!important;width:auto!important;margin:0!important}
+html[data-theme] #settingsView .acb form:has(#tagIn){display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+
+/* common questions */
+html[data-theme] #settingsView .acb details{border:0!important;border-bottom:1px solid rgba(255,255,255,.06)!important;background:none!important;margin:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+html[data-theme] #settingsView .acb summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 0!important;font:700 16px "Barlow Condensed",sans-serif!important;color:#f4f4f7!important;cursor:pointer}
+html[data-theme] #settingsView .acb summary::-webkit-details-marker{display:none}
+html[data-theme] #settingsView .acb summary::after{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ff6b88' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/12px no-repeat,#16161c;box-shadow:0 0 0 1px #34343f;transition:transform .2s}
+html[data-theme] #settingsView .acb details[open] summary::after{transform:rotate(45deg)}
+html[data-theme] #settingsView .acb details>p{margin:0 0 14px!important;color:#b9b9c7!important;font-size:15px!important}
+
+/* ===================== PIN lock ===================== */
+html #pinLock{background:radial-gradient(120% 55% at 50% 0%,#3a0a18 0%,#140609 55%,#08080b 100%)!important;color:#f4f4f7!important}
+html #pinLock .pl-in{max-width:340px}
+html #pinLock .pl-logo{display:flex;justify-content:center;margin:0 0 26px!important;font-size:0!important}
+html #pinLock .pl-logo svg{width:190px;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+html #pinLock .pl-t{font:400 32px/1 "Bebas Neue",sans-serif!important;letter-spacing:.04em!important;text-transform:uppercase;color:#fff!important}
+html #pinLock .pl-s{font:600 15px "Barlow Condensed",sans-serif!important;color:#ff8aa2!important;margin-top:8px!important;min-height:1.4em}
+html #pinLock .pl-dots{gap:20px!important;margin:18px 0 34px!important}
+html #pinLock .pl-dots i{width:16px!important;height:16px!important;border-radius:50%;background:#0b0b0e!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 0 0 1.5px #5d606a!important;transform:none!important;transition:background .15s,box-shadow .15s,transform .15s!important}
+html #pinLock .pl-dots i.on{background:radial-gradient(circle at 35% 30%,#ff7a95,#e11d48 55%,#8a0c2a)!important;box-shadow:0 0 0 1.5px #ff4d6d,0 0 14px rgba(225,29,72,.7)!important;transform:scale(1.08)!important}
+html #pinLock .pl-pad{grid-template-columns:repeat(3,78px)!important;justify-content:center;gap:18px 26px!important}
+html #pinLock .pl-pad button{width:78px!important;height:78px!important;min-height:0!important;padding:0!important;border-radius:50%!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.26)!important;border-bottom-color:#0a0a0d!important;background:radial-gradient(90% 90% at 30% 20%,#2a2a33,#141419 60%,#0c0c10)!important;box-shadow:0 10px 22px -10px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)!important;color:#f4f4f7!important;font:400 36px/1 "Bebas Neue",sans-serif!important;letter-spacing:0!important;text-shadow:none!important;transition:transform .1s,background .1s}
+html #pinLock .pl-pad button:not(.pl-alt):active{transform:scale(.93);background:radial-gradient(90% 90% at 30% 20%,#ff2d55,#c8103a 60%,#7d0c26)!important;border-color:#ff4d6d!important}
+html #pinLock .pl-pad .pl-alt{border:0!important;background:transparent!important;box-shadow:none!important;color:#b9b9c7!important;font:700 16px "Barlow Condensed",sans-serif!important;letter-spacing:.04em!important}
+html #pinLock .pl-pad .pl-alt[data-k="b"]{font-size:0!important}
+html #pinLock .pl-pad .pl-alt[data-k="b"]::before{content:"";width:30px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9d9e0' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z'/%3E%3Cpath d='M17 9l-5 6M12 9l5 6'/%3E%3C/svg%3E") center/contain no-repeat}
+html #pinLock .pl-pad .pl-alt:active{transform:scale(.93);color:#fff!important}
+html #pinLock .pl-pad .pl-alt[hidden]{display:block!important;visibility:hidden}
+html #pinLock .pl-link{margin-top:30px!important;background:none!important;border:0!important;box-shadow:none!important;color:#ff6b88!important;font:700 15px "Barlow Condensed",sans-serif!important;letter-spacing:.02em}
+
+/* ===================== Friends activity lives in the inbox ===================== */
+#feedWrap,#nudgeBar{display:none!important}
+#rxOv,#feedOv{z-index:95!important}
+#ibx .ibact .fitem{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.05);background:none!important;border-radius:0!important;margin:0!important;box-shadow:none!important}
+#ibx .ibact .fitem:last-child{border-bottom:0}
+#ibx .ibact .fitem.new{background:linear-gradient(90deg,rgba(225,29,72,.1),transparent 70%)!important}
+#ibx .ibact .fitem>.av,#ibx .ibact .fitem>span:first-child{flex:none}
+#ibx .ibact .fitx{flex:1;min-width:0}
+#ibx .ibact .fitt{font:600 16px/1.25 "Barlow Condensed",sans-serif;color:#f4f4f7}
+#ibx .ibact .fitt b{font-weight:800}
+#ibx .ibact .fitm{font:600 13px "Barlow Condensed",sans-serif;color:#8d8d9b;margin-top:2px}
+#ibx .ibact .rxrow{margin-top:8px}
+#ibx .ibact .ibnlog{display:flex;gap:8px;margin-top:10px}
+#ibx .ibact .ibnlog button{height:36px;padding:0 16px;border-radius:11px;font:700 15px "Barlow Condensed",sans-serif;border:1px solid #34343f;border-top-color:rgba(255,255,255,.2);background:linear-gradient(180deg,#26262e,#131318);color:#f4f4f7}
+#ibx .ibact .ibnlog button.go{border-color:#ff4d6d;background:linear-gradient(180deg,#ff2d55,#e11d48 55%,#9d0f30);color:#fff}
+#ibx .ibmore{width:100%;height:46px;border:0;border-top:1px solid rgba(255,255,255,.05);background:none;color:#ff6b88;font:700 15px "Barlow Condensed",sans-serif}
+html[data-theme] #settingsView .acb #tagForm{display:grid!important;grid-template-columns:1fr 104px;gap:10px!important;align-items:center}
+html[data-theme] #settingsView .acb #tagForm>*{margin:0!important}
+html[data-theme] #settingsView .acb .sec{display:block;font:800 13px "Barlow Condensed",sans-serif!important;color:#f4f4f7!important;letter-spacing:.04em!important;margin:18px 0 0!important}
+html[data-theme] #settingsView .acb label[for="dLen"],html[data-theme] #settingsView .acb label[for="dRate"]{display:flex!important;justify-content:space-between;margin-top:10px!important}
+html[data-theme] #settingsView .acb label[for="dLen"] b,html[data-theme] #settingsView .acb label[for="dRate"] b{color:#f4f4f7}
+html[data-theme] #settingsView .acb #dDelete{grid-column:1/-1}
+html #pinLock .pl-pad button{display:flex!important;align-items:center;justify-content:center}
+html #pinLock .pl-pad .pl-alt[data-k="b"]::before{display:block}
+
+

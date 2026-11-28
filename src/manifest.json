@@ -1,0 +1,32 @@
+{
+ "styles": [
+  "00-fonts.css",
+  "10-legacy.css",
+  "20-v3.css",
+  "21-boot.css",
+  "30-v4-settings-pin-inbox.css",
+  "31-history.css",
+  "32-crew-card.css",
+  "33-landing.css",
+  "34-desktop.css",
+  "90-legacy-tail.css"
+ ],
+ "scripts": [
+  "05-errors.js",
+  "10-core.js",
+  "20-v3-shell.js",
+  "21-v3-home.js",
+  "22-v3-profile-stats.js",
+  "23-v3-friend.js",
+  "24-v3-rewards.js",
+  "25-v3-settings.js",
+  "26-v3-auth.js",
+  "27-boot.js",
+  "30-v4-settings-pin-inbox.js",
+  "31-history.js",
+  "32-crew-card.js",
+  "33-landing.js",
+  "34-desktop.js",
+  "99-start.js"
+ ]
+}
