@@ -399,3 +399,6 @@ html.lvmini #toast{bottom:calc(176px + env(safe-area-inset-bottom,0px))!importan
 #statsView #sg.v3st{align-items:stretch!important}
 
 
+
+/* rounded containers that clip their rows: isolate so Safari clips composited children to the corners */
+.v3card,#ibx .ibl,.hxl2,.v3st .strec,.v3lk .lkg,#settingsView .acc,#duCard .dust,.evm>.in{isolation:isolate}

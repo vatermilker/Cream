@@ -1,0 +1,121 @@
+/* ===================== calm pass =====================
+   One spaced capital label per card at most, quieter labels, and bright red only on the main action of a screen.
+   Small status signals (live dot, unread counts) stay red. */
+
+/* card titles: still capitals, but smaller spacing and muted */
+.v3 .v3k,#ibx .ibst,.fsec span,.fdlive,.awsec,html[data-theme] .v3rw .awsec,.hxc .hxday,#duCard .duk,#crewCard .cxk,#ov .lg .lgk,.pk,.fey,.spk2,.evm .k{letter-spacing:.1em!important;color:#9a9aa8!important}
+
+/* secondary labels inside a card: plain sentence case */
+.awst span,.fdst,.fdend span,.v3 .v3tkl span,#crewCard .cxtkl span,.hxsum small,.dvgrid small,#crewCard .cxaf small,.ctile .ck,.splab,.pef>label,.pef>.pel,html[data-theme] #auSh label.fl,.pft,.v3pf .pftag{text-transform:none!important;letter-spacing:.01em!important;font-weight:600!important;color:#8e8e9c!important}
+.awst span{font-size:14px!important}
+.fdst{font-size:13px!important}
+html[data-theme] #auSh label.fl{font-size:14px!important}
+
+/* countdowns: "2D 15H left" on one line, no seconds */
+.fdend{display:flex!important;flex-direction:row!important;align-items:baseline;justify-content:center;gap:6px}
+.fdend span{font-size:14px!important;order:2}
+
+/* the tab bar: a quiet metal pill instead of a red glow */
+nav.tabs.v3dock .dkp{background:linear-gradient(180deg,#34343e,#1b1b22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.14)!important}
+
+/* selected chips and segments: white outline, no red */
+html[data-theme] #frE .fseg button[aria-pressed="true"],html[data-theme] #frE .lnf button[aria-pressed="true"],html[data-theme] #duCard .dusug button[aria-pressed="true"],html[data-theme] #ov .lg #tagBox button[aria-pressed="true"]{border-color:rgba(255,255,255,.7)!important;background:rgba(255,255,255,.08)!important;color:#fff!important}
+html[data-theme] .v3st .stseg button[aria-pressed="true"],html[data-theme] #settingsView .acb .seg>button[aria-pressed="true"],html[data-theme] #ov .lg .lglen button[aria-pressed="true"],html[data-theme] #duCard .dulen button[aria-pressed="true"],html[data-theme] #crewCard .cxseg button[aria-pressed="true"],html[data-theme] #ov .lg .lgrel button[data-v="1"][aria-pressed="true"]{background:linear-gradient(180deg,#f4f4f7,#b9bdc5)!important;border-color:#fff!important;color:#0b0b0e!important;box-shadow:none!important}
+
+/* rows and tags */
+.flr.me{border-color:#3a3a46!important;background:#15151b!important}
+.ftag{background:transparent!important;color:#c9c9d4!important;border:1px solid #3a3a46}
+.lnc .fduel.hot{border-color:#3a3a46!important}
+
+/* duel and crew cards: dark metal, not a red wash */
+.fduel{background:radial-gradient(90% 70% at 50% 0%,#1f1f27 0%,#101015 60%,#09090c 100%)!important}
+
+/* avatars: graphite with a chrome ring */
+.v3 .v3av>i,.lnc .tc2 .v3av>i{background:radial-gradient(circle at 35% 30%,#4a4a56,#17171d 72%)!important}
+
+/* your tank: chrome rim like everyone else's */
+.fqtk.me{background:linear-gradient(160deg,#ffffff,#b9bdc5 35%,#3b3e45 52%,#d7dade 70%,#8a8f98)!important}
+
+/* popups and sheets: no red halo */
+@media (min-width:700px){#hx .hxs,#ibx .ibs,#auSh .aus{box-shadow:0 40px 100px -30px rgba(0,0,0,.9)!important}}
+.evm .rwd{text-transform:none!important;letter-spacing:.01em!important}
+html[data-theme] #hmA #dchCard.shine{border-color:#2c2c37!important;border-top-color:rgba(255,255,255,.2)!important}
+#homeView #dchCard.up{border-left-width:1px!important;border-left-color:#2c2c37!important}
+#ov .lg .lghero{background:radial-gradient(90% 80% at 30% 0%,#1f1f27 0%,#101015 60%,#09090c 100%)!important}
+html[data-theme] #ov .lg .lgrt button[aria-checked="true"]{border-color:#fff!important}
+
+/* rewards: what you earned, big; what is locked, folded into one line */
+.v3rw .rwct{flex:none;font:600 15px "Barlow Condensed",sans-serif;color:#b9b9c7;white-space:nowrap}
+.v3rw .rwnew .awi{filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))!important}
+.v3rw .awg.awbig{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:16px}
+html[data-theme] .v3rw .awg.awbig .awt{padding:14px 10px 14px!important}
+.v3rw .awg.awbig .awt b{font-size:19px}
+.v3rw .awmore{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:16px 18px;border-radius:18px;background:var(--v3metal);border:1px solid #2c2c37;border-top-color:rgba(255,255,255,.2);color:#d7d7e0;font:600 17px "Barlow Condensed",sans-serif;cursor:pointer}
+.v3rw .awmore svg{transform:rotate(90deg);transition:transform .2s;opacity:.7}
+.v3rw .awmore[aria-expanded="true"] svg{transform:rotate(-90deg)}
+.v3rw .awg.awlk{margin-top:10px;gap:8px!important}
+.v3rw .awg.awlk .awt{opacity:.75}
+@media (min-width:960px){#rw .awg.awbig{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important}}
+
+/* first visit: the tank and one button, nothing else */
+html.fresh #hmA .hmk,html.fresh #hmA #runBox,html.fresh #hmA #dchCard,html.fresh #hmA .hmlast,html.fresh #hmA #rxHome,html.fresh #evTop{display:none!important}
+html.fresh #hmA .hact{grid-template-columns:1fr!important}
+html[data-theme].fresh #hmA #add{background:var(--v3red)!important;border:0!important;box-shadow:0 10px 30px rgba(225,29,72,.38),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html.fresh #hmA #add .hb2{display:none}
+html.fresh #hmA .hmt{font-size:44px!important;color:#d7d7e0}
+html.fresh #hmA .hms small{max-width:260px;margin:0 auto;display:block;font-size:16px;line-height:1.35}
+html.nofr #friendsView .fha{visibility:hidden}
+#fEmpty .flink{display:block;margin:12px auto 0;background:none!important;border:0!important;box-shadow:none!important;color:#b9b9c7!important;font:600 15px "Barlow Condensed",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;height:auto!important;padding:6px!important}
+#fEmpty .row .go{min-width:200px}
+.pffresh{display:none;margin:18px 4px 0;text-align:center;color:#9a9aa8;font:600 16px/1.4 "Barlow Condensed",sans-serif}
+html.fresh .pffresh{display:block}
+html.fresh #pf .pfsince,html.fresh #pfStatsOpen{display:none!important}
+html[data-theme] .v3rw .awmore{width:100%!important;height:auto!important;display:flex!important;align-items:center;justify-content:space-between;margin:12px 0 0!important;padding:16px 18px!important;border-radius:18px!important;background:var(--v3metal)!important;border:1px solid #2c2c37!important;border-top-color:rgba(255,255,255,.2)!important;color:#d7d7e0!important;font:600 17px "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+
+/* ===== inbox: metal and dark red ===== */
+#ibx .ibs{background:radial-gradient(120% 26% at 50% 0%,rgba(225,29,72,.16),transparent 70%),linear-gradient(180deg,#101015,#09090c 40%)!important;gap:10px!important}
+#ibx .ibhd .v3big{font-size:42px;background:linear-gradient(180deg,#ffffff,#b9bdc5 60%,#8a8f98);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ibx .v3sec{margin-top:6px}
+#ibx .v3sec small{color:#8e8e9c}
+html[data-theme] #ibx .ibl{background:linear-gradient(180deg,#18181f,#0f0f14)!important;border:1px solid #2a2a33!important;border-top-color:rgba(255,255,255,.16)!important;border-radius:20px!important;box-shadow:0 12px 28px rgba(0,0,0,.45)!important}
+#ibx .ibi,#ibx .ibact .fitem{padding:14px 16px!important;border-top:1px solid rgba(255,255,255,.06)!important;border-bottom:0!important;background:none!important}
+#ibx .ibl>:first-child{border-top:0!important}
+#ibx .ibic{width:44px;height:44px;border-radius:50%;padding:1.5px}
+#ibx .ibic>span{border-radius:50%;background:radial-gradient(circle at 35% 30%,#33333d,#121217 72%)}
+#ibx .ibic svg{stroke:#f4f4f7}
+#ibx .ibt b{font:700 17px/1.2 "Barlow Condensed",sans-serif;color:#f4f4f7}
+#ibx .ibi.rd .ibt b{color:#c9c9d4}
+#ibx .ibt small{font:600 14px/1.3 "Barlow Condensed",sans-serif;color:#8e8e9c}
+#ibx .ibtm{font:600 13px "Barlow Condensed",sans-serif;color:#7d7d8a}
+#ibx .ibdot{box-shadow:none}
+html[data-theme] #ibx .ibbt button.go,#ibx .ibact .ibnlog button.go{background:linear-gradient(180deg,#f4f4f7,#b9bdc5)!important;border-color:#fff!important;color:#0b0b0e!important}
+#ibx .ibact .fitem.new{background:linear-gradient(90deg,rgba(255,255,255,.04),transparent 80%)!important}
+#ibx .ibact .fitem>.av{width:44px!important;height:44px!important;font-size:18px!important;box-shadow:0 0 0 1.5px #b9bdc5,0 6px 14px rgba(0,0,0,.5);color:#fff}
+#ibx .ibact .fitt{font-size:17px!important}
+#ibx .ibact .fitm{font-size:14px!important;color:#7d7d8a!important}
+#ibx .rxrow{margin-top:10px!important}
+#ibx .rxc{min-height:32px!important;padding:0 12px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.2)!important;background:linear-gradient(180deg,#22222a,#131318)!important;color:#e4e4ec!important;font:700 14px "Barlow Condensed",sans-serif!important}
+#ibx .rxadd{border-style:solid!important}
+#ibx .rxc svg{opacity:.85}
+#ibx .ibmore{color:#d7d7e0!important}
+#ibx .ibnone{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:56px 20px 48px;color:#8e8e9c}
+#ibx .ibnone svg{width:30px;height:30px;fill:none;stroke:#b9bdc5;stroke-width:1.8;margin-bottom:6px}
+#ibx .ibnone b{font:400 28px/1 "Bebas Neue",sans-serif;color:#f4f4f7;letter-spacing:.02em}
+#ibx .ibnone small{font:600 15px/1.4 "Barlow Condensed",sans-serif;max-width:260px}
+
+/* remaining red on secondary screens */
+.v3pf .h2hr i.w{background:#f4f4f7!important;border-color:#f4f4f7!important;color:#0b0b0e!important}
+html[data-theme] #settingsView [role="switch"][aria-checked="true"]{background:linear-gradient(90deg,#5b5e66,#b9bdc5)!important}
+html[data-theme] .wrap>header.v3h .gear[aria-pressed="true"]{background:linear-gradient(180deg,#34343e,#1b1b22)!important;border-color:rgba(255,255,255,.3)!important}
+.v3lk .lknew{background:transparent!important;border:1px solid rgba(255,255,255,.6);color:#f4f4f7!important}
+html[data-theme] .v3lk .lkbt.on{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.4)!important;color:#f4f4f7!important}
+.v3rw .lkb svg{stroke:#f4f4f7}
+#duCard .dupost{background:linear-gradient(105deg,#22222a 0%,#14141a 49.6%,#16171c 50.4%,#0b0b0e 100%)!important}
+#duCard .duq:focus-within{border-color:rgba(255,255,255,.6)!important}
+#duCard .duq>span{color:#b9bdc5!important}
+#duCard .dusug i{background:radial-gradient(circle at 35% 30%,#4a4a56,#17171d 72%)!important;box-shadow:0 0 0 1.5px #b9bdc5}
+html[data-theme] #duCard .dust button[aria-checked="true"]{background:linear-gradient(160deg,#24242c,#15151b)!important}
+#duCard .dust button[aria-checked="true"] i{border-color:#f4f4f7!important;background:radial-gradient(circle,#f4f4f7 45%,transparent 50%)!important}
+.hxc>.v3sec small{color:#b9b9c7!important}
+.v3lk .lkt .v3bar>i,.v3lk .lkt .v3bar>span{background:linear-gradient(90deg,#8a8f98,#f4f4f7)!important}
+#hmA #hmAll{color:#b9b9c7!important}

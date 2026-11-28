@@ -726,8 +726,8 @@ header h1{display:inline-flex!important;align-items:center;white-space:nowrap}
 
 /* ===== website landing ===== */
 #auth[hidden]{display:none!important}
-#auth.m-up:not([hidden]){display:block!important;padding:0!important;overflow-y:auto}
-#auth.m-up .lp{max-width:none!important;display:block!important;margin:0;gap:0}
+#auth.m-up:not([hidden]),#auth.m-in:not([hidden]){display:block!important;padding:0!important;overflow-y:auto}
+#auth.m-up .lp,#auth.m-in .lp{max-width:none!important;display:block!important;margin:0;gap:0}
 .wc{width:100%;max-width:1120px;margin:0 auto;padding:0 20px;box-sizing:border-box}
 .wk{margin:0 0 8px!important;font-size:13px!important;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--t-acc2,#ff6b88)!important;text-align:left}
 .wh{margin:0 0 12px!important;font-size:clamp(36px,10vw,64px)!important;line-height:1.02!important;color:var(--t-ink,#f4f4f7)!important;font-family:var(--t-fd,inherit);text-align:left!important;letter-spacing:.01em}
@@ -923,7 +923,7 @@ html.awlock,html.awlock body{overflow:hidden}
 .awhint{font-size:13px;color:#b9b9c7;margin:0;letter-spacing:.05em}
 #awN{font:400 52px/1 "Bebas Neue",sans-serif;margin:10px 0 0;text-align:center;letter-spacing:.02em;color:#fff}
 #awD{margin:4px 0 0;color:#d6d6e0;font-size:17px;text-align:center}
-.awst{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:18px;border-radius:18px;overflow:hidden;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 42%,rgba(225,29,72,.4));box-sizing:border-box}
+.awst{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:18px;border-radius:18px;overflow:hidden;isolation:isolate;padding:0;border:1px solid transparent;background:linear-gradient(#24242c,#24242c) padding-box,linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 42%,rgba(255,255,255,.22)) border-box;box-sizing:border-box}
 .awst.one{grid-template-columns:minmax(0,1fr)}
 .awst>div{background:#0f0f14;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .awst span{font:800 11.5px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9b9c7}

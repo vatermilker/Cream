@@ -88,7 +88,7 @@ function evAwards() {
 }
 
 /* ---------- the glow card at the top of Home ---------- */
-function evClock(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return ('0' + Math.floor(s / 3600)).slice(-2) + ':' + ('0' + Math.floor(s % 3600 / 60)).slice(-2) + ':' + ('0' + s % 60).slice(-2); }
+function evClock(ms) { return cdTxt(ms) + ' LEFT'; }
 var EVSEC = '';
 function evPreview(o, got) {
   var rw = got ? got.rw : evReward(o);

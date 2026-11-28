@@ -15,13 +15,13 @@ function v3friendHtml(u) {
   var cn = canNudge(n), nudged = S.nudged && S.nudged[n] === socDK();
   h += '<div class="pfact"><button type="button" class="v3btn red" data-fv="duel">CHALLENGE<small>start a duel</small></button>' +
     '<button type="button" class="v3btn ' + (cn ? 'chrome' : 'ghost') + '"' + (cn ? ' data-nudge="' + esc(n) + '"' : ' disabled') + '>' + (nudged ? 'NUDGED' : 'NUDGE') + '<small>' + (nudged ? 'again tomorrow' : cn ? 'sends your message' : 'when their tank is full') + '</small></button></div>';
-  if (!u.priv) h += '<div class="v3card pfn3"><div><div class="v3big">' + v3weekCount(es) + '</div><small>this week</small></div><div><div class="v3big">' + avgOf(c.sum, c.n) + '</div><small>avg rating</small></div><div><div class="v3big" style="color:#ff6b88">' + curStreak(es) + '</div><small>day streak</small></div></div>';
+  if (!u.priv) h += '<div class="v3card pfn3"><div><div class="v3big">' + v3weekCount(es) + '</div><small>this week</small></div><div><div class="v3big">' + avgOf(c.sum, c.n) + '</div><small>avg rating</small></div><div><div class="v3big">' + curStreak(es) + '</div><small>day streak</small></div></div>';
   var ds = (G.du || []).filter(function (d) { return d.f === n && d.done && d.res; }).sort(function (a, b) { return (a.b || a.cid || 0) - (b.b || b.cid || 0); });
   var w = ds.filter(function (d) { return d.res === 'w'; }).length, l = ds.filter(function (d) { return d.res === 'l'; }).length;
   var live = (G.du || []).filter(function (d) { return d.f === n && !d.done && !d.pend; })[0];
   var tanks = (typeof CREWS !== 'undefined' ? CREWS.list : []).filter(function (cr) { return (cr.members || []).some(function (m) { return m.n === n && m.st === 'in'; }); }).map(function (cr) { return cr.name; });
   h += '<div class="v3card pfh2h"><div class="v3sec"><span class="v3k">You vs ' + esc((dn || n)) + '</span><small>' + ds.length + (ds.length === 1 ? ' duel' : ' duels') + '</small></div>' +
-    (ds.length ? '<div class="h2hs"><div><div class="v3big">' + w + '</div><small>you won</small></div><span class="v3big" style="font-size:30px;color:#6b6b78">:</span><div><div class="v3big" style="color:#ff6b88">' + l + '</div><small>they won</small></div></div>' +
+    (ds.length ? '<div class="h2hs"><div><div class="v3big">' + w + '</div><small>you won</small></div><span class="v3big" style="font-size:30px;color:#6b6b78">:</span><div><div class="v3big">' + l + '</div><small>they won</small></div></div>' +
       '<div class="h2hr">' + ds.slice(-8).map(function (d) { return '<i class="' + (d.res === 'w' ? 'w' : '') + '">' + (d.res === 'w' ? 'W' : d.res === 'l' ? 'L' : 'D') + '</i>'; }).join('') + '</div>' : '<p class="v3note" style="margin-top:8px">No duels yet. Win one and you get an award with their name on it.</p>') +
     (live ? '<div class="h2hf"><span>Live now</span><b>' + esc(DS[live.st][0]) + ' · ends in ' + fmtGap(live.b - Date.now()) + '</b></div>' : '') +
     (tanks.length ? '<div class="h2hf"><span>Tanks together</span><b>' + esc(tanks.join(' · ')) + '</b></div>' : '') + '</div>';

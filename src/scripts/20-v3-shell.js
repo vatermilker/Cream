@@ -171,13 +171,12 @@ function ibRow(x, st) {
 function ibRender() {
   inbLoad();
   var nd = ibNeeds(), wt = ibWaiting(), h = '';
-  h += '<div class="v3sec"><span class="v3k">Needs you</span><small>' + nd.length + '</small></div>';
-  h += '<div class="v3card ibl">' + (nd.length ? nd.map(function (x) { return ibRow(x, 'p'); }).join('') : '<div class="ibempty">Nothing to answer. You are all caught up.</div>') + '</div>';
+  if (nd.length) h += '<div class="v3sec"><span class="v3k">Needs you</span><small>' + nd.length + '</small></div><div class="v3card ibl">' + nd.map(function (x) { return ibRow(x, 'p'); }).join('') + '</div>';
   if (wt.length) h += '<div class="v3sec"><span class="v3k">Waiting on them</span><small>' + wt.length + '</small></div><div class="v3card ibl">' + wt.map(function (x) { return ibRow(x, 'p'); }).join('') + '</div>';
-  h += '<div class="v3sec"><span class="v3k">Updates</span><small>' + (INB.length ? 'tap one to open it' : '') + '</small></div>';
-  h += '<div class="v3card ibl">' + (INB.length ? INB.slice(0, 50).map(function (x) {
+  if (INB.length) h += '<div class="v3sec"><span class="v3k">Updates</span></div>';
+  h += (INB.length ? '<div class="v3card ibl">' + INB.slice(0, 50).map(function (x) {
     return '<button type="button" class="ibi' + (x.rd ? ' rd' : '') + '" data-ibgo="' + esc(x.id) + '"><span class="ibic"><span>' + v3i(x.k === 'friend' ? 'user' : x.k === 'duel' ? 'swords' : x.k === 'tank' ? 'tank' : x.k === 'award' ? 'award' : x.k === 'streak' ? 'flame' : 'star', 20) + '</span></span><span class="ibt"><b>' + esc(x.title) + '</b>' + (x.text ? '<small>' + esc(x.text) + '</small>' : '') + '</span><span class="ibtm">' + v3ago(x.t) + (x.rd ? '' : '<i class="ibdot"></i>') + '</span></button>';
-  }).join('') : '<div class="ibempty">New awards, finished duels, filled tanks and friend news show up here.</div>') + '</div>';
+  }).join('') + '</div>' : '');
   $('ibBody').innerHTML = h;
 }
 function ibOpen() { if (!uid) return; ibRender(); $('ibx').hidden = false; document.documentElement.classList.add('awlock'); setTimeout(function () { INB.forEach(function (x) { x.rd = true; }); inbSave(); bellSync(); }, 1200); }

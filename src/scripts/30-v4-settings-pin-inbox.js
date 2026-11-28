@@ -56,8 +56,8 @@ function actHtml(x, seen) {
     oR.apply(this, arguments);
     var it = actItems(), seen = +(document.getElementById('ibx').getAttribute('data-seen') || actSeen()), b = $('ibBody');
     if (!b || GUEST) return;
-    var h = '<div class="v3sec"><span class="v3k">Friends</span><small>' + (it.length ? 'this week' : '') + '</small></div>';
-    h += '<div class="v3card ibl ibact">' + (it.length ? it.slice(0, ACTN).map(function (x) { return actHtml(x, seen); }).join('') + (it.length > ACTN ? '<button type="button" class="ibmore" id="ibMore">Show ' + Math.min(20, it.length - ACTN) + ' more</button>' : '') : '<div class="ibempty">When friends log, hit a streak, react or nudge you, it shows up here.</div>') + '</div>';
+    var h = it.length ? '<div class="v3sec"><span class="v3k">Friends</span></div><div class="v3card ibl ibact">' + it.slice(0, ACTN).map(function (x) { return actHtml(x, seen); }).join('') + (it.length > ACTN ? '<button type="button" class="ibmore" id="ibMore">Show ' + Math.min(20, it.length - ACTN) + ' more</button>' : '') + '</div>' : '';
+    if (!h && !b.children.length) h = '<div class="ibnone">' + v3i('bell', 30) + '<b>All quiet</b><small>Awards, duels, crew tanks and friend news show up here.</small></div>';
     b.insertAdjacentHTML('beforeend', h);
   };
   var oB = bellSync; bellSync = function () {

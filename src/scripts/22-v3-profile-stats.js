@@ -9,11 +9,11 @@ function v3weekBars(es) {
 function v3weekCount(es) { var a = winOf('w').a; return es.filter(function (x) { return x.t >= a; }).length; }
 function v3sinceBlock(es, th, who, w, h, other) {
   var l = lastOf(es.filter(function (x) { return x.rel; })), lv = tankOf(es, th), ms = (+th > 0 ? +th : tankHrs()) * 3600000, el = l ? Date.now() - l.t : ms, le = lastOf(es);
-  return '<div class="pfsince"><span class="v3k">Since ' + who + ' last load</span><div class="v3big" data-v3since="' + (l ? l.t : '') + '">' + (l ? v3since(l.t, true) : 'NONE YET') + '</div>' +
+  return '<div class="pfsince"><span class="v3k">Since ' + who + ' last load</span><div class="v3big" data-v3since="' + (l ? l.t : '') + '">' + (l ? v3since(l.t) : 'NONE YET') + '</div>' +
     '<div class="v3tk">' + frTank(lv, !other, w, h) + '<div class="v3tkl"><b>' + Math.floor(lv * 100) + '%</b></div></div>' +
     '<div class="sub2">' + (lv >= 1 ? 'Full' : 'Full in ' + fmtGap(ms - el)) + (le ? ' · last one ' + le.rate + '/10, ' + fmtMin(le.dur) : '') + '</div></div>';
 }
-setInterval(function () { if (document.hidden) return; var els = document.querySelectorAll('[data-v3since]'); for (var i = 0; i < els.length; i++) { var t = +els[i].getAttribute('data-v3since'); if (t) els[i].innerHTML = v3since(t, true); } }, 1000);
+setInterval(function () { if (document.hidden) return; var els = document.querySelectorAll('[data-v3since]'); for (var i = 0; i < els.length; i++) { var t = +els[i].getAttribute('data-v3since'); if (t) els[i].innerHTML = v3since(t); } }, 1000);
 function renderProfile() {
   if (!uid || (!CLOUD && !ACC[uid])) return;
   var c = ctxOf(E), es = earnedSet(), dn = cleanName(P.dname), nm = dn || '@' + P.name;
@@ -25,9 +25,9 @@ function renderProfile() {
     (P.bio ? '<p class="pfb" style="margin-top:10px">' + esc(P.bio) + '</p>' : '') +
     '<div class="pftop" style="margin-top:12px;align-items:center"><div class="pftags">' + (title ? '<span class="pftag r">' + esc(title) + '</span>' : '') + (es.og ? '<span class="pftag">Founder</span>' : '') + '<span class="pftag">' + (P.pub ? 'Friends see stats' : 'Stats private') + '</span></div>' +
     '<div class="pfbtns"><button type="button" class="pfic" id="pfEdit" aria-label="Edit profile">' + v3i('edit', 20) + '</button><button type="button" class="pfic" id="pfSetV3" aria-label="Settings">' + v3i('gear', 20) + '</button></div></div></div>' +
-    v3sinceBlock(E, 0, 'your', 150, 230) +
-    '<button type="button" class="v3card pfsc" id="pfStatsOpen"><div class="v3sec" style="width:100%"><span class="v3k">Your stats</span><small style="color:#ff6b88;font-weight:700">Open &#8250;</small></div>' +
-    '<div class="pfsc3" style="width:100%"><div><div class="v3big">' + v3weekCount(E) + '</div><small>this week</small></div><div><div class="v3big" style="color:#ff6b88">' + curStreak(E) + '</div><small>day streak</small></div><div><div class="v3big">' + avgOf(c.sum, c.n) + '</div><small>avg rating</small></div></div>' +
+    v3sinceBlock(E, 0, 'your', 150, 230) + '<p class="pffresh">Your stats and timer show up here after your first session.</p>' +
+    '<button type="button" class="v3card pfsc" id="pfStatsOpen"><div class="v3sec" style="width:100%"><span class="v3k">Your stats</span><small style="font-weight:700">Open &#8250;</small></div>' +
+    '<div class="pfsc3" style="width:100%"><div><div class="v3big">' + v3weekCount(E) + '</div><small>this week</small></div><div><div class="v3big">' + curStreak(E) + '</div><small>day streak</small></div><div><div class="v3big">' + avgOf(c.sum, c.n) + '</div><small>avg rating</small></div></div>' +
     '<div style="width:100%">' + v3weekBars(E) + '</div></button>' +
     '<div class="v3sec"><span class="v3k">Showcase</span><small>' + (pins.length ? 'edit to change' : '') + '</small></div>' +
     (pins.length ? '<div class="pfaw">' + pins.map(function (x) { var k = awKey(x), src = AWC[k]; return '<button type="button" class="awt" data-aw="' + esc(x.key) + '" aria-label="' + esc(x.n) + '"><span class="awi" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span><b>' + esc(x.n) + '</b></button>'; }).join('') + '</div>' : '<p class="v3note">Earn awards in Rewards, then pin your favourite three with the edit button.</p>') +
@@ -72,7 +72,7 @@ function v3Stats() {
   if (!E.length) { el.innerHTML = h + '<div class="v3card stempty">Log your first session and your numbers show up here.</div>'; return; }
   h += '<div class="sttl">' + [['Sessions', S1.n, S0 ? v3dl(S1.n, S0.n) : ''], ['Released', S1.rel, S0 ? v3dl(S1.rel, S0.rel) : ''], ['Time', fmtMin(S1.min), ''], ['Avg rating', S1.n ? S1.avg.toFixed(1) : '–', S0 ? v3dl(S1.avg, S0.avg, true) : '']].map(function (t) { return '<div class="v3card"><div class="v3k" style="font-size:10.5px">' + t[0] + '</div><div style="display:flex;align-items:baseline;margin-top:4px"><span class="v3big">' + t[1] + '</span>' + t[2] + '</div></div>'; }).join('') + '</div>';
   h += '<div class="v3card stc"><div class="v3sec"><span class="v3k">Activity</span><small>red is now</small></div>' + v3bars(STP, R) + '</div>';
-  h += '<div class="v3card st3"><div><div class="v3big" style="color:#ff6b88">' + curStreak(E) + '</div><small>day streak</small></div><div><div class="v3big">' + c.streak + '</div><small>longest</small></div><div><div class="v3big">' + (G.fz || 0) + '</div><small>freezes left</small></div></div>';
+  h += '<div class="v3card st3"><div><div class="v3big">' + curStreak(E) + '</div><small>day streak</small></div><div><div class="v3big">' + c.streak + '</div><small>longest</small></div><div><div class="v3big">' + (G.fz || 0) + '</div><small>freezes left</small></div></div>';
   var src = cur.length >= 5 ? cur : E, hr = [], wd = [0, 0, 0, 0, 0, 0, 0], rt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], i;
   for (i = 0; i < 24; i++) hr.push(0);
   src.forEach(function (x) { var s = new Date(x.t - x.dur * 60000); hr[s.getHours()]++; wd[(s.getDay() + 6) % 7]++; rt[Math.max(1, Math.min(10, x.rate)) - 1]++; });
