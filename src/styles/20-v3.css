@@ -11,7 +11,6 @@ html[data-theme] .v3 .v3btn.red{background:var(--v3red);box-shadow:0 10px 30px r
 html[data-theme] .v3 .v3btn.chrome{background:linear-gradient(160deg,#ffffff,#b9bdc5 40%,#5b5e66);color:#0b0b0e;border:1px solid rgba(255,255,255,.5)}
 html[data-theme] .v3 .v3btn.ghost{background:linear-gradient(180deg,#1a1a21,#0e0e12);border:1px solid #2c2c37;border-top-color:rgba(255,255,255,.2)}
 html[data-theme] .v3 .v3btn:disabled{opacity:.45}
-html[data-theme] .v3 .v3pill{height:40px;padding:0 14px;border-radius:12px;border:1px solid #2c2c37;border-top-color:rgba(255,255,255,.2);background:linear-gradient(180deg,#1a1a21,#0e0e12);color:#f4f4f7;font:700 16px "Barlow Condensed",sans-serif;display:inline-flex;align-items:center;gap:6px}
 .v3 .v3av{border-radius:50%;padding:3px;background:var(--v3chr);box-shadow:0 10px 26px rgba(0,0,0,.6);flex:none;display:block;box-sizing:border-box}
 .v3 .v3av>i{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff4d73,#9d0f30 70%);display:flex;align-items:center;justify-content:center;font:400 1em/1 "Bebas Neue",sans-serif;font-style:normal;color:#fff}
 .v3 .v3tk{position:relative;display:inline-block}
@@ -275,7 +274,6 @@ html[data-theme] .v3rw .lkb{position:relative;height:46px;padding:0 14px 0 10px;
 html[data-theme] .v3rw .awhd{display:none}
 html[data-theme] .v3rw .awsec{font:800 12px "Barlow Condensed",sans-serif!important;letter-spacing:.2em!important;text-transform:uppercase;color:#b9b9c7!important;margin:16px 0 8px!important}
 html[data-theme] .v3rw .awg .awt{background:var(--v3metal)!important;border:1px solid #2c2c37!important;border-top-color:rgba(255,255,255,.2)!important;border-radius:18px!important}
-.v3rw .rwnote{margin:6px 0 0;font-size:14px;color:#8a8a96}
 .v3lk{display:flex;flex-direction:column;gap:14px}
 .v3lk .lkhd{display:flex;align-items:center;gap:10px}
 .v3lk .lkhd .v3big{font-size:40px}
@@ -330,8 +328,7 @@ html[data-theme] #settingsView [role="switch"]::after{content:"";position:absolu
 html[data-theme] #settingsView [role="switch"][aria-checked="true"]::after{left:24px}
 #settingsView .v3ver{text-align:center;font-size:12.5px;color:#6b6b78;margin:4px 0 0}
 
-/* ---------- auth: tank hero ---------- */
-#auth .lhero,#auth .wnav,#auth .whero,#auth .wband,#auth .wfinal>.wc>.wt2,#auth .wfinal>.wc>.wp{display:none!important}
+/* ---------- auth: tank hero ---------- */#auth .wfinal>.wc>.wt2,#auth .wfinal>.wc>.wp{display:none!important}
 #auth .v3au{min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(28px + env(safe-area-inset-top,0px)) 22px calc(26px + env(safe-area-inset-bottom,0px));text-align:center;background:radial-gradient(80% 45% at 50% 40%,rgba(225,29,72,.28),transparent 70%),#08080b;color:#f4f4f7}
 #auth .v3au .aulogo svg{width:190px;height:48px;display:block}
 #auth .v3au .autk{flex:1;display:flex;align-items:center;justify-content:center;min-height:200px}
@@ -348,8 +345,7 @@ html[data-theme] #auth .v3au .autry{color:#d6d6e0;font:700 16px "Barlow Condense
 /* landing sections, metal */
 html[data-theme] #auth .lp{background:#08080b!important}
 html[data-theme] #auth .wsec{background:transparent!important;border-top:1px solid #16161c}
-html[data-theme] #auth .wsec.wsoft{background:linear-gradient(180deg,#0e0e12,#08080b)!important}
-html[data-theme] #auth .wph,html[data-theme] #auth .wcard,html[data-theme] #auth .wprv>div,html[data-theme] #auth details{background:var(--v3metal)!important;border:1px solid #2c2c37!important;border-top-color:rgba(255,255,255,.2)!important;box-shadow:0 10px 24px rgba(0,0,0,.45)!important}
+html[data-theme] #auth details{background:var(--v3metal)!important;border:1px solid #2c2c37!important;border-top-color:rgba(255,255,255,.2)!important;box-shadow:0 10px 24px rgba(0,0,0,.45)!important}
 html[data-theme] #auth .wk{color:#ff6b88!important}
 /* auth sheet */
 #auSh{position:fixed;inset:0;z-index:97;background:rgba(0,0,0,.62);display:flex;flex-direction:column;justify-content:flex-end}

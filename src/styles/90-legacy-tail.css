@@ -23,10 +23,6 @@
 .fdp span{font-size:11px;font-weight:700;color:#55555f;line-height:1.2}
 .fdp.hot{box-shadow:inset -8px -10px 18px rgba(0,0,0,.22),inset 4px 5px 10px rgba(255,255,255,.9),0 0 0 3px var(--t-acc,#e11d48),0 12px 22px -8px rgba(0,0,0,.7)}
 .fdp.dim{background:radial-gradient(circle at 34% 28%,#d6d6de,#8d8d99);}
-.fdn{margin:0 0 12px!important}
-
-/* ===== liquid logo ===== */
-#boot .bmark{overflow:visible}
 .bgls{animation:bgls 2.2s .5s cubic-bezier(.4,0,.2,1) infinite;mix-blend-mode:overlay}
 @keyframes bgls{0%{transform:translateX(0)}60%,100%{transform:translateX(340px)}}
 @media (prefers-reduced-motion:reduce){.bliq{filter:none}.bgls{display:none}}
@@ -55,7 +51,7 @@ html[data-theme] .card.hero{padding-top:20px!important}
 #homeView .card.hero .hact #runGo{width:auto!important;margin:0 auto}
 #homeView .card.hero #hStreak{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
 #homeView .card.hero #hStreak>*{background:transparent!important;border:0!important;padding:0!important;font-size:15px!important;color:var(--t-mute,#b9b9c7)!important;box-shadow:none!important}
-@media (min-width:99999px){#homeView .tank{width:210px}}
+
 
 /* ===== simple friends tab ===== */
 .fhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 2px}
@@ -97,12 +93,9 @@ html[data-theme] .fht{margin:0!important;font-family:var(--t-fd,inherit)!importa
 .fbig b{font:400 clamp(48px,15vw,68px)/1 var(--t-fd,inherit);color:var(--t-ink)}
 .fbig b.fz{font-size:34px;color:var(--t-mute)}
 .fls{margin:8px 0 0!important}
-.fbio{margin:8px 0 0;font-size:16px;color:var(--t-ink)}
 #fDetail .card.hero .tiles{margin-top:14px}
 .fact{display:flex;gap:10px;flex-wrap:wrap}
 .fact button{flex:1 1 160px;min-height:52px}
-#rwComp{margin-top:14px}
-#rwComp[hidden]{display:none}
 
 /* ===== compete tiles ===== */
 #cmpWrap[hidden]{display:none}
@@ -150,9 +143,6 @@ html[data-theme] .fht{margin:0!important;font-family:var(--t-fd,inherit)!importa
 .mtank.big .mto{stroke-width:2.5}
 .ftk span{font:400 22px/1 var(--t-fd,inherit);color:var(--t-ink)}
 @media (max-width:360px){.frr .frt b{font-size:22px}.mtank{width:20px;height:34px}}
-
-/* ===== rating buttons ===== */
-.rtl{display:flex;justify-content:space-between;align-items:baseline}
 .rtq{font-size:15px;color:var(--t-acc2,#ff6b88);font-weight:700}
 .rtq.set{font:400 26px/1 var(--t-fd,inherit);color:var(--t-ink)}
 .rtg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 4px;border-radius:14px}
@@ -174,15 +164,6 @@ html:not(.nofx) .wel:not([hidden])>.welBox,.wel:not([hidden])>*{animation:softIn
 #holo:not([hidden]){animation:softIn .25s ease-out}
 .nt{animation:softIn .25s ease-out!important}
 #pour.in .psheet{animation:pfall .9s cubic-bezier(.45,0,.55,1) forwards!important}
-
-/* ===== even, centered date and time fields ===== */
-.dtr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.dtr input{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%!important;height:54px!important;min-height:54px;padding:0 10px!important;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;text-align-last:center;line-height:normal;font-family:var(--t-fb,inherit);font-size:20px!important;font-weight:600;font-variant-numeric:tabular-nums}
-.dtr input::-webkit-date-and-time-value{text-align:center;margin:0;width:100%;min-height:1.2em}
-.dtr input::-webkit-datetime-edit{padding:0;display:inline-flex;justify-content:center}
-.dtr input::-webkit-datetime-edit-fields-wrapper{padding:0}
-.dtr input::-webkit-calendar-picker-indicator{margin:0 0 0 4px;opacity:.6}
-@media (max-width:360px){.dtr input{font-size:17px!important;padding:0 6px!important}.dtr input::-webkit-calendar-picker-indicator{display:none}}
 
 /* ===== rewards rework ===== */
 .rwbal{display:flex;align-items:center;gap:10px}
@@ -328,9 +309,9 @@ html.nofx .livedot{animation:none}
 .spmb i.on{background:linear-gradient(180deg,#ffffff,#cfcdd6);box-shadow:0 0 18px rgba(255,255,255,.25)}
 .spmb span{font-size:11px;color:var(--t-mute)}
 #sg{row-gap:14px}
-@media (min-width:99999px){.spst{margin:0}.spc{flex-basis:300px}}
+
 #sg>*{order:0!important}
 .spw{opacity:.13!important}
 .spc b{overflow-wrap:normal!important;word-break:normal;font-size:clamp(40px,13vw,58px)!important}
 .spcal svg{max-width:440px;margin:0 auto}
-@media (min-width:99999px){#sg>.spcal,#sg>.spclk{grid-column:auto!important}#sg>.spcal{align-self:stretch}.spc{height:320px}}
+

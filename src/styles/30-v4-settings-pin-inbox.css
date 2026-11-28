@@ -59,7 +59,7 @@ html[data-theme] #settingsView .acb .note b{color:#d9d9e0!important}
 /* tags */
 html[data-theme] #settingsView .acb .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px!important}
 html[data-theme] #settingsView .acb .chips>*{border-radius:999px!important;border:1px solid #3a3a46!important;border-top-color:rgba(255,255,255,.2)!important;background:linear-gradient(180deg,#22222a,#131318)!important;color:#f4f4f7!important;font:700 14px "Barlow Condensed",sans-serif!important;height:34px!important;min-height:34px!important;padding:0 12px!important;width:auto!important;margin:0!important}
-html[data-theme] #settingsView .acb form:has(#tagIn),html[data-theme] #settingsView .acb .tagadd{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+html[data-theme] #settingsView .acb form:has(#tagIn){display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
 
 /* common questions */
 html[data-theme] #settingsView .acb details{border:0!important;border-bottom:1px solid rgba(255,255,255,.06)!important;background:none!important;margin:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
