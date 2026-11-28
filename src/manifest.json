@@ -10,7 +10,8 @@
   "33-landing.css",
   "34-desktop.css",
   "40-events.css",
-  "90-legacy-tail.css"
+  "90-legacy-tail.css",
+  "50-desktop.css"
  ],
  "scripts": [
   "05-errors.js",
@@ -29,6 +30,7 @@
   "33-landing.js",
   "34-desktop.js",
   "40-events.js",
+  "50-desktop.js",
   "99-start.js"
  ]
 }

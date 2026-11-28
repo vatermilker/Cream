@@ -2436,6 +2436,71 @@ html.nofx .livedot{animation:none}
 .spc b{overflow-wrap:normal!important;word-break:normal;font-size:clamp(40px,13vw,58px)!important}
 .spcal svg{max-width:440px;margin:0 auto}
 
+/* ===================== desktop (1100px and wider): sidebar + multi-column screens ===================== */
+.dsklogo{display:none}
+@media (min-width:1100px){
+  /* sidebar */
+  html[data-theme] nav.tabs.v3dock{left:24px!important;right:auto!important;top:24px!important;bottom:24px!important;width:236px!important;max-width:none!important;margin:0!important;display:flex!important;flex-direction:column!important;border-radius:30px!important;padding:3px!important}
+  nav.tabs.v3dock .dsklogo{display:block;padding:22px 18px 14px;border-radius:27px 27px 0 0;background:radial-gradient(120% 100% at 20% 0%,#3a0a18,#120609 70%)}
+  nav.tabs.v3dock .dsklogo svg{width:180px;height:auto;display:block}
+  nav.tabs.v3dock .dk{flex:1;flex-direction:column;align-items:stretch;gap:6px;padding:10px;border-radius:0 0 27px 27px;justify-content:flex-start}
+  nav.tabs.v3dock .dkp{top:0;left:10px;right:10px;width:auto!important;transition:transform .42s cubic-bezier(.3,1.35,.5,1),height .3s}
+  html[data-theme] nav.tabs.v3dock .dk>button{flex:none;height:54px!important;justify-content:flex-start!important;gap:14px!important;padding:0 18px!important;font:400 22px/1 "Bebas Neue",sans-serif!important;letter-spacing:.06em!important;color:#b9b9c7!important}
+  html[data-theme] nav.tabs.v3dock .dk>button:hover{color:#fff!important}
+  nav.tabs.v3dock .dk>button .dkl{display:inline!important}
+  /* main column next to the sidebar */
+  html[data-theme] .wrap{max-width:1180px!important;margin-left:max(292px,calc((100vw - 1180px) / 2 + 130px))!important;margin-right:auto!important;padding:28px 40px 60px!important}
+  .wrap>header.v3h h1{visibility:hidden}
+  body{padding-bottom:0!important}
+
+  html[data-theme] #homeView .stack.home,html[data-theme] #fList.stack.home{max-width:none!important;margin:0!important}
+  /* Home: tank on the left, everything to act on to the right */
+  #hmA{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;row-gap:14px;align-items:start;text-align:center}
+  #hmA>.hmk{grid-column:1;grid-row:1}
+  #hmA>.hmt{grid-column:1;grid-row:2}
+  #hmA>.hmtk{grid-column:1;grid-row:3 / span 4}
+  #hmA>.hms{grid-column:1;grid-row:7}
+  #hmA>#evTop{grid-column:2;grid-row:1 / span 2;margin:0}
+  #hmA>.hact{grid-column:2;grid-row:3;margin:0}
+  #hmA>#dchCard{grid-column:2;grid-row:4;margin:0}
+  #hmA>#rxHome{grid-column:2;grid-row:5}
+  #hmA>.hmlast{grid-column:2;grid-row:6;align-self:start}
+  #hmA>.hmt{font-size:clamp(64px,6vw,96px)!important}
+  #hmA>#evTop[hidden]~.hact{grid-row:1 / span 3;align-self:end}
+
+  /* Friends: live duels and tanks on the left, leaderboard on the right */
+  #frE{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:40px;align-items:start}
+  #frE>.fsto{grid-column:1 / -1}
+  #frE>*{grid-column:1}
+  #frE>.fsec~.fsec,#frE>.fsec~.fsec~*{grid-column:2}
+  #frE>.fsec~.fsec{grid-row:2}
+  #frE>.fsec~.fsec~.fseg{grid-row:3}
+  #frE>.fsec~.fsec~.flb{grid-row:4 / span 4}
+  #frE>#lnRow{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;overflow:visible!important;scroll-snap-type:none!important;padding:0!important;margin:0!important}
+  #frE>#lnRow>.lnc{width:auto!important}
+  #frE>#lnDots{display:none!important}
+  #fList>.fhd,#fList>#fNote{max-width:none}
+
+  /* a friend's page and Profile: two independent columns (built by 50-desktop.js) */
+  .v3pf.dsplit{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:40px;row-gap:14px;align-items:start}
+  .v3pf.dsplit>*:not(.dcol){grid-column:1 / -1}
+  .v3pf.dsplit>.dcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+  #fBody>.v3pf.dsplit>.dcol:first-of-type{position:sticky;top:24px}
+
+  /* Stats: cards two across */
+  #sg.v3st{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  #sg.v3st>.sthd,#sg.v3st>.stseg,#sg.v3st>.stlab,#sg.v3st>.sttl,#sg.v3st>.stall{grid-column:1 / -1}
+
+  /* Rewards: wider trophy wall, Locker in two columns */
+  #rw .awg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important}
+  #rw .v3lk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  #rw .v3lk>.lkhd,#rw .v3lk>.lkpv{grid-column:1 / -1}
+
+  /* sheets and pop-ups open as centred windows */
+  html[data-theme] .ov{align-items:center!important;padding:24px!important}
+  html[data-theme] .ov>.card,html[data-theme] .ov>.sheet{max-width:600px!important;width:100%;border-radius:26px!important;max-height:calc(100dvh - 48px);overflow:auto}
+  #toast{left:calc(50% + 130px)!important}
+}
 </style>
 </head>
 <body>
@@ -6479,7 +6544,9 @@ function dockSync() {
   var dk = document.querySelector('nav.v3dock .dk'); if (!dk) return;
   var pill = dk.querySelector('.dkp'), on = dk.querySelector('button[aria-pressed="true"]:not([hidden])');
   if (!on || !dk.offsetWidth) { pill.style.opacity = '0'; return; }
-  pill.style.opacity = '1'; pill.style.width = on.offsetWidth + 'px'; pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+  pill.style.opacity = '1';
+  if (getComputedStyle(dk).flexDirection === 'column') { pill.style.width = ''; pill.style.height = on.offsetHeight + 'px'; pill.style.transform = 'translateY(' + on.offsetTop + 'px)'; }
+  else { pill.style.height = ''; pill.style.width = on.offsetWidth + 'px'; pill.style.transform = 'translateX(' + on.offsetLeft + 'px)'; }
 }
 function tab(v) {
   if (GUEST && (v === 'friends' || v === 'rewards')) { openJoin(); return; }
@@ -6620,7 +6687,7 @@ function updateBadge() { bellSync(); }
   $('hmAll').addEventListener('click', function () { entFilter = ''; entMax = 50; tab('stats'); });
 })();
 var HM = {k: '', sz: 0};
-function hmSize() { var h = Math.max(190, Math.min(300, Math.round(window.innerHeight * 0.33))); return [Math.round(h * 0.65), h]; }
+function hmSize() { var dk = window.innerWidth >= 1100, h = Math.max(190, Math.min(dk ? 440 : 300, Math.round(window.innerHeight * (dk ? 0.5 : 0.33)))); return [Math.round(h * 0.65), h]; }
 function hmSync() {
   if (!uid || !$('hmA')) return;
   var rel = E.filter(function (x) { return x.rel; }), l = lastOf(rel), le = lastOf(E);
@@ -7510,6 +7577,35 @@ function evTick() {
     var c = document.querySelector('#evTop [data-evend]'); if (c) c.textContent = evClock(+c.getAttribute('data-evend') - Date.now());
     evTick();
   }, 1000);
+})();
+/* ===================== desktop: sidebar logo, live cards without sideways scrolling ===================== */
+(function () {
+  var dk = document.querySelector('nav.v3dock'); if (!dk) return;
+  var lg = document.createElement('div'); lg.className = 'dsklogo'; lg.innerHTML = v3plate('dskplate'); dk.insertBefore(lg, dk.firstChild);
+  var mq = window.matchMedia('(min-width: 1100px)');
+  function sync() { document.documentElement.classList.toggle('dsk', mq.matches); requestAnimationFrame(dockSync); }
+  if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+  sync();
+})();
+/* friend page and profile: two independent columns, so a tall tank never leaves gaps on the right */
+function dskSplit(box, isLeft) {
+  if (!box || box.classList.contains('dsplit')) return;
+  if (!window.matchMedia('(min-width: 1100px)').matches) return;
+  var L = document.createElement('div'), R = document.createElement('div'), top = [];
+  L.className = 'dcol'; R.className = 'dcol';
+  var kids = Array.prototype.slice.call(box.children);
+  kids.forEach(function (c, i) { var w = isLeft(c, i); if (w === 'top') top.push(c); else (w ? L : R).appendChild(c); });
+  box.classList.add('dsplit'); box.innerHTML = '';
+  top.forEach(function (c) { box.appendChild(c); }); box.appendChild(L); box.appendChild(R);
+}
+function dskApply() {
+  dskSplit(document.querySelector('#fBody>.v3pf'), function (c, i) { return i === 0 || /\b(pfsince|hxhint|pfact|pfmenu)\b/.test(c.className); });
+  dskSplit(document.querySelector('#pf>.v3pf'), function (c) { return /\bv3hero\b/.test(c.className) ? 'top' : /\bpfsince\b/.test(c.className); });
+}
+(function () {
+  var a = renderFriendView; renderFriendView = function () { var r = a.apply(this, arguments); try { dskApply(); } catch (e) {} return r; };
+  var b = renderProfile; renderProfile = function () { var r = b.apply(this, arguments); try { dskApply(); } catch (e) {} return r; };
+  window.addEventListener('resize', function () { if (window.innerWidth >= 1100) dskApply(); else if (document.querySelector('.dsplit')) { try { renderFriendView(); renderProfile(); } catch (e) {} } });
 })();
 /* ===== start-up: runs after every other script has set itself up ===== */
 if (CLOUD) cloudInit();
