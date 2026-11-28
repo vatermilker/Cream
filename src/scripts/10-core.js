@@ -122,24 +122,8 @@ function friendSort() {
   }).sort(function (a, b) { return a.gap === b.gap ? (a.n < b.n ? -1 : 1) : b.gap - a.gap; });
 }
 function gapLvl(g) { return g < 0 ? 'x' : g < 43200000 ? '0' : g < 259200000 ? '1' : '2'; }
-var MTN = 0;
 function shortSince(t) { return t.split(' ').slice(0, 2).join(' '); }
 function tankOf(es, h) { var l = lastOf((es || []).filter(function (x) { return x.rel; })), ms = (+h > 0 ? +h : tankHrs()) * 3600000, el = l ? Date.now() - l.t : ms; return Math.max(0, Math.min(1, el / ms)); }
-function miniTank(lv, big) {
-  var id = 'mt' + (++MTN), W = 40, H = 66, ih = 58, y = 4 + ih * (1 - Math.min(lv, 0.9));
-  return '<svg class="mtank' + (big ? ' big' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tank ' + Math.floor(lv * 100) + '% full"><defs><clipPath id="' + id + '"><rect x="4" y="4" width="32" height="' + ih + '" rx="14"/></clipPath></defs>' +
-    '<rect x="4" y="4" width="32" height="' + ih + '" rx="14" class="mtg"/>' +
-    (lv > 0 ? '<g clip-path="url(#' + id + ')"><path class="mtl mtw" d="M-40 ' + (y + 1.5).toFixed(1) + ' Q-30 ' + (y - 1.5).toFixed(1) + ' -20 ' + (y + 1.5).toFixed(1) + ' T0 ' + (y + 1.5).toFixed(1) + ' T20 ' + (y + 1.5).toFixed(1) + ' T40 ' + (y + 1.5).toFixed(1) + ' T60 ' + (y + 1.5).toFixed(1) + ' T80 ' + (y + 1.5).toFixed(1) + ' V70 H-40Z"/></g>' : '') +
-    '<rect x="4" y="4" width="32" height="' + ih + '" rx="14" class="mto"/></svg>';
-}
-function friendRow(f) {
-  var nm = '<span class="frn"><b>' + esc(fn(f.n)) + '</b>' + ((nickOf(f.n) || dispOf(f.n)) ? '<small>@' + esc(f.n) + '</small>' : '') + (f.u && f.u.bio ? '<small class="frbio">' + esc(f.u.bio) + '</small>' : '') + '</span>';
-  var right;
-  if (!f.u) right = '<span class="frq">unavailable</span>';
-  else if (f.u.priv) right = '<span class="frq">private</span>';
-  else { var l = lastOf((f.u.entries || []).filter(function (x) { return x.rel; })); right = l ? '<b data-short data-since="' + l.t + '">' + shortSince(sinceLabel(l.t, false)) + '</b>' : '<span class="frq">no loads yet</span>'; }
-  return avatar(f.n) + nm + '<span class="frt">' + (gapLvl(f.gap) === '2' ? '<i class="frdot" aria-label="3 days or more"></i>' : '') + right + (f.u && !f.u.priv ? miniTank(tankOf(f.u.entries, f.u.th)) : '') + '</span>';
-}
 function nickOf(n) { return (S.nick && S.nick[n]) || ''; }
 function fn(n) { return nickOf(n) || '@' + n; }
 function fnH(n) { var k = nickOf(n); return k ? esc(k) + ' <small class="un">@' + esc(n) + '</small>' : '@' + esc(n); }
@@ -152,12 +136,7 @@ function renderFriendLists(force) {
   if (!force && key === fKey) return;
   fKey = key;
   $('frCount').textContent = F.length ? '(' + F.length + ')' : '';
-  $('fEmpty').hidden = !!list.length; $('frCard').hidden = !list.length; $('cmpWrap').hidden = !list.length;
-  var ml = lastOf(E.filter(function (x) { return x.rel; }));
-  var me = '<li><div class="frr frme">' + avatar(P.name || 'me') + '<span class="frn"><b>You</b></span>' + '<span class="frt">' + (ml ? '<b data-short data-since="' + ml.t + '">' + shortSince(sinceLabel(ml.t, false)) + '</b>' : '<span class="frq">no loads yet</span>') + miniTank(tankOf(E)) + '</span>' + '</div></li>';
-  $('fl').innerHTML = list.length ? me + list.map(function (f) {
-    var cn = canNudge(f.n); return '<li' + (cn ? ' class="nud"' : '') + '><button class="frr g' + gapLvl(f.gap) + '" type="button" data-open="' + esc(f.n) + '">' + friendRow(f) + '</button>' + (cn ? '<button type="button" class="nudgeb" data-nudge="' + esc(f.n) + '">' + rIc('drop', 15) + 'Nudge</button>' : '') + '</li>';
-  }).join('') : '';
+  $('fEmpty').hidden = !!list.length; $('cmpWrap').hidden = !list.length;
 }
 function spanTxt(x, yr) {
   var e = new Date(x.t), st = new Date(x.t - x.dur * 60000), o = yr ? {day: 'numeric', month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short'};
@@ -424,11 +403,6 @@ $('addForm').addEventListener('submit', function (e) {
   }
   if (!api.find(n, true)) { fmsg('No user @' + n + '.'); return; }
   F.push(n); saveF(); $('fq').value = ''; fmsg('Added @' + n + '.'); render();
-});
-$('fl').addEventListener('click', function (e) {
-  var b = e.target.closest ? e.target.closest('[data-open]') : null;
-  if (!b) return;
-  openF = b.getAttribute('data-open'); fMoreOn = false; fAllOn = false; renderFriendView(); window.scrollTo(0, 0);
 });
 $('fBack').addEventListener('click', function () { openF = ''; fMoreOn = false; fAllOn = false; renderFriendView(); });
 $('fMore').addEventListener('click', function () { fMoreOn = !fMoreOn; renderFriendView(); });
@@ -2303,7 +2277,7 @@ function foldAll() {
   ['statsView', 'friendsView', 'rewardsView', 'profileView'].forEach(function (v) {
     var root = $(v); if (!root) return;
     Array.prototype.forEach.call(root.querySelectorAll('section.card'), function (c) {
-      if (c.id === 'frCard' || c.id === 'rqCard' || c.classList.contains('hero')) return;
+      if (c.id === 'rqCard' || c.classList.contains('hero')) return;
       if (c.parentElement && c.parentElement.closest('section.card')) return;
       var h = c.querySelector(':scope > h2'); if (!h) return;
       var t = h.textContent.replace(/\s*\(.*$/, '').trim(), k = c.getAttribute('data-k') || t;
@@ -2440,76 +2414,6 @@ function saveFx(rel) {
 })();
 
 
-var DR = {b: [], run: 0, key: ''};
-function dropsSync() {
-  var box = $('fDrops'); if (!box) return;
-  var on = false;
-  box.hidden = !on; $('fDropN').hidden = !on;
-  if (!on) { DR.run = 0; return; }
-  var list = friendSort(), key = list.map(function (f) { return f.n + ':' + gapLvl(f.gap) + ':' + (f.gap === Infinity ? 'x' : Math.round(f.gap / 3600000)); }).join(',');
-  var W = box.clientWidth || 320, H = box.clientHeight || 250;
-  if (key !== DR.key) {
-    var old = {}; DR.b.forEach(function (q) { old[q.n] = q; });
-    box.innerHTML = ''; DR.b = [];
-    list.forEach(function (f, i) {
-      var h = f.gap === Infinity ? -1 : f.gap / 3600000, r = h < 0 ? 24 : 26 + 26 * Math.min(1, Math.log(1 + h) / Math.log(1 + 168));
-      r = Math.min(r, H / 2 - 6, W / 2 - 6);
-      var el = document.createElement('div'); el.className = 'fdp' + (gapLvl(f.gap) === '2' ? ' hot' : '') + (h < 0 ? ' dim' : '');
-      el.style.width = el.style.height = (r * 2) + 'px';
-      var nm = nickOf(f.n) || f.n;
-      el.innerHTML = '<b>' + esc(nm) + '</b><span>' + (h < 0 ? (f.u && f.u.priv ? 'private' : 'no loads') : sinceLabel(Date.now() - f.gap, false).split(' ').slice(0, 2).join(' ')) + '</span>';
-      el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', nm);
-      box.appendChild(el);
-      var o = old[f.n], q = {n: f.n, r: r, el: el, x: o ? o.x : r + Math.random() * (W - 2 * r), y: o ? o.y : r + Math.random() * (H - 2 * r), vx: o ? o.vx : (Math.random() - .5) * 2, vy: o ? o.vy : (Math.random() - .5) * 2, drag: null};
-      DR.b.push(q); dropGrab(q, box);
-    });
-    DR.key = key;
-  }
-  if (!DR.run) { DR.run = 1; requestAnimationFrame(dropLoop); }
-}
-function dropOpen(n) { var b = document.querySelector('#fl [data-open="' + (window.CSS && CSS.escape ? CSS.escape(n) : n) + '"]'); if (b) b.click(); }
-function dropGrab(q, box) {
-  var el = q.el, sx, sy, st, lx, ly, lt, moved;
-  el.addEventListener('pointerdown', function (e) {
-    e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) {}
-    var r = box.getBoundingClientRect(); sx = lx = e.clientX; sy = ly = e.clientY; st = lt = performance.now(); moved = false;
-    q.drag = {ox: e.clientX - r.left - q.x, oy: e.clientY - r.top - q.y}; q.vx = q.vy = 0; buzz([8]);
-  });
-  el.addEventListener('pointermove', function (e) {
-    if (!q.drag) return; var r = box.getBoundingClientRect(), now = performance.now(), dt = Math.max(8, now - lt);
-    if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 6) moved = true;
-    var nx = e.clientX - r.left - q.drag.ox, ny = e.clientY - r.top - q.drag.oy;
-    q.vx = (e.clientX - lx) / dt * 16; q.vy = (e.clientY - ly) / dt * 16; q.x = nx; q.y = ny; lx = e.clientX; ly = e.clientY; lt = now;
-  });
-  function up() { if (!q.drag) return; q.drag = null; if (!moved && performance.now() - st < 350) dropOpen(q.n); }
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', function () { q.drag = null; });
-  el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dropOpen(q.n); } });
-}
-function dropLoop(now) {
-  var box = $('fDrops');
-  if (!box || box.hidden || $('friendsView').hidden || !FXON()) { DR.run = 0; return; }
-  var W = box.clientWidth, H = box.clientHeight, B = DR.b, i, j, t = now / 1000;
-  B.forEach(function (q, k) {
-    if (q.drag) return;
-    q.vx += Math.sin(t * 0.7 + k * 1.9) * 0.03 + (W / 2 - q.x) * 0.00025; q.vy += Math.cos(t * 0.6 + k * 2.3) * 0.03 + (H / 2 - q.y) * 0.0005;
-    q.vx *= 0.985; q.vy *= 0.985; q.x += q.vx; q.y += q.vy;
-    if (q.x < q.r) { q.x = q.r; q.vx = Math.abs(q.vx) * 0.7; } if (q.x > W - q.r) { q.x = W - q.r; q.vx = -Math.abs(q.vx) * 0.7; }
-    if (q.y < q.r) { q.y = q.r; q.vy = Math.abs(q.vy) * 0.7; } if (q.y > H - q.r) { q.y = H - q.r; q.vy = -Math.abs(q.vy) * 0.7; }
-  });
-  for (i = 0; i < B.length; i++) for (j = i + 1; j < B.length; j++) {
-    var a = B[i], b = B[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 0.01, m = a.r + b.r;
-    if (d < m) {
-      var nx = dx / d, ny = dy / d, o = (m - d) / 2, wa = a.drag ? 0 : b.drag ? 2 : 1, wb = b.drag ? 0 : a.drag ? 2 : 1;
-      a.x -= nx * o * wa; a.y -= ny * o * wa; b.x += nx * o * wb; b.y += ny * o * wb;
-      var rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
-      if (rv < 0) { var imp = -rv * 0.85; if (!a.drag) { a.vx -= nx * imp; a.vy -= ny * imp; } if (!b.drag) { b.vx += nx * imp; b.vy += ny * imp; } }
-    }
-  }
-  B.forEach(function (q) { var s = 1 + Math.max(-0.08, Math.min(0.08, (Math.abs(q.vx) - Math.abs(q.vy)) * 0.01)); q.el.style.transform = 'translate(' + (q.x - q.r).toFixed(1) + 'px,' + (q.y - q.r).toFixed(1) + 'px) scale(' + s.toFixed(3) + ',' + (2 - s).toFixed(3) + ')'; });
-  requestAnimationFrame(dropLoop);
-}
-(function () { var rf = renderFriendLists; renderFriendLists = function () { var r = rf.apply(this, arguments); if (!$('friendsView').hidden) dropsSync(); return r; }; })();
-(function () { var rv = renderFriendView; renderFriendView = function () { var r = rv.apply(this, arguments); dropsSync(); return r; }; })();
 
 
 /* ===== simple friends tab ===== */
