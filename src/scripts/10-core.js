@@ -208,7 +208,7 @@ function applyTheme() {
 function render() {
   applyTheme();
   if (!uid) return;
-  leagueSettle(); duelSettle();
+  duelSettle();
   var rows = E.slice().sort(function (a, b) { return b.t - a.t; }).slice(0, histAll ? 20 : 5);
   $('hist').innerHTML = rows.length ? rows.map(entryRow).join('') : '<li class="empty">No sessions yet. Tap Log a session.</li>';
   if (!$('entriesView').hidden) renderEntries();
@@ -220,7 +220,7 @@ function render() {
   hs.classList.toggle('hz', !l);
   $('histMore').hidden = E.length <= 5; $('histMore').textContent = histAll ? 'Show less' : 'Show more';
   renderSettings(); balSet(totals().bal); updateBadge(); checkNotifs();
-  renderHomeCh(); renderStreak(); renderLeague(); renderRequests(); renderDuels();
+  renderHomeCh(); renderStreak(); renderRequests(); renderDuels();
   renderFriendLists(true); runShow(); tankShow(); renderPin(); renderEvents(); evTick(); renderCrew();
   renderStats(); statsLoad();
   $('guestBar').hidden = !GUEST; $('gStat').hidden = GUEST;
@@ -517,7 +517,7 @@ function checkNotifs() {
   var clm = {}; cl.forEach(function (x) { clm[x.key] = x.r; });
   var first = !G.ns;
   if (first) {
-    G.ns = {bd: Object.assign({}, es), lv: T.L, st: hit, cl: clm, fr: {}, rq: {}, du: {}, fl: [], fi: 0, dd: key, sk: '', wk: wk, lg: G.lg && G.lg.last ? String(G.lg.last.week) : ''};
+    G.ns = {bd: Object.assign({}, es), lv: T.L, st: hit, cl: clm, fr: {}, rq: {}, du: {}, fl: [], fi: 0, dd: key, sk: '', wk: wk};
     saveG(); return;
   }
   var n = G.ns, before = JSON.stringify(n);
@@ -538,13 +538,6 @@ function checkNotifs() {
   var newc = Object.keys(clm).filter(function (k) { return k.charAt(0) === 'c' && !n.cl[k]; });
   if (newc.length) notify({id: 'cl', title: newc.length > 1 ? newc.length + ' challenges complete' : 'Challenge complete', text: 'Claim +' + newc.reduce(function (a, k) { return a + clm[k]; }, 0) + ' LDs.', go: function () { goTab('rewards'); }});
   n.cl = clm;
-  // league
-  var lw = G.lg && G.lg.last && !G.lg.last.idle ? String(G.lg.last.week) : '';
-  if (lw && n.lg !== lw) {
-    var L = G.lg.last;
-    notify({id: 'lg', title: 'Weekly league result', text: ord(L.rank) + ' of ' + L.of + (L.to > L.from ? ', moved up to ' + TIERS[L.to] : L.to < L.from ? ', moved down to ' + TIERS[L.to] : '') + (L.prize > 0 ? '. +' + L.prize + ' LDs to claim.' : '.'), go: function () { goTab('friends'); }});
-  }
-  if (lw) n.lg = lw;
   // daily and weekly reminders
   if (n.dd !== key) { if (!dayPick()) notify({id: 'dd', title: "Choose today's challenge", text: 'Pick one for extra LDs.', go: function () { goTab('rewards'); }}); n.dd = key; }
   if (n.wk !== wk) { notify({id: 'wk', title: 'New weekly challenges', text: 'Three fresh ones for this week.', go: function () { goTab('rewards'); }}); n.wk = wk; }
@@ -1309,7 +1302,6 @@ function claimables() {
   var es = earnedSet(), out = [];
   BADGES.forEach(function (b) { if (es[b.id] && !G.claimed['b:' + b.id]) out.push({key: 'b:' + b.id, r: b.r}); });
   chData().forEach(function (x) { if (x.done && !x.claimed) out.push({key: x.key, r: x.ch.r}); });
-  if (G.lg && G.lg.prize && G.lg.prize.r > 0 && !G.claimed[G.lg.prize.key]) out.push({key: G.lg.prize.key, r: G.lg.prize.r});
   return out;
 }
 function claim(key) {
@@ -1644,51 +1636,7 @@ $('tagList').addEventListener('click', function (e) {
   cur.splice(i, 1); S.tags = cur; saveS(); $('tagMsg').textContent = ''; renderTagList(); renderTagBox();
 });
 
-/* ---------- Leagues ---------- */
-var TIERS = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond'];
 function ord(n) { var v = n % 100, sfx = ['th', 'st', 'nd', 'rd']; return n + (sfx[(v - 20) % 10] || sfx[v] || sfx[0]); }
-function wscore(arr, a, b) { var cnt = {}, tot = 0; arr.forEach(function (x) { if (x.t < a || x.t >= b) return; var k = dstart(x.t); cnt[k] = (cnt[k] || 0) + 1; if (cnt[k] <= 3) tot += 10; }); return tot; }
-function leagueRows(a, b) {
-  var rows = [{name: P.name, me: true, score: wscore(E, a, b)}];
-  F.forEach(function (f) { var u = api.find(f); if (u && !u.priv) rows.push({name: f, me: false, score: wscore(u.entries, a, b)}); });
-  rows.sort(function (x, y) { return y.score - x.score || (x.name < y.name ? -1 : 1); });
-  return rows;
-}
-function leagueSettle() {
-  if (!uid || !P.name || (CLOUD && !SOCIAL_OK)) return;
-  var w = winOf('w');
-  if (!G.lg) { G.lg = {tier: 0, week: w.a, last: null, prize: null}; saveG(); return; }
-  if (G.lg.week >= w.a) return;
-  var pa = G.lg.week, pb = new Date(pa); pb.setDate(pb.getDate() + 7);
-  var rows = leagueRows(pa, pb.getTime()), n = rows.length, rank = 0, i; for (i = 0; i < n; i++) if (rows[i].me) rank = i + 1;
-  var t0 = G.lg.tier, nt = t0;
-  if (n >= 3 && rows[rank - 1].score > 0) {
-    var prize = Math.round(([60, 40, 25][rank - 1] || 10) * (1 + 0.25 * t0));
-    if (rank <= Math.ceil(n / 3) && nt < 4) nt++; else if (rank > n - Math.floor(n / 3) && nt > 0) nt--;
-    if (nt > t0) G.st = Object.assign({}, G.st, {pr: ((G.st || {}).pr || 0) + 1});
-    G.lg = {tier: nt, week: w.a, last: {week: pa, rank: rank, of: n, prize: prize, from: t0, to: nt}, prize: {key: 'l:' + pa, r: prize}};
-  } else G.lg = {tier: t0, week: w.a, last: n >= 3 ? {week: pa, rank: rank, of: n, prize: 0, from: t0, to: t0, idle: true} : null, prize: null};
-  saveG();
-}
-function renderLeague() {
-  var el = $('lgCard'); if (!el || !G.lg) return;
-  var w = winOf('w'), rows = leagueRows(w.a, w.b), n = rows.length, tier = G.lg.tier, h = '<h2>Weekly league</h2>';
-  h += '<div class="kv"><span>League</span><b>' + TIERS[tier] + '</b></div><div class="kv"><span>Ends in</span><b>' + fmtGap(w.b - Date.now()) + '</b></div>';
-  if (n < 3) h += '<p class="sub">Add 2 or more friends with public stats to start your league. Right now: ' + (n - 1) + '.</p>';
-  else {
-    var show = rows.slice(0, 8), mi = rows.map(function (r) { return r.me; }).indexOf(true);
-    if (mi >= 8) show.push(rows[mi]);
-    h += '<ul style="margin-top:8px">' + show.map(function (r) { var rk = rows.indexOf(r) + 1; return '<li' + (r.me ? ' class="lgme"' : '') + '><span>' + rk + '. @' + esc(r.name) + '</span><b>' + r.score + '</b></li>'; }).join('') + '</ul>';
-    h += '<p class="sub">Score: 10 per session, 3 a day count. At week end the top third moves up, the bottom third moves down.</p>';
-  }
-  var L = G.lg.last;
-  if (L) {
-    h += '<div class="sec">Last week</div><p style="margin:0">' + (L.idle ? 'No sessions, no result.' : ord(L.rank) + ' of ' + L.of + (L.to > L.from ? ', moved up to ' + TIERS[L.to] : L.to < L.from ? ', moved down to ' + TIERS[L.to] : ', stayed in ' + TIERS[L.to]) + (L.prize ? ', +' + L.prize + ' LDs' : '')) + '</p>';
-    if (G.lg.prize && G.lg.prize.r > 0 && !G.claimed[G.lg.prize.key]) h += '<div class="row" style="max-width:260px"><button type="button" class="go" data-claim="' + G.lg.prize.key + '">Claim +' + G.lg.prize.r + '</button></div>';
-  }
-  el.innerHTML = h;
-}
-$('lgCard').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button') : null, k = b && b.getAttribute('data-claim'); if (k) claim(k); });
 
 /* ---------- Duels ---------- */
 var DS = {
@@ -2898,7 +2846,7 @@ $('fEmpty').addEventListener('click', function (e) { if (e.target.closest('[data
 /* ===== compete tiles + sheet ===== */
 var CMP = '';
 function cmpOpen(id, who) {
-  CMP = id; ['duCard', 'crewCard', 'lgCard', 'duView'].forEach(function (k) { $(k).hidden = k !== id; });
+  CMP = id; ['duCard', 'crewCard', 'duView'].forEach(function (k) { $(k).hidden = k !== id; });
   var o = $('cmpOv'); clearTimeout(o._t); o.classList.remove('out'); o.hidden = false;
   render(); chipAll();
   if (who) { var sel = $('duF'); for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === who) { sel.value = who; chipAll(); } }
@@ -2935,9 +2883,6 @@ function renderCompete() {
   if (CREW && CREW.ok && CREW.members) { var tot = crewTotal(), pc = Math.min(100, Math.round(tot / CREW.goal * 100)); $('ctCr').textContent = CREW.name; $('ctCrS').textContent = cxCompeteTxt(); cb.hidden = false; cb.firstChild.style.width = pc + '%'; }
   else if (CREW && CREW.inv && CREW.inv.length) { $('ctCr').textContent = 'Crew invite'; $('ctCrS').textContent = 'Tap to join ' + CREW.inv[0].name; cb.hidden = true; }
   else { $('ctCr').textContent = 'Start a crew'; $('ctCrS').textContent = 'Fill one tank together, up to 30 people'; cb.hidden = true; }
-  if (G.lg) { var w = winOf('w'), rows = leagueRows(w.a, w.b), mi = rows.map(function (r) { return r.me; }).indexOf(true);
-    if (rows.length < 3) { $('ctLg').textContent = TIERS[G.lg.tier] + ' league'; $('ctLgS').textContent = 'Needs 2 friends with public stats'; }
-    else { $('ctLg').textContent = '#' + (mi + 1) + ' of ' + rows.length + ' · ' + TIERS[G.lg.tier]; $('ctLgS').textContent = 'Resets in ' + fmtGap(w.b - now); } }
   if (!$('cmpOv').hidden) chipAll();
 }
 (function () { var rc = renderCrew; renderCrew = function () { var r = rc.apply(this, arguments); try { renderCompete(); } catch (e) {} return r; }; })();
@@ -3542,7 +3487,7 @@ function frLB(list) {
 function frE() {
   var box = $('frE'); if (!box || !uid || !G) return;
   var list = friendSort(), du = (G.du || []).filter(function (d) { return !d.done; }), act = du.filter(function (d) { return !d.pend; }), pend = du.filter(function (d) { return d.pend; });
-  var key = [FRSEG, F.join(','), JSON.stringify(du.map(function (d) { var v = d.pend ? 0 : frDuelVals(d); return [d.cid || d.id, d.pend, v.me, v.th, Math.floor((v.lm || 0) * 50), Math.floor((v.lt || 0) * 50)]; })), list.map(function (f) { var u = f.u; return f.n + (u && !u.priv ? (u.entries || []).length + ':' + Math.floor(tankOf(u.entries, u.th) * 30) : 'p'); }).join(','), E.length, Math.floor(tankOf(E) * 30), $('ctCr').textContent, $('ctCrS').textContent, $('ctLg').textContent, P.dname || ''].join('|');
+  var key = [FRSEG, F.join(','), JSON.stringify(du.map(function (d) { var v = d.pend ? 0 : frDuelVals(d); return [d.cid || d.id, d.pend, v.me, v.th, Math.floor((v.lm || 0) * 50), Math.floor((v.lt || 0) * 50)]; })), list.map(function (f) { var u = f.u; return f.n + (u && !u.priv ? (u.entries || []).length + ':' + Math.floor(tankOf(u.entries, u.th) * 30) : 'p'); }).join(','), E.length, Math.floor(tankOf(E) * 30), $('ctCr').textContent, $('ctCrS').textContent, P.dname || ''].join('|');
   key += '|' + lnKey(); if (key === FRE_K) return; FRE_K = key;
   if (!list.length) { box.innerHTML = ''; return; }
   var h = frStories(list);

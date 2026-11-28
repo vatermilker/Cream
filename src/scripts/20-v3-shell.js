@@ -129,7 +129,7 @@ notify = function (o) {
   if (!uid || !o || !o.title) return;
   inbLoad();
   var id = o.id ? String(o.id) : 'n' + Date.now() + Math.random().toString(36).slice(2, 5);
-  if (id === 'cl' || id === 'wk' || id === 'dd' || id === 'lv' || id === 'lg') return;
+  if (id === 'cl' || id === 'wk' || id === 'dd' || id === 'lv') return;
   var title = inbClean(o.title), text = inbClean(o.text).replace(/\s*Tap to (see|review) it\.?/i, '');
   if (!title) return;
   var ex = INB.filter(function (x) { return x.id === id; })[0];
