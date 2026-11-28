@@ -2436,9 +2436,9 @@ html.nofx .livedot{animation:none}
 .spc b{overflow-wrap:normal!important;word-break:normal;font-size:clamp(40px,13vw,58px)!important}
 .spcal svg{max-width:440px;margin:0 auto}
 
-/* ===================== desktop (1100px and wider): sidebar + multi-column screens ===================== */
+/* ===================== desktop (960px and wider): sidebar + multi-column screens ===================== */
 .dsklogo{display:none}
-@media (min-width:1100px){
+@media (min-width:960px){
   /* sidebar */
   html[data-theme] nav.tabs.v3dock{left:24px!important;right:auto!important;top:24px!important;bottom:24px!important;width:236px!important;max-width:none!important;margin:0!important;display:flex!important;flex-direction:column!important;border-radius:30px!important;padding:3px!important}
   nav.tabs.v3dock .dsklogo{display:block;padding:22px 18px 14px;border-radius:27px 27px 0 0;background:radial-gradient(120% 100% at 20% 0%,#3a0a18,#120609 70%)}
@@ -2500,6 +2500,14 @@ html.nofx .livedot{animation:none}
   html[data-theme] .ov{align-items:center!important;padding:24px!important}
   html[data-theme] .ov>.card,html[data-theme] .ov>.sheet{max-width:600px!important;width:100%;border-radius:26px!important;max-height:calc(100dvh - 48px);overflow:auto}
   #toast{left:calc(50% + 130px)!important}
+}
+@media (min-width:960px) and (max-width:1199px){
+  html[data-theme] nav.tabs.v3dock{width:200px!important;left:16px!important;top:16px!important;bottom:16px!important}
+  nav.tabs.v3dock .dsklogo svg{width:150px}
+  html[data-theme] .wrap{margin-left:232px!important;padding:24px 24px 48px!important}
+  #hmA,#frE,.v3pf.dsplit{column-gap:24px!important}
+  #frE{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important}
+  #frE>#lnRow{grid-template-columns:1fr!important}
 }
 </style>
 </head>
@@ -6687,7 +6695,7 @@ function updateBadge() { bellSync(); }
   $('hmAll').addEventListener('click', function () { entFilter = ''; entMax = 50; tab('stats'); });
 })();
 var HM = {k: '', sz: 0};
-function hmSize() { var dk = window.innerWidth >= 1100, h = Math.max(190, Math.min(dk ? 440 : 300, Math.round(window.innerHeight * (dk ? 0.5 : 0.33)))); return [Math.round(h * 0.65), h]; }
+function hmSize() { var dk = window.innerWidth >= 960, h = Math.max(190, Math.min(dk ? 440 : 300, Math.round(window.innerHeight * (dk ? 0.5 : 0.33)))); return [Math.round(h * 0.65), h]; }
 function hmSync() {
   if (!uid || !$('hmA')) return;
   var rel = E.filter(function (x) { return x.rel; }), l = lastOf(rel), le = lastOf(E);
@@ -7582,7 +7590,7 @@ function evTick() {
 (function () {
   var dk = document.querySelector('nav.v3dock'); if (!dk) return;
   var lg = document.createElement('div'); lg.className = 'dsklogo'; lg.innerHTML = v3plate('dskplate'); dk.insertBefore(lg, dk.firstChild);
-  var mq = window.matchMedia('(min-width: 1100px)');
+  var mq = window.matchMedia('(min-width: 960px)');
   function sync() { document.documentElement.classList.toggle('dsk', mq.matches); requestAnimationFrame(dockSync); }
   if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
   sync();
@@ -7590,7 +7598,7 @@ function evTick() {
 /* friend page and profile: two independent columns, so a tall tank never leaves gaps on the right */
 function dskSplit(box, isLeft) {
   if (!box || box.classList.contains('dsplit')) return;
-  if (!window.matchMedia('(min-width: 1100px)').matches) return;
+  if (!window.matchMedia('(min-width: 960px)').matches) return;
   var L = document.createElement('div'), R = document.createElement('div'), top = [];
   L.className = 'dcol'; R.className = 'dcol';
   var kids = Array.prototype.slice.call(box.children);
@@ -7605,7 +7613,7 @@ function dskApply() {
 (function () {
   var a = renderFriendView; renderFriendView = function () { var r = a.apply(this, arguments); try { dskApply(); } catch (e) {} return r; };
   var b = renderProfile; renderProfile = function () { var r = b.apply(this, arguments); try { dskApply(); } catch (e) {} return r; };
-  window.addEventListener('resize', function () { if (window.innerWidth >= 1100) dskApply(); else if (document.querySelector('.dsplit')) { try { renderFriendView(); renderProfile(); } catch (e) {} } });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 960) dskApply(); else if (document.querySelector('.dsplit')) { try { renderFriendView(); renderProfile(); } catch (e) {} } });
 })();
 /* ===== start-up: runs after every other script has set itself up ===== */
 if (CLOUD) cloudInit();
