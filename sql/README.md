@@ -12,3 +12,4 @@ Run in the Supabase SQL editor, in this order, on a fresh project:
 8. duel_loads.sql
 9. crew_v3.sql
 
+10. client_errors.sql

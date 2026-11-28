@@ -1,5 +1,6 @@
 {
  "styles": [
+  "00-fonts.css",
   "10-legacy.css",
   "20-v3.css",
   "21-boot.css",
@@ -11,6 +12,7 @@
   "90-legacy-tail.css"
  ],
  "scripts": [
+  "05-errors.js",
   "10-core.js",
   "20-v3-shell.js",
   "21-v3-home.js",

@@ -2,7 +2,7 @@
 :root{--bg:#fbd3e1;--bgink:#3b2a33;--card:#fff;--edge:#f0cdd9;--ink:#3b2a33;--mute:#6f5560;--bar:#f7d3de;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--bgink);font-family:"Baloo 2",system-ui,sans-serif;font-weight:500;font-size:17px;line-height:1.35}
+body{margin:0;background:var(--bg);color:var(--bgink);font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:500;font-size:17px;line-height:1.35}
 .wrap{max-width:980px;margin:0 auto;padding:28px 20px 230px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 h1{margin:0;font-size:44px;font-weight:800;line-height:1}
@@ -493,7 +493,7 @@ html.dr_rain .fall{animation-duration:2.4s}
 .ctank{width:100%;height:auto;display:block;margin:10px 0 6px;overflow:visible}
 .ctank .cg{fill:#f1c3d4;stroke:#e98db0;stroke-width:4}
 .ctank .cgl{fill:none;stroke:rgba(255,255,255,.95);stroke-width:5;stroke-linecap:round}
-.ctank .ctx{font:800 30px "Baloo 2",system-ui,sans-serif;fill:#7e1f46;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:5px}
+.ctank .ctx{font:800 30px "Barlow Condensed",system-ui,sans-serif;fill:#7e1f46;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:5px}
 .ctank .cwv{animation:twv 2.4s linear infinite}
 .ctank.full{animation:tfull 2.4s ease-in-out infinite}
 .cst{margin:4px 0 10px;font-size:16px}

@@ -3060,8 +3060,9 @@ function awCase() {
     (paList('d').length + paList('c').length ? '' : '<p class="note" style="margin-top:14px">Every duel you win and every crew tank you fill adds its own award here, with their name on it.</p>');
 }
 function awThumbs() {
-  var A = window.AW3D; if (!A || AWBUSY) return;
   var el = document.querySelector('.awi[data-k]:empty'); if (!el) return;
+  var A = window.AW3D; if (!A) { if (window.AW3Dload) AW3Dload().catch(function () {}); return; }
+  if (AWBUSY) return;
   var k = el.getAttribute('data-k'), spec = AWK[k];
   if (AWC[k]) { document.querySelectorAll('.awi[data-k="' + k.replace(/"/g, '\\"') + '"]').forEach(function (s) { if (!s.firstChild) s.innerHTML = '<img alt="" src="' + AWC[k] + '">'; }); setTimeout(awThumbs, 0); return; }
   if (!spec) { el.innerHTML = '<img alt="">'; setTimeout(awThumbs, 0); return; }
@@ -3113,6 +3114,7 @@ function awOpen(key, isNew) {
   var b = x.b, can = b && x.on && !G.claimed['b:' + b.id] && b.r;
   $('awCl').innerHTML = can ? '<button type="button" class="go" data-claim="b:' + b.id + '">Claim +' + b.r + ' LDs</button>' : '';
   $('awHint').textContent = window.AW3D ? 'Drag to spin · tap to flip' : 'Loading the 3D view…';
+  if (!window.AW3D && window.AW3Dload) AW3Dload().catch(function () { $('awHint').textContent = 'The 3D view could not load. Check your connection.'; });
   $('awOv').hidden = false; document.documentElement.classList.add('awlock');
   if (isNew) buzz([20, 40, 30, 40, 60]);
   awMount();
