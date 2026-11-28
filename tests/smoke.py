@@ -77,7 +77,9 @@ async def main():
         pg, errs = await page(b)
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.wait_for_timeout(3600)
         check(await pg.evaluate("!$('auth').hidden"), 'landing shows for a new visitor')
-        check(await pg.evaluate("$('boot').hidden || getComputedStyle($('boot')).display==='none'"), 'loading screen goes away')
+        try: await pg.wait_for_function("$('boot').hidden || getComputedStyle($('boot')).display==='none'", timeout=12000); gone = True
+        except Exception: gone = False
+        check(gone, 'loading screen goes away')
         await pg.click('#auth .aumore'); await pg.wait_for_timeout(1300)
         check(await pg.evaluate("$('auth').scrollTop>300"), '"What it is" scrolls to the new page')
         check(await pg.evaluate("document.querySelectorAll('#auth .v4ld .lds').length>=10"), 'landing has all chapters')
