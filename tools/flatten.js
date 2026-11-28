@@ -46,8 +46,7 @@ for (let pass = 0; pass < 10; pass++) {
       const w = wrapperOf(st, src[i].code); if (!w) continue;
       const d = defs[w.F];
       if (!d || d.i > i || (d.i === i && d.st.range[0] > st.range[0])) { skipped.push(w.F + ' (no earlier declaration)'); continue; }
-      // moving code from a later file into an earlier one makes it run during start-up, before that later file has set things up
-      if (d.i !== i) { skipped.push(w.F + ' (wrapper is in a later file)'); continue; }
+      // start-up runs last (99-start.js), so the merged code never runs before its file has set things up
       if (hasOwnReturn(d.st.body)) { skipped.push(w.F + ' (has return)'); continue; }
       const dp = d.st.params.map(p => p.name);
       if (w.params.some((p, k) => dp[k] !== p)) { skipped.push(w.F + ' (parameter names differ)'); continue; }

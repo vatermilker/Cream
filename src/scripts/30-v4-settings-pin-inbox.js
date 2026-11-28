@@ -30,8 +30,6 @@
 /* slider fill */
 function rngSync() { Array.prototype.forEach.call(document.querySelectorAll('#settingsView input[type="range"]'), function (r) { var a = +r.min || 0, b = +r.max || 100, v = +r.value; r.style.setProperty('--rp', ((v - a) / ((b - a) || 1) * 100) + '%'); }); }
 document.addEventListener('input', function (e) { if (e.target && e.target.type === 'range') rngSync(); });
-(function () { var o = renderSettings; renderSettings = function () { var r = o.apply(this, arguments); try { rngSync(); } catch (e) {} return r; }; })();
-(function () { var o = openSet; openSet = function () { var r = o.apply(this, arguments); try { rngSync(); } catch (e) {} return r; }; })();
 
 /* ---------- friends activity in the inbox ---------- */
 var ACTN = 8;

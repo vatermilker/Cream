@@ -64,18 +64,6 @@ $('authForm').addEventListener('submit', function (e) {
   if (authMode === 'up' && !AU.age) { e.preventDefault(); e.stopImmediatePropagation(); amsg('Tick the 18+ box to create your account.'); flashAge(); return; }
   if (authMode === 'up') { try { localStorage.setItem(AKEY, '1'); } catch (x) {} }
 }, true);
-(function () {
-  var o = showAuth; showAuth = function (m) {
-    var r = o.apply(this, arguments);
-    $('aConf').value = $('aPass').value;
-    if (m === 'reset') auOpen('reset');
-    else if (m === 'in' && !AU.auto && hadAcct() && $('auSh').hidden) { AU.auto = 1; setTimeout(function () { if (!$('auth').hidden) auOpen('in'); }, 60); }
-    return r;
-  };
-})();
-(function () { var o = appShow; appShow = function (on) { var r = o.apply(this, arguments); if (on) auClose(); return r; }; })();
-/* the log-in screen may already be up before this file ran (no backend round trip): open the sheet for returning users now */
-if (!$('auth').hidden && authMode === 'in' && hadAcct() && !AU.auto && $('auSh').hidden) { AU.auto = 1; setTimeout(function () { if (!$('auth').hidden && $('auSh').hidden) auOpen('in'); }, 60); }
 /* the 18+ question now lives on the tank hero and in the sheet */
 gate.hidden = true; try { lock(); } catch (e) {}
 /* guests: no friend features anywhere */

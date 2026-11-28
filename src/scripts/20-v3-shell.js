@@ -104,7 +104,6 @@ function tab(v) {
   requestAnimationFrame(dockSync);
 }
 $('enBack').addEventListener('click', function (e) { e.stopImmediatePropagation(); tab('stats'); }, true);
-(function () { var o = appShow; appShow = function (on) { var r = o.apply(this, arguments); requestAnimationFrame(dockSync); return r; }; })();
 
 /* ---------- no more pop-ups: notifications go to the inbox ---------- */
 var INB = [], INBU = '', INBGO = {};

@@ -55,5 +55,4 @@ function setGroup() {
   setSync();
 }
 (function () { var o = openSet; openSet = function () { SETOPEN = ''; var r = o.apply(this, arguments); setSync(); return r; }; })();
-(function () { var o = renderSettings; renderSettings = function () { var r = o.apply(this, arguments); try { setSync(); } catch (e) {} return r; }; })();
 

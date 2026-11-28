@@ -3096,7 +3096,9 @@ function checkName(n) {
 }
 var auth = $('auth'), authMode = 'in', gate = $('gate'), ok = false;
 function lock() { document.body.style.overflow = (!gate.hidden || !auth.hidden || !$('settingsView').hidden || !$('wel').hidden || !$('gjoin').hidden) ? 'hidden' : ''; }
-function appShow(on) { applyTheme(); var bt = $('boot'); if (bt) bt.hidden = true; if (on) pinBoot(); document.querySelector('.wrap').hidden = !on; $('add').hidden = !on; document.querySelector('.tabs').hidden = !on; }
+function appShow(on) { applyTheme(); var bt = $('boot'); if (bt) bt.hidden = true; if (on) pinBoot(); document.querySelector('.wrap').hidden = !on; $('add').hidden = !on; document.querySelector('.tabs').hidden = !on;   requestAnimationFrame(dockSync);
+  if (on) auClose();
+}
 function amsg(t) { $('aMsg').textContent = t; }
 function showAuth(m) {
   authSeen = true; authMode = m; appShow(false);
@@ -3106,6 +3108,9 @@ function showAuth(m) {
   $('aForgot').hidden = m === 'up'; amsg(''); $('aUMsg').textContent = '';
   $('fEmail').hidden = false; $('authTabs').hidden = false; $('lblPass').textContent = 'Password'; $('aGo').disabled = false;
   auth.hidden = false; lock();
+  $('aConf').value = $('aPass').value;
+  if (m === 'reset') auOpen('reset');
+    else if (m === 'in' && !AU.auto && hadAcct() && $('auSh').hidden) { AU.auto = 1; setTimeout(function () { if (!$('auth').hidden) auOpen('in'); }, 60); }
 }
 
 /* ===== guest mode ===== */
@@ -4237,6 +4242,8 @@ function renderSettings() {
   if (document.activeElement !== $('bio')) $('bio').value = P.bio || '';
   $('dRate').value = S.dRate; $('dRateV').textContent = S.dRate; $('dLen').value = S.dLen; $('dLenV').textContent = S.dLen + ' min';
   [['tFx', S.fx], ['tSnd', S.snd === true], ['tHap', S.hap !== false], ['tNot', S.nt !== false], ['tPop', S.pop], ['tFind', P.discover !== false]].forEach(function (q) { var b = $(q[0]); b.setAttribute('aria-checked', q[1] ? 'true' : 'false'); b.textContent = q[1] ? 'On' : 'Off'; });
+  try { setSync(); } catch (e) {}
+  try { rngSync(); } catch (e) {}
 }
 
 /* Wording setting: swaps the word "load/loads" in all visible text, so the source strings stay unchanged. */
@@ -4563,7 +4570,8 @@ function buildSetMenu() {
   $('setBack').addEventListener('click', function () { setGroup(''); });
   setGroup('');
 })();
-function openSet() { buildSetMenu(); setGroup(''); $('settingsView').hidden = false; $('gear').setAttribute('aria-pressed', 'true'); $('settingsView').querySelector('.sbox').scrollTop = 0; lock(); }
+function openSet() { buildSetMenu(); setGroup(''); $('settingsView').hidden = false; $('gear').setAttribute('aria-pressed', 'true'); $('settingsView').querySelector('.sbox').scrollTop = 0; lock();   try { rngSync(); } catch (e) {}
+}
 function closeSet() { $('settingsView').hidden = true; $('gear').setAttribute('aria-pressed', 'false'); lock(); }
 $('gear').addEventListener('click', function () { if ($('settingsView').hidden) openSet(); else closeSet(); });
 $('setX').addEventListener('click', closeSet);
@@ -4577,13 +4585,6 @@ $('tRewards').addEventListener('click', function () { tabW('rewards'); });
 $('tProfile').addEventListener('click', function () { tabW('profile'); });
 $('tFriends').addEventListener('click', function () { if (!$('friendsView').hidden) { openF = ''; renderFriendView(); } tabW('friends'); if (CLOUD && uid) refreshSocial().then(render); });
 setInterval(tick, 15000);
-if (CLOUD) cloudInit();
-else {
-  if (CLOUDFAIL) { $('aNote').textContent = 'Could not load the sign-in service, so this page runs in demo mode. Your data stays in this browser. Reload to try again.'; }
-  loadAcc();
-  var sess = ''; try { sess = localStorage.getItem('creamer:session') || ''; } catch (e) {}
-  if (sess && ACC[sess]) setTimeout(function () { loadUser(sess); }, 0); else showAuth(hadAcct() ? 'in' : 'up');
-}
 gate.hidden = ok; lock(); if (!ok) $('yes').focus();
 
 /* tap splat */
@@ -6568,7 +6569,6 @@ function tab(v) {
   requestAnimationFrame(dockSync);
 }
 $('enBack').addEventListener('click', function (e) { e.stopImmediatePropagation(); tab('stats'); }, true);
-(function () { var o = appShow; appShow = function (on) { var r = o.apply(this, arguments); requestAnimationFrame(dockSync); return r; }; })();
 
 /* ---------- no more pop-ups: notifications go to the inbox ---------- */
 var INB = [], INBU = '', INBGO = {};
@@ -7045,7 +7045,6 @@ function setGroup() {
   setSync();
 }
 (function () { var o = openSet; openSet = function () { SETOPEN = ''; var r = o.apply(this, arguments); setSync(); return r; }; })();
-(function () { var o = renderSettings; renderSettings = function () { var r = o.apply(this, arguments); try { setSync(); } catch (e) {} return r; }; })();
 
 /* ===================== v3 sign-up / log in: tank hero + sheet ===================== */
 var AU = {m: 'up', age: false};
@@ -7113,18 +7112,6 @@ $('authForm').addEventListener('submit', function (e) {
   if (authMode === 'up' && !AU.age) { e.preventDefault(); e.stopImmediatePropagation(); amsg('Tick the 18+ box to create your account.'); flashAge(); return; }
   if (authMode === 'up') { try { localStorage.setItem(AKEY, '1'); } catch (x) {} }
 }, true);
-(function () {
-  var o = showAuth; showAuth = function (m) {
-    var r = o.apply(this, arguments);
-    $('aConf').value = $('aPass').value;
-    if (m === 'reset') auOpen('reset');
-    else if (m === 'in' && !AU.auto && hadAcct() && $('auSh').hidden) { AU.auto = 1; setTimeout(function () { if (!$('auth').hidden) auOpen('in'); }, 60); }
-    return r;
-  };
-})();
-(function () { var o = appShow; appShow = function (on) { var r = o.apply(this, arguments); if (on) auClose(); return r; }; })();
-/* the log-in screen may already be up before this file ran (no backend round trip): open the sheet for returning users now */
-if (!$('auth').hidden && authMode === 'in' && hadAcct() && !AU.auto && $('auSh').hidden) { AU.auto = 1; setTimeout(function () { if (!$('auth').hidden && $('auSh').hidden) auOpen('in'); }, 60); }
 /* the 18+ question now lives on the tank hero and in the sheet */
 gate.hidden = true; try { lock(); } catch (e) {}
 /* guests: no friend features anywhere */
@@ -7198,8 +7185,6 @@ var BOOT = {fin: false, t0: Date.now()};
 /* slider fill */
 function rngSync() { Array.prototype.forEach.call(document.querySelectorAll('#settingsView input[type="range"]'), function (r) { var a = +r.min || 0, b = +r.max || 100, v = +r.value; r.style.setProperty('--rp', ((v - a) / ((b - a) || 1) * 100) + '%'); }); }
 document.addEventListener('input', function (e) { if (e.target && e.target.type === 'range') rngSync(); });
-(function () { var o = renderSettings; renderSettings = function () { var r = o.apply(this, arguments); try { rngSync(); } catch (e) {} return r; }; })();
-(function () { var o = openSet; openSet = function () { var r = o.apply(this, arguments); try { rngSync(); } catch (e) {} return r; }; })();
 
 /* ---------- friends activity in the inbox ---------- */
 var ACTN = 8;
@@ -7459,6 +7444,14 @@ function ldTank(lv, w, h, liq, top) { return '<span class="ldtk"' + (liq ? ' sty
   big(); window.addEventListener('resize', big);
 })();
 
+/* ===== start-up: runs after every other script has set itself up ===== */
+if (CLOUD) cloudInit();
+else {
+  if (CLOUDFAIL) { $('aNote').textContent = 'Could not load the sign-in service, so this page runs in demo mode. Your data stays in this browser. Reload to try again.'; }
+  loadAcc();
+  var sess = ''; try { sess = localStorage.getItem('creamer:session') || ''; } catch (e) {}
+  if (sess && ACC[sess]) setTimeout(function () { loadUser(sess); }, 0); else showAuth(hadAcct() ? 'in' : 'up');
+}
 </script>
 </body>
 </html>

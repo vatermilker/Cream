@@ -26,6 +26,7 @@
   "31-history.js",
   "32-crew-card.js",
   "33-landing.js",
-  "34-desktop.js"
+  "34-desktop.js",
+  "99-start.js"
  ]
 }
