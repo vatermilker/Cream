@@ -33,13 +33,4 @@ function hmSync() {
 (function () { var o = tankShow; tankShow = function () { var r = o.apply(this, arguments); try { hmSync(); } catch (e) {} return r; }; })();
 setInterval(function () { if (!$('homeView').hidden && uid && !document.hidden) { var l = lastOf(E.filter(function (x) { return x.rel; })); if (l) $('hmT').innerHTML = v3since(l.t, true); } }, 1000);
 window.addEventListener('resize', function () { HM.k = ''; hmSync(); });
-/* daily challenge: no currency wording, rewards count for the locker instead */
-(function () {
-  var o = renderHomeCh; renderHomeCh = function () {
-    var r = o.apply(this, arguments), pk = dayPick();
-    $('dchSum').textContent = pk ? 'Locked in for today. Tap to see progress.' : 'Pick one for today. Tap to choose.';
-    var d = $('dch'); if (d) { d.innerHTML = d.innerHTML.replace(/\+\s?\d+\s*LDs?/g, '').replace(/(\d+)\s*LDs?/g, '').replace(/\bLDs?\b/g, ''); }
-    return r;
-  };
-})();
 

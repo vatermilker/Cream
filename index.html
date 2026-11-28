@@ -3324,19 +3324,18 @@ $('rel').addEventListener('click', function (e) { var b = e.target.closest && e.
 $('save').addEventListener('click', function () {
   if (!$('rt').value) { $('rtErr').hidden = false; var g = $('rtG'); g.classList.remove('need'); void g.offsetWidth; g.classList.add('need'); g.scrollIntoView({block: 'center', behavior: 'smooth'}); buzz([30, 40, 30]); return; }
   var s = span(); showDur(); if (!s || s.err) return;
-  var b0 = totals(), e0 = earnedSet();
+  var e0 = earnedSet();
   E.push({id: Date.now(), t: s.to.getTime(), from: hm(s.fr), to: hm(s.to), dur: s.dur, rate: +$('rt').value, rel: relV, tags: selTags.filter(function (t) { return (S.tags || []).indexOf(t) >= 0; })});
   if (relV) demoReacts(E[E.length - 1].t);
   var fxRel = relV, fxCream = S.fx && FXON() && (!relV || eqOf('pour') === 'po_sheet');
   if (fxCream && relV) TKHOLD = Date.now() + 3000;
   saveE(); var evg = evAward(E[E.length - 1]); if (fromRun) { runSet(0); fromRun = false; } render(); closeM();
-  var b1 = totals(), e1 = earnedSet(), msg = [], nb = Object.keys(e1).filter(function (k) { return !e0[k]; });
-  msg.push(b1.lp > b0.lp ? '+' + (b1.lp - b0.lp) + ' LDs' : 'Daily LD limit reached');
+  var e1 = earnedSet(), msg = [], nb = Object.keys(e1).filter(function (k) { return !e0[k]; });
   if (evg) msg.push(evg);
   if (!notifOn()) {
     if (nb.length) msg.push('Award: ' + BMAP[nb[0]].n + (nb.length > 1 ? ' +' + (nb.length - 1) : ''));
   }
-  toast(msg.join(' · ')); if (S.fx) { burst(G.eq.fx); if (!fxCream || !saveFx(fxRel)) { TKHOLD = 0; tankShow(); if (fxRel) splash('save'); } } else { TKHOLD = 0; tankShow(); }
+  if (msg.length) toast(msg.join(' · ')); if (S.fx) { burst(G.eq.fx); if (!fxCream || !saveFx(fxRel)) { TKHOLD = 0; tankShow(); if (fxRel) splash('save'); } } else { TKHOLD = 0; tankShow(); }
   wet('big'); buzz([25, 40, 35, 40, 60]);
 });
 document.addEventListener('keydown', function (e) {
@@ -3396,7 +3395,7 @@ function joinBonus() {
   if (g.S) { ['theme', 'snd', 'hap', 'fx', 'w', 'tank', 'tilt'].forEach(function (k) { if (g.S[k] !== undefined) S[k] = g.S[k]; }); saveS(); }
   G.joined = 1; G.bonus += JOINB; saveG();
   ['loads', 'settings', 'game', 'profile'].forEach(function (k) { try { localStorage.removeItem('creamer:u:guest:' + k); } catch (e) {} });
-  render(); toast('Welcome bonus: +' + JOINB + ' LDs' + (n ? '. ' + n + ' guest ' + (n === 1 ? 'session' : 'sessions') + ' imported.' : ''));
+  render(); if (n) toast(n + ' guest ' + (n === 1 ? 'session' : 'sessions') + ' imported.');
 }
 function openJoin() { $('gjoin').hidden = false; lock(); }
 function closeJoin() { $('gjoin').hidden = true; lock(); }
@@ -3558,10 +3557,10 @@ function checkNotifs() {
   n.st = hit;
   // challenges
   var newc = Object.keys(clm).filter(function (k) { return k.charAt(0) === 'c' && !n.cl[k]; });
-  if (newc.length) notify({id: 'cl', title: newc.length > 1 ? newc.length + ' challenges complete' : 'Challenge complete', text: 'Claim +' + newc.reduce(function (a, k) { return a + clm[k]; }, 0) + ' LDs.', go: function () { goTab('rewards'); }});
+  if (newc.length) notify({id: 'cl', title: newc.length > 1 ? newc.length + ' challenges complete' : 'Challenge complete', text: 'Nice work.', go: function () { goTab('rewards'); }});
   n.cl = clm;
   // daily and weekly reminders
-  if (n.dd !== key) { if (!dayPick()) notify({id: 'dd', title: "Choose today's challenge", text: 'Pick one for extra LDs.', go: function () { goTab('rewards'); }}); n.dd = key; }
+  if (n.dd !== key) { if (!dayPick()) notify({id: 'dd', title: "Choose today's challenge", text: 'Pick one for today.', go: function () { goTab('rewards'); }}); n.dd = key; }
   if (n.wk !== wk) { notify({id: 'wk', title: 'New weekly challenges', text: 'Three fresh ones for this week.', go: function () { goTab('rewards'); }}); n.wk = wk; }
   var today = dstart(now.getTime()), loggedToday = E.some(function (x) { return dstart(x.t) === today; });
   if (now.getHours() >= 19 && st >= 2 && !loggedToday && n.sk !== key) { notify({id: 'sk', title: 'Your ' + st + '-day streak ends tonight', text: 'Log a session before midnight to keep it.', go: goAdd}); n.sk = key; }
@@ -3588,7 +3587,7 @@ function checkNotifs() {
     (G.du || []).forEach(function (d) {
       var sv = d.done ? 'done' : d.pend === 'in' ? 'pin' : d.pend === 'out' ? 'pout' : 'act', prev = n.du[d.cid];
       dn[d.cid] = sv + '|' + d.f;
-      if (prev === undefined) { if (sv === 'pin') notify({id: 'du:' + d.cid, title: fn(d.f) + ' challenged you to a duel', text: DS[d.st][0] + ', ' + durTxt(d) + (false ? ', ' + d.k + ' LDs at stake.' : '.'), go: function () { goTab('friends'); }}); }
+      if (prev === undefined) { if (sv === 'pin') notify({id: 'du:' + d.cid, title: fn(d.f) + ' challenged you to a duel', text: DS[d.st][0] + ', ' + durTxt(d) + '.', go: function () { goTab('friends'); }}); }
       else if (prev.split('|')[0] === 'pout' && sv === 'act') notify({id: 'da:' + d.cid, title: fn(d.f) + ' accepted your duel', text: 'It runs for ' + durTxt(d) + '.', go: function () { goTab('friends'); }});
     });
     Object.keys(n.du).forEach(function (k) { if (!dn[k] && n.du[k].split('|')[0] === 'pout' && !MINEC[k]) notify({id: 'dx:' + k, title: fn(n.du[k].split('|')[1]) + ' declined your duel', text: 'Your stake is back.', go: function () { goTab('friends'); }}); });
@@ -3807,7 +3806,7 @@ async function cloudSubmit() {
   go.disabled = false;
 }
 function cloudInit() {
-  $('aNote').hidden = true; $('fNote').hidden = true; $('duNote').textContent = "Every duel you win adds an award with your opponent's name on it. No LDs needed. Both of you need \"My friends\" stats (Settings, Privacy). The challenged friend has to accept.";
+  $('aNote').hidden = true; $('fNote').hidden = true; $('duNote').textContent = "Every duel you win adds an award with your opponent's name on it. Both of you need \"My friends\" stats (Settings, Privacy). The challenged friend has to accept.";
   recovering = /type=recovery/.test(location.hash + location.search);
   sb.auth.onAuthStateChange(function (ev, session) {
     if (ev === 'PASSWORD_RECOVERY') setTimeout(showReset, 0);
@@ -4126,9 +4125,7 @@ function loadPoints(arr) {
   });
   return tot;
 }
-var LN = ['Droplet', 'Dribble', 'Drizzle', 'Puddle', 'Splash', 'Stream', 'Creek', 'Pond', 'River', 'Lake', 'Waterfall', 'Ocean', 'Tsunami', 'Cosmic Cream'];
 function lvlOf(xp) { return Math.floor((1 + Math.sqrt(1 + 4 * xp / 25)) / 2); }
-function lvlName(L) { return LN[Math.min(L, LN.length) - 1]; }
 function locked() { return 0; }
 function totals() { var lp = loadPoints(E), xp = lp + G.bonus; return {lp: lp, xp: xp, bal: Math.max(0, xp - G.spent - (G.lost || 0) - locked()), L: lvlOf(xp)}; }
 
@@ -4320,8 +4317,7 @@ function claim(key) {
   var list = key === 'all' ? claimables() : claimables().filter(function (x) { return x.key === key; }), tot = 0;
   list.forEach(function (x) { G.claimed[x.key] = 1; G.bonus += x.r; tot += x.r; });
   if (!tot) return;
-  var L0 = lvlOf(totals().xp - tot); saveG(); render();
-  var L1 = totals().L; toast('+' + tot + ' LDs claimed' + (L1 > L0 && !notifOn() ? ' · Level ' + L1 + ': ' + lvlName(L1) : ''));
+  saveG(); render();
 }
 
 var SHOP = [
@@ -4438,12 +4434,12 @@ function dailyHtml() {
     var offers = dayOffers(w);
     if (!offers.some(function (c) { return c.id === selPick; })) selPick = '';
     return '<span class="pill">Pick one</span><p class="sub" style="margin:0">It is locked in for the day, so choose carefully.</p><div class="opts">' + offers.map(function (c) {
-      return '<button type="button" data-pick="' + c.id + '" aria-pressed="' + (c.id === selPick) + '"><b>' + c.n + '</b><span>+' + c.r + '</span></button>';
+      return '<button type="button" data-pick="' + c.id + '" aria-pressed="' + (c.id === selPick) + '"><b>' + c.n + '</b></button>';
     }).join('') + '</div><button type="button" class="go lock" data-lock="1"' + (selPick ? '' : ' disabled') + '>' + (selPick ? 'Lock it in' : 'Pick one above') + '</button><p class="sub">New choices in ' + left + '.</p>';
   }
   var x = chData().filter(function (q) { return q.sc === 'd'; })[0];
   if (!x) return '';
-  var act = x.claimed ? '<span class="empty">done</span>' : x.done ? '<button type="button" class="go x" data-claim="' + x.key + '">+' + x.ch.r + '</button>' : '<span class="empty">' + x.p + '/' + x.ch.g + '</span>';
+  var act = x.claimed ? '<span class="empty">done</span>' : x.done ? '<span class="empty">done</span>' : '<span class="empty">' + x.p + '/' + x.ch.g + '</span>';
   return '<div class="ch"><div class="top"><b>' + x.ch.n + '</b>' + act + '</div><div class="bar"><i style="width:' + Math.round(x.p / x.ch.g * 100) + '%"></i></div></div><p class="sub">Locked in. New choices in ' + left + '.</p>';
 }
 function freezeOk() {
@@ -4469,7 +4465,7 @@ function renderHomeCh() {
   c.classList.toggle('shine', !pk); c.classList.toggle('locked', !!pk); c.classList.toggle('up', !pk); updUp();
   c.querySelector('h2').textContent = pk ? "Today's challenge" : "Choose today's challenge";
   c.classList.toggle('dc-open', dchOpen); $('dchH').setAttribute('aria-expanded', dchOpen ? 'true' : 'false');
-  $('dchSum').textContent = pk ? 'Locked in for today. Tap to see progress.' : 'Pick one and earn bonus LDs. Tap to choose.';
+  $('dchSum').textContent = pk ? 'Locked in for today. Tap to see progress.' : 'Pick one for today. Tap to choose.';
 }
 var dchOpen = false;
 function dchTog() { dchOpen = !dchOpen; renderHomeCh(); }
@@ -4710,7 +4706,7 @@ function wrapSlides(yr) {
   out.push({bg: bg(), k: 'Longest streak', big: longest + (longest === 1 ? ' day' : ' days'), c: 'in a row' + (G.fd && Object.keys(G.fd).length ? ', freezes included.' : '.')});
   var tk = Object.keys(tg).sort(function (x, y) { return tg[y] - tg[x]; });
   if (tk.length) out.push({bg: bg(), k: 'Top tag', big: esc(tk[0]), c: 'used ' + tg[tk[0]] + ' times' + (tk.length > 1 ? '. Next: ' + tk.slice(1, 3).map(function (t) { return esc(t) + ' (' + tg[t] + ')'; }).join(', ') + '.' : '.')});
-  out.push({bg: bg(), k: 'Right now', big: 'Level ' + T.L, c: lvlName(T.L) + ', ' + T.bal + ' LDs, ' + got + ' of ' + BADGES.length + ' awards.'});
+  out.push({bg: bg(), k: 'Right now', big: 'Level ' + T.L, c: got + ' of ' + BADGES.length + ' awards.'});
   var lines = [['Entries', n], ['Active days', days.length], ['Total time', fmtDur(tot)], ['Average rating', avg], ['Longest streak', longest + ' d'], ['Style', titles[topP]], ['Busiest weekday', WN[pw]], ['Best month', MN[mk % 100]]];
   if (tk.length) lines.push(['Top tag', tk[0]]);
   out.push({bg: bg(), k: 'Summary', big: lab, c: '', list: lines});
@@ -4732,7 +4728,7 @@ function drawWrap() {
 var WEL = [
   ['Welcome to Creamer', 'A private tracker for your own numbers: when, how long and how it rated. It turns your sessions into stats, streaks and rewards. You never write text, only ratings, times and tags.'],
   ['Log a session', 'Tap Log a session on the Home screen. Set the rating, the from and to times and the yes or no, add tags if you like, then save. Home shows the time since your last session and your streak.'],
-  ['Stats and LDs', 'Stats shows your patterns by hour, weekday and month. Every session earns LDs. Your balance is the white drop at the top. Tap it to open the Shop.'],
+  ['Stats', 'Open Profile, then Stats, for your patterns by hour, weekday and month.'],
   ['Challenges and friends', 'Rewards has a daily challenge that you pick once a day, weekly challenges, badges and a league. Add friends by username in the Friends tab. You decide who sees your stats.'],
   ['Make it yours', 'The gear at the top opens Settings: wording, default rating, tags and privacy. The Common questions section there answers the rest.']
 ], welI = 0, welKeep = false;
@@ -5624,7 +5620,7 @@ function fxPump() { if (CR.busy || !$('holo').hidden || !$('awOv').hidden || !$(
 function holoBadge(b) {
   if (b && b.des) { awOpen(b.id, true); return; }
   var h = $('holo'), c = $('hcard');
-  $('hRar').textContent = b.rar; $('hName').textContent = b.n; $('hDesc').textContent = b.d.replace(/\.?$/, '.'); $('hRew').textContent = '+' + b.r + ' LDs to claim';
+  $('hRar').textContent = b.rar; $('hName').textContent = b.n; $('hDesc').textContent = b.d.replace(/\.?$/, '.'); $('hRew').textContent = '';
   c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
   h.hidden = false; buzz([20, 40, 30, 40, 60]);
   var t0 = performance.now(), live = true, user = false;
@@ -6022,7 +6018,7 @@ function awOpen(key, isNew) {
   $('awS').classList.toggle('one', st.t.length === 1);
   $('awF').textContent = st.f || ''; $('awF').hidden = !st.f;
   var b = x.b, can = b && x.on && !G.claimed['b:' + b.id] && b.r;
-  $('awCl').innerHTML = can ? '<button type="button" class="go" data-claim="b:' + b.id + '">Claim +' + b.r + ' LDs</button>' : '';
+  $('awCl').innerHTML = '';
   $('awHint').textContent = window.AW3D ? 'Drag to spin · tap to flip' : 'Loading the 3D view…';
   if (!window.AW3D && window.AW3Dload) AW3Dload().catch(function () { $('awHint').textContent = 'The 3D view could not load. Check your connection.'; });
   $('awOv').hidden = false; document.documentElement.classList.add('awlock');
@@ -7053,7 +7049,7 @@ function inbKind(id, title) {
   if (/^(st|sk)$|streak/i.test(id + ' ' + title)) return 'streak';
   return 'star';
 }
-function inbClean(s) { return String(s || '').replace(/\s*\+?\d+\s*LDs?\b[^.]*\.?/gi, '').replace(/\bLDs?\b/g, '').replace(/\s{2,}/g, ' ').trim(); }
+function inbClean(s) { return String(s || '').replace(/\s{2,}/g, ' ').trim(); }
 function notify(o) {
   if (!uid || !o || !o.title) return;
   inbLoad();
@@ -7072,11 +7068,7 @@ function notify(o) {
 function clearN() {}
 function fxQueue() {}
 (function () {
-  var o = toast; toast = function (m) {
-    m = String(m || '').replace(/(^|\s·\s)?\+?\d+ LDs/g, '').replace(/Daily LD limit reached/g, '').replace(/^\s*·\s*|\s*·\s*$/g, '').replace(/\s·\s\s·\s/g, ' · ').trim();
-    if (!m || /LD/.test(m) || /^Started\. It counts live/.test(m)) return;
-    o(m);
-  };
+  var o = toast; toast = function (m) { if (!m || /^Started\. It counts live/.test(m)) return; o(m); };
 })();
 function ibNeeds() {
   var out = [];
@@ -7188,15 +7180,6 @@ function hmSync() {
 (function () { var o = tankShow; tankShow = function () { var r = o.apply(this, arguments); try { hmSync(); } catch (e) {} return r; }; })();
 setInterval(function () { if (!$('homeView').hidden && uid && !document.hidden) { var l = lastOf(E.filter(function (x) { return x.rel; })); if (l) $('hmT').innerHTML = v3since(l.t, true); } }, 1000);
 window.addEventListener('resize', function () { HM.k = ''; hmSync(); });
-/* daily challenge: no currency wording, rewards count for the locker instead */
-(function () {
-  var o = renderHomeCh; renderHomeCh = function () {
-    var r = o.apply(this, arguments), pk = dayPick();
-    $('dchSum').textContent = pk ? 'Locked in for today. Tap to see progress.' : 'Pick one for today. Tap to choose.';
-    var d = $('dch'); if (d) { d.innerHTML = d.innerHTML.replace(/\+\s?\d+\s*LDs?/g, '').replace(/(\d+)\s*LDs?/g, '').replace(/\bLDs?\b/g, ''); }
-    return r;
-  };
-})();
 
 /* ===================== v3 profile (tank first) + stats page ===================== */
 var WDS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];

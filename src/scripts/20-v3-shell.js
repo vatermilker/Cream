@@ -120,7 +120,7 @@ function inbKind(id, title) {
   if (/^(st|sk)$|streak/i.test(id + ' ' + title)) return 'streak';
   return 'star';
 }
-function inbClean(s) { return String(s || '').replace(/\s*\+?\d+\s*LDs?\b[^.]*\.?/gi, '').replace(/\bLDs?\b/g, '').replace(/\s{2,}/g, ' ').trim(); }
+function inbClean(s) { return String(s || '').replace(/\s{2,}/g, ' ').trim(); }
 function notify(o) {
   if (!uid || !o || !o.title) return;
   inbLoad();
@@ -139,11 +139,7 @@ function notify(o) {
 function clearN() {}
 function fxQueue() {}
 (function () {
-  var o = toast; toast = function (m) {
-    m = String(m || '').replace(/(^|\s·\s)?\+?\d+ LDs/g, '').replace(/Daily LD limit reached/g, '').replace(/^\s*·\s*|\s*·\s*$/g, '').replace(/\s·\s\s·\s/g, ' · ').trim();
-    if (!m || /LD/.test(m) || /^Started\. It counts live/.test(m)) return;
-    o(m);
-  };
+  var o = toast; toast = function (m) { if (!m || /^Started\. It counts live/.test(m)) return; o(m); };
 })();
 function ibNeeds() {
   var out = [];
