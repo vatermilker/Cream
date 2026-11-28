@@ -13,7 +13,7 @@
   $('hmAll').addEventListener('click', function () { entFilter = ''; entMax = 50; tab('stats'); });
 })();
 var HM = {k: '', sz: 0};
-function hmSize() { var dk = window.innerWidth >= 1100, h = Math.max(190, Math.min(dk ? 440 : 300, Math.round(window.innerHeight * (dk ? 0.5 : 0.33)))); return [Math.round(h * 0.65), h]; }
+function hmSize() { var dk = window.innerWidth >= 960, h = Math.max(190, Math.min(dk ? 440 : 300, Math.round(window.innerHeight * (dk ? 0.5 : 0.33)))); return [Math.round(h * 0.65), h]; }
 function hmSync() {
   if (!uid || !$('hmA')) return;
   var rel = E.filter(function (x) { return x.rel; }), l = lastOf(rel), le = lastOf(E);
