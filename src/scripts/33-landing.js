@@ -100,7 +100,7 @@ function ldTank(lv, w, h, liq, top) { return '<span class="ldtk"' + (liq ? ' sty
   function ldAwards() {
     if (awGo) return; awGo = true;
     var run = function () { var i = 0; (function nx() { if (i >= AWD.length) return; var a = AWD[i], el = wrap.querySelector('[data-ldaw="' + i + '"]'); i++;
-      window.AW3D.thumb(a[0], Object.assign({size: 320, rx: .1, ry: -.45}, a[1])).then(function (u) { el.innerHTML = '<img alt="" src="' + u + '">'; el.classList.add('ok'); setTimeout(nx, 30); }).catch(function () { setTimeout(nx, 30); }); })(); };
+      window.AW3D.thumb(a[0], Object.assign({size: 320}, a[1])).then(function (u) { el.innerHTML = '<img alt="" src="' + u + '">'; el.classList.add('ok'); setTimeout(nx, 30); }).catch(function () { setTimeout(nx, 30); }); })(); };
     if (window.AW3D) run(); else { window.addEventListener('aw3d', run, {once: true}); if (window.AW3Dload) AW3Dload().catch(function () {}); }
   }
   /* "What it is" goes to the new page */

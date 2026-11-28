@@ -17,7 +17,9 @@ function hmSize() { var dk = window.innerWidth >= 960, h = Math.max(190, Math.mi
 function hmSync() {
   if (!uid || !$('hmA')) return;
   var rel = E.filter(function (x) { return x.rel; }), l = lastOf(rel), le = lastOf(E);
-  $('hmT').innerHTML = l ? v3since(l.t, true) : 'NONE YET';
+  var fresh = !E.length; document.documentElement.classList.toggle('fresh', fresh);
+  var ad = $('add'); if (ad && ad._fr !== fresh) { ad._fr = fresh; ad.querySelector('.hb1').lastChild.textContent = fresh ? 'Log your first session' : 'Log past'; }
+  $('hmT').innerHTML = l ? v3since(l.t) : fresh ? 'YOUR TANK' : 'NONE YET';
   var lv = tankOf(E), ms = tankHrs() * 3600000, el = l ? Date.now() - l.t : ms, sz = hmSize();
   if (TKHOLD > Date.now()) return;
   var key = Math.round(lv * 200) + ':' + sz[1];
@@ -26,11 +28,11 @@ function hmSync() {
     $('hmTk').innerHTML = '<div class="v3tk">' + frTank(lv, true, sz[0], sz[1]) + '<div class="v3tkl"><b style="font-size:' + Math.round(sz[1] * .22) + 'px">' + Math.floor(lv * 100) + '%</b></div></div>';
   }
   var st = curStreak(E), fz = G.fz || 0;
-  $('hmS').innerHTML = '<b>' + (lv >= 1 ? 'Full' : 'Full in ' + fmtGap(ms - el)) + '</b><small>' + (st ? 'Streak ' + st + (st === 1 ? ' day' : ' days') : 'No streak yet') + (fz ? ' · ' + fz + (fz === 1 ? ' freeze' : ' freezes') : '') + '</small>';
+  $('hmS').innerHTML = fresh ? '<small>It fills up between sessions. Log one to start the clock.</small>' : '<b>' + (lv >= 1 ? 'Full' : 'Full in ' + fmtGap(ms - el)) + '</b><small>' + (st ? 'Streak ' + st + (st === 1 ? ' day' : ' days') : 'No streak yet') + (fz ? ' · ' + fz + (fz === 1 ? ' freeze' : ' freezes') : '') + '</small>';
   $('hmLast').textContent = le ? 'Last: ' + fmtDate(le.t) + ', ' + hm(new Date(le.t - le.dur * 60000)) + ' · ' + fmtMin(le.dur) + ' · ' + le.rate + '/10' : 'Nothing logged yet';
   $('hmAll').hidden = !E.length;
 }
 (function () { var o = tankShow; tankShow = function () { var r = o.apply(this, arguments); try { hmSync(); } catch (e) {} return r; }; })();
-setInterval(function () { if (!$('homeView').hidden && uid && !document.hidden) { var l = lastOf(E.filter(function (x) { return x.rel; })); if (l) $('hmT').innerHTML = v3since(l.t, true); } }, 1000);
+setInterval(function () { if (!$('homeView').hidden && uid && !document.hidden) { var l = lastOf(E.filter(function (x) { return x.rel; })); if (l) $('hmT').innerHTML = v3since(l.t); } }, 1000);
 window.addEventListener('resize', function () { HM.k = ''; hmSync(); });
 

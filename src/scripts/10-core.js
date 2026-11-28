@@ -129,14 +129,14 @@ function fn(n) { return nickOf(n) || '@' + n; }
 function fnH(n) { var k = nickOf(n); return k ? esc(k) + ' <small class="un">@' + esc(n) + '</small>' : '@' + esc(n); }
 function avatar(n, sm) {
   var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 360;
-  return '<i class="av' + (sm ? ' sm' : '') + '" style="background:hsl(' + (320 + h % 40) + ',58%,52%)">' + esc((nickOf(n) || n).charAt(0).toUpperCase()) + '</i>';
+  return '<i class="av' + (sm ? ' sm' : '') + '" style="background:radial-gradient(circle at 35% 30%,#4a4a56,#17171d 72%)">' + esc((nickOf(n) || n).charAt(0).toUpperCase()) + '</i>';
 }
 function renderFriendLists(force) {
   var list = friendSort(), key = list.map(function (f) { var le = f.u && !f.u.priv ? lastOf(f.u.entries || []) : null; return f.n + nickOf(f.n) + gapLvl(f.gap) + (f.gap === Infinity ? 'n' : '') + (le ? le.id + '' + le.t : '') + ':' + (f.u && !f.u.priv ? Math.floor(tankOf(f.u.entries) * 20) : '') + (canNudge(f.n) ? 'N' : ''); }).join(',') + '|' + Math.floor(tankOf(E) * 20);
   if (!force && key === fKey) return;
   fKey = key;
   $('frCount').textContent = F.length ? '(' + F.length + ')' : '';
-  $('fEmpty').hidden = !!list.length; $('cmpWrap').hidden = !list.length;
+  $('fEmpty').hidden = !!list.length; $('cmpWrap').hidden = !list.length; document.documentElement.classList.toggle('nofr', !list.length);
 }
 function spanTxt(x, yr) {
   var e = new Date(x.t), st = new Date(x.t - x.dur * 60000), o = yr ? {day: 'numeric', month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short'};
@@ -2556,15 +2556,16 @@ function awTile(x) {
   return '<button type="button" class="awt' + (x.on ? '' : ' lk') + '" data-aw="' + esc(x.key) + '" aria-label="' + esc(x.n + (x.on ? '' : ', locked')) + '">' + (x.stack > 1 ? '<i class="awx">×' + x.stack + '</i>' : '') +
     '<span class="awi" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span><b>' + esc(x.n) + '</b><span>' + esc(x.sub) + '</span></button>';
 }
+var AWMORE = false;
 function awCase() {
   paSync();
-  var L = awItems(), got = L.filter(function (x) { return x.on; }).length;
-  function sec(t, arr) { return arr.length ? '<div class="awsec">' + t + '</div><div class="awg">' + arr.map(awTile).join('') + '</div>' : ''; }
-  var ms = L.filter(function (x) { return x.b && !x.lim; }).sort(function (a, b) { return (b.on ? 1 : 0) - (a.on ? 1 : 0); });
-  return '<div class="awhd"><b>' + got + '</b><span>' + (got === 1 ? 'award' : 'awards') + ' earned</span></div>' +
-    sec('Limited edition', L.filter(function (x) { return x.lim; })) + sec('Milestones', ms) +
-    sec('Duel wins', L.filter(function (x) { return x.id === 'pd'; })) + sec('Crew tanks', L.filter(function (x) { return x.id === 'pc'; })) + sec('Secret awards', L.filter(function (x) { return x.id === 'ev' || x.id === 'evq'; })) +
-    (paList('d').length + paList('c').length ? '' : '<p class="note" style="margin-top:14px">Every duel you win and every crew tank you fill adds its own award here, with their name on it.</p>');
+  var L = awItems(), rank = function (x) { return x.lim ? 0 : x.b ? 1 : x.id === 'pd' ? 2 : x.id === 'pc' ? 3 : 4; };
+  L = L.slice().sort(function (a, b) { return rank(a) - rank(b); });
+  var on = L.filter(function (x) { return x.on; }), off = L.filter(function (x) { return !x.on; });
+  var h = on.length ? '<div class="awg awbig">' + on.map(awTile).join('') + '</div>' : '';
+  if (off.length) h += '<button type="button" class="awmore" data-awmore aria-expanded="' + (AWMORE ? 'true' : 'false') + '"><span>' + off.length + ' more to unlock</span>' + v3i('chev', 18) + '</button>' +
+    '<div class="awg awlk"' + (AWMORE ? '' : ' hidden') + '>' + off.map(awTile).join('') + '</div>';
+  return h;
 }
 function awThumbs() {
   var el = document.querySelector('.awi[data-k]:empty'); if (!el) return;
@@ -2663,7 +2664,7 @@ fn = function (n) { return nickOf(n) || dispOf(n) || '@' + n; };
 fnH = function (n) { var k = nickOf(n) || dispOf(n); return k ? esc(k) + ' <small class="un">@' + esc(n) + '</small>' : '@' + esc(n); };
 avatar = function (n, sm) {
   var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 360;
-  return '<i class="av' + (sm ? ' sm' : '') + '" style="background:hsl(' + (320 + h % 40) + ',58%,52%)">' + esc((nickOf(n) || dispOf(n) || n).charAt(0).toUpperCase()) + '</i>';
+  return '<i class="av' + (sm ? ' sm' : '') + '" style="background:radial-gradient(circle at 35% 30%,#4a4a56,#17171d 72%)">' + esc((nickOf(n) || dispOf(n) || n).charAt(0).toUpperCase()) + '</i>';
 };
 function friendPins(u) {
   var ps = (u && u.pins || []).filter(function (p) { return p && p.des; }).slice(0, 3);
@@ -2845,7 +2846,7 @@ $('onbNext').addEventListener('click', function () {
   if (ONB.i === 4) { onbPubSave(); if (clean($('onbFr').value)) onbAddFriend(); onbClose(); return; }
   ONB.i++; onbShow();
 });
-maybeWelcome = function () { if (uid && !G.onb && !G.wel && !E.length) onbOpen(); };
+maybeWelcome = function () {}; // first visit stays quiet: the tank and one button, no tour
 setTimeout(function () { try { lwApply(); } catch (e) {} }, 0);
 
 /* word choice in Edit profile */
@@ -2871,7 +2872,7 @@ function durTxt(d) {
 }
 function cdTxt(ms) {
   var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, p = function (n) { return (n < 10 ? '0' : '') + n; };
-  return (d ? d + 'D ' : '') + p(h) + ':' + p(m) + ':' + p(x);
+  return d ? d + 'D ' + h + 'H' : h ? h + 'H ' + m + 'M' : Math.max(1, m) + 'M';
 }
 function agoS(t) { var m = Math.max(0, Math.floor((Date.now() - t) / 60000)); return m < 60 ? m + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : Math.floor(m / 1440) + 'd'; }
 function frTank(lv, me, w, h) {
@@ -2896,7 +2897,7 @@ function frDuelVals(d) {
 function frDuelBig(d) {
   var v = frDuelVals(d), nm = esc(frName(d.f));
   return '<div class="fduel"><div class="fdtop"><span class="fdlive"><i></i>Live duel</span><span class="fdst">' + esc(DS[d.st][0]) + '</span></div>' +
-    '<div class="fdend"><span>Ends in</span><b data-end="' + d.b + '">' + cdTxt(d.b - Date.now()) + '</b></div>' +
+    '<div class="fdend"><span>left</span><b data-end="' + d.b + '">' + cdTxt(d.b - Date.now()) + '</b></div>' +
     '<div class="fdrow"><div class="fdside">' + frTank(v.lm, true, 92, 142) + '<b>You</b><small>Tank ' + Math.floor(v.lm * 100) + '%</small></div>' +
     '<div class="fdmid"><div class="fdsc">' + dfmt(d.st, v.me) + '<i>:</i>' + dfmt(d.st, v.th) + '</div><span class="fdvs">VS</span></div>' +
     '<div class="fdside">' + frTank(v.lt, false, 92, 142) + '<b>' + nm + '</b><small>Tank ' + Math.floor(v.lt * 100) + '%</small></div></div><p class="fdlead">' + esc(v.lead) + '</p></div>';

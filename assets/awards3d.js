@@ -67,10 +67,16 @@ const OUT = {
   heart: () => svgShape('M100 190 C44 150 12 120 12 80 C12 46 38 22 68 22 C84 22 95 32 100 46 C105 32 116 22 132 22 C162 22 188 46 188 80 C188 120 156 150 100 190Z', 100, 100, 92),
   capsule: () => svgShape('M100 8 C138 8 156 30 156 62 V138 C156 170 138 192 100 192 C62 192 44 170 44 138 V62 C44 30 62 8 100 8Z', 100, 100, 92)
 };
+// sample an outline without the closing point: a near-duplicate start/end point leaves a notch in the bevel
+function pts(shape, n) {
+  const a = shape.getPoints(n);
+  while (a.length > 3 && a[a.length - 1].distanceTo(a[0]) < 1e-4) a.pop();
+  return a;
+}
 function scaled(shape, k) {
-  const pts = shape.getPoints(64), s = new THREE.Shape();
-  pts.forEach((p, i) => i ? s.lineTo(p.x * k, p.y * k) : s.moveTo(p.x * k, p.y * k));
-  s.closePath(); return s;
+  const s = new THREE.Shape();
+  pts(shape, 64).forEach((p, i) => i ? s.lineTo(p.x * k, p.y * k) : s.moveTo(p.x * k, p.y * k));
+  return s;
 }
 // points along an outline at a given scale, for slime placement
 function ring(shape, k, n = 140) { return shape.getSpacedPoints(n).map(p => new THREE.Vector2(p.x * k, p.y * k)); }
@@ -194,7 +200,7 @@ function plate(t, M, w = 1.2) {
 }
 function creamFill(shape, level, M) {
   // cream poured into the dial up to `level` (y), with a wavy surface
-  const pts = shape.getPoints(80), s = new THREE.Shape(), low = pts.filter(p => p.y < level);
+  const pp = pts(shape, 80), s = new THREE.Shape(), low = pp.filter(p => p.y < level);
   const wave = []; for (let i = 0; i <= 24; i++) { const x = -1 + i / 12; wave.push([x, level + Math.sin(i * .9) * .025]); }
   s.moveTo(-1.2, -1.3); s.lineTo(1.2, -1.3); s.lineTo(1.2, level); for (let i = wave.length - 1; i >= 0; i--) s.lineTo(wave[i][0], wave[i][1]); s.lineTo(-1.2, level); s.closePath();
   return { shape: s, low };
@@ -256,10 +262,10 @@ function build(design, opts = {}) {
   const root = new THREE.Group(), outline = OUT[spec.shape](), K = .8;
   // rim: outline with a hole
   const rimS = outline.clone ? outline.clone() : outline; const hole = scaled(outline, K);
-  const rs = new THREE.Shape(outline.getPoints(96)); rs.holes.push(new THREE.Path(hole.getPoints(96).reverse()));
+  const rs = new THREE.Shape(pts(outline, 96)); rs.holes.push(new THREE.Path(pts(hole, 96).reverse()));
   root.add(new THREE.Mesh(extrude(rs, D, [.07, .06], 96), spec.rim === 'black' ? M.black : M.chrome));
   // inner bevel step
-  const st = new THREE.Shape(scaled(outline, K + .005).getPoints(96)); st.holes.push(new THREE.Path(scaled(outline, K - .05).getPoints(96).reverse()));
+  const st = new THREE.Shape(pts(scaled(outline, K + .005), 96)); st.holes.push(new THREE.Path(pts(scaled(outline, K - .05), 96).reverse()));
   const step = new THREE.Mesh(extrude(st, .04, [.02, .012], 96), M.chrome); step.position.z = D / 2 - .06; root.add(step);
   // dial (recessed, domed edge)
   const dialS = scaled(outline, K - .02);
@@ -277,9 +283,9 @@ function build(design, opts = {}) {
     const g = extrude(shape, .04, [.02, .02], 24), m = new THREE.Mesh(g, M.cream);
     const clipMat = M.cream.clone(); m.material = clipMat;
     // clip the fill to the dial outline using a stencil-free trick: intersect via scaling the shape points
-    const pts = dialS.getPoints(96); const fillS = new THREE.Shape(); let started = false;
+    const dpts = pts(dialS, 96); const fillS = new THREE.Shape(); let started = false;
     const lvl = spec.fill;
-    const poly2 = pts.map(p => [p.x, p.y]);
+    const poly2 = dpts.map(p => [p.x, p.y]);
     // build polygon of dial below the wave level
     const below = []; for (let i = 0; i < poly2.length; i++) { const a = poly2[i], b = poly2[(i + 1) % poly2.length]; if (a[1] <= lvl) below.push(a); if ((a[1] - lvl) * (b[1] - lvl) < 0) { const t = (lvl - a[1]) / (b[1] - a[1]); below.push([a[0] + t * (b[0] - a[0]), lvl]); } }
     below.forEach((p, i) => { const y = Math.abs(p[1] - lvl) < 1e-6 ? lvl + Math.sin(p[0] * 9) * .02 : p[1]; if (!started) { fillS.moveTo(p[0], y); started = true; } else fillS.lineTo(p[0], y); });
@@ -379,7 +385,7 @@ function stage(env) {
 function thumb(design, opts = {}) {
   const size = opts.size || 360, { r, env } = shared(), { sc, cam } = stage(env);
   r.setPixelRatio(1); r.setSize(size, size, false); r.setClearColor(0, 0);
-  const g = build(design, Object.assign({ res: 48 }, opts)); g.rotation.set(opts.rx ?? .12, opts.ry ?? -.42, 0); sc.add(g);
+  const g = build(design, Object.assign({ res: 48 }, opts)); g.rotation.set(opts.rx ?? 0, opts.ry ?? 0, 0); sc.add(g);
   r.render(sc, cam);
   return new Promise(res => r.domElement.toBlob(b => { g.userData.dispose(); res(URL.createObjectURL(b)); }, 'image/png'));
 }
@@ -393,7 +399,7 @@ function viewer(el, design, opts = {}) {
   const cv = r.domElement; cv.style.cssText = 'width:100%;height:100%;display:block;touch-action:none;cursor:grab'; el.appendChild(cv);
   const fit = () => { const w = el.clientWidth, h = el.clientHeight; r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   fit(); const ro = new ResizeObserver(fit); ro.observe(el);
-  let rot = -Math.PI * 2, vel = 0, tgt = 0, dn = null, raf = 0, t0 = performance.now();
+  let rot = 0, vel = 0, tgt = 0, dn = null, raf = 0, t0 = performance.now();
   const down = e => { dn = { x: e.clientX, m: 0 }; vel = 0; tgt = null; try { cv.setPointerCapture(e.pointerId); } catch (_) {} };
   const move = e => { if (!dn) return; const dx = e.clientX - dn.x; dn.x = e.clientX; dn.m += Math.abs(dx); rot += dx * .012; vel = dx * .012; };
   const up = () => { if (!dn) return; const tap = dn.m < 5; dn = null; if (tap) { vel = 0; tgt = Math.round(rot / Math.PI) * Math.PI + Math.PI; } };
@@ -405,7 +411,7 @@ function viewer(el, design, opts = {}) {
       else { vel = 0; const t = tgt != null ? tgt : Math.round(rot / Math.PI) * Math.PI; rot += (t - rot) * .09; if (Math.abs(t - rot) < .0005) { rot = t; tgt = null; } }
     }
     const tt = (performance.now() - t0) / 1000;
-    g.rotation.y = rot; g.rotation.x = Math.sin(tt * .8) * .05; g.position.y = Math.sin(tt * 1.1) * .03;
+    g.rotation.y = rot; g.position.y = Math.sin(tt * 1.1) * .02;
     r.render(sc, cam);
   };
   loop();

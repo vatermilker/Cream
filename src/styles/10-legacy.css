@@ -923,7 +923,7 @@ html.awlock,html.awlock body{overflow:hidden}
 .awhint{font-size:13px;color:#b9b9c7;margin:0;letter-spacing:.05em}
 #awN{font:400 52px/1 "Bebas Neue",sans-serif;margin:10px 0 0;text-align:center;letter-spacing:.02em;color:#fff}
 #awD{margin:4px 0 0;color:#d6d6e0;font-size:17px;text-align:center}
-.awst{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:18px;border-radius:18px;overflow:hidden;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 42%,rgba(225,29,72,.4));box-sizing:border-box}
+.awst{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:18px;border-radius:18px;overflow:hidden;isolation:isolate;padding:0;border:1px solid transparent;background:linear-gradient(#24242c,#24242c) padding-box,linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 42%,rgba(255,255,255,.22)) border-box;box-sizing:border-box}
 .awst.one{grid-template-columns:minmax(0,1fr)}
 .awst>div{background:#0f0f14;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .awst span{font:800 11.5px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9b9c7}

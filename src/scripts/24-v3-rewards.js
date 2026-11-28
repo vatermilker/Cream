@@ -49,9 +49,9 @@ function renderRewards() {
   if (RWV === 'lk') { el.innerHTML = lkHtml(); return; }
   var L = awItems(), got = L.filter(function (x) { return x.on; }).length, tot = L.length, nb = rwNewest();
   var h = '<div class="rwhd"><span class="v3big">REWARDS</span><button type="button" class="lkb" data-rw="lk">' + v3i('locker', 22) + 'Locker' + (nNew ? '<span class="bdg">' + nNew + '</span>' : '') + '</button></div>';
-  if (nb) { var k = awKey(nb.x), src = AWC[k]; h += '<button type="button" class="v3hero rwnew awt" data-aw="' + esc(nb.x.key) + '"><span class="awi" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span><span><span class="v3k" style="color:#ff6b88;font-size:11px">Newest</span><span class="v3big" style="display:block;margin-top:2px">' + esc(nb.x.n.toUpperCase()) + '</span><small>' + esc(nb.x.d || '') + (nb.t ? ' · ' + fmtDate(nb.t) : '') + '</small><em>Tap to spin it</em></span></button>'; }
+  if (nb) { var k = awKey(nb.x), src = AWC[k]; h += '<button type="button" class="v3hero rwnew awt" data-aw="' + esc(nb.x.key) + '"><span class="awi" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span><span><span class="v3k">Newest</span><span class="v3big" style="display:block;margin-top:2px">' + esc(nb.x.n.toUpperCase()) + '</span><small>' + esc(nb.x.d || '') + (nb.t ? ' · ' + fmtDate(nb.t) : '') + '</small><em>Tap to spin it</em></span></button>'; }
   else h += '<div class="v3hero" style="padding:18px;text-align:center"><span class="v3big" style="font-size:28px">YOUR FIRST AWARD IS ONE SESSION AWAY</span><p class="v3note" style="margin-top:6px">Log a session to earn First Drop.</p></div>';
-  h += '<div class="rwpr"><span class="v3cbar"><span><i style="width:' + Math.round(got / Math.max(1, tot) * 100) + '%"></i></span></span><span class="v3big">' + got + '<em>/' + tot + '</em></span></div>';
+  h += '<div class="rwpr"><span class="v3cbar"><span><i style="width:' + Math.round(got / Math.max(1, tot) * 100) + '%"></i></span></span><span class="rwct">' + got + ' of ' + tot + ' earned</span></div>';
   h += '<div class="awcase">' + awCase() + '</div>';
   el.innerHTML = h;
   setTimeout(awThumbs, 30);
@@ -73,11 +73,13 @@ function lkHtml() {
       return '<div class="lkr' + (has ? '' : ' lk') + '">' + lkSw(it) + '<span class="lkt"><b>' + esc(it.name) + (G.lkNew && G.lkNew[it.id] ? '<span class="lknew">NEW</span>' : '') + '</b><small>' + esc(goal) + '</small>' + (has || it.ev ? '' : '<span class="v3bar red"><i style="width:' + Math.round(p * 100) + '%"></i></span>') + '</span><span style="display:flex;gap:6px;align-items:center">' + right + '</span></div>';
     }).join('') + '</div>';
   });
-  h += '<div class="v3hero lkpv">' + v3tank(.64, 84, 128, '', '') + '<div><span class="v3k" style="color:#ff6b88;font-size:11px">Your look</span><div class="v3big" style="margin-top:2px">' + esc((cur ? cur.name : 'Cream').toUpperCase()) + '<br>' + esc((sp ? sp.name : 'Classic').toUpperCase()) + ' SPLASH</div><p class="v3note" style="margin-top:4px">' + owned + ' of ' + all + ' unlocked. Nothing to buy: you unlock by doing.</p></div></div>';
+  h += '<div class="v3hero lkpv">' + v3tank(.64, 84, 128, '', '') + '<div><span class="v3k">Your look</span><div class="v3big" style="margin-top:2px">' + esc((cur ? cur.name : 'Cream').toUpperCase()) + '<br>' + esc((sp ? sp.name : 'Classic').toUpperCase()) + ' SPLASH</div><p class="v3note" style="margin-top:4px">' + owned + ' of ' + all + ' unlocked. Nothing to buy: you unlock by doing.</p></div></div>';
   if (G.lkNew) { G.lkNew = {}; saveG(); }
   return h + body + '</div>';
 }
 $('rw').addEventListener('click', function (e) {
+  var m = e.target.closest ? e.target.closest('[data-awmore]') : null;
+  if (m) { e.stopPropagation(); AWMORE = !AWMORE; m.setAttribute('aria-expanded', AWMORE ? 'true' : 'false'); var g = m.nextElementSibling; if (g) g.hidden = !AWMORE; if (AWMORE) setTimeout(awThumbs, 30); return; }
   var b = e.target.closest ? e.target.closest('[data-rw],[data-lkeq]') : null; if (!b) return;
   e.stopPropagation();
   var v = b.getAttribute('data-rw');
