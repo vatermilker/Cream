@@ -2530,8 +2530,6 @@ html[data-theme] #settingsView .acb #dDelete{grid-column:1/-1}
 html #pinLock .pl-pad button{display:flex!important;align-items:center;justify-content:center}
 html #pinLock .pl-pad .pl-alt[data-k="b"]::before{display:block}
 
-/* landing: "What it is" sections show even when the page opened in log-in mode */
-html[data-theme] #auth.m-in section.wsec.hide-in{display:block!important}
 
 /* ===================== tank history ===================== */
 #hx{position:fixed;inset:0;z-index:88;background:rgba(0,0,0,.62);display:flex;flex-direction:column;justify-content:flex-end;animation:softIn .2s ease both}
@@ -2597,6 +2595,161 @@ html[data-theme] #auth.m-in section.wsec.hide-in{display:block!important}
 .lnc .tc2 .tcmore{padding-top:6px;font:700 13px "Barlow Condensed",sans-serif;color:#8d8d9b}
 .lnc .tc2 .v3av{border-radius:50%;padding:2px;background:var(--v3chr);display:block;box-sizing:border-box}
 .lnc .tc2 .v3av>i{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff4d73,#9d0f30 70%);display:flex;align-items:center;justify-content:center;font:400 1em/1 "Bebas Neue",sans-serif;font-style:normal;color:#fff}
+
+/* ===================== v4 landing ===================== */
+#auth .lp>:is(.lhero,.wnav,.whero,.wband,.wsec){display:none!important}
+#auth .v4ld{width:100%;max-width:560px;margin:0 auto;padding:0 20px;box-sizing:border-box;color:#f4f4f7;text-align:left;background:radial-gradient(80% 40% at 100% 20%,rgba(225,29,72,.08),transparent 70%),radial-gradient(80% 30% at 0% 60%,rgba(225,29,72,.07),transparent 70%)}
+#auth .v4ld .lds{padding:64px 0 8px;border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent) 1;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+#auth .v4ld .lds.in{opacity:1;transform:none}
+#auth .v4ld .ldintro{border-image:none;padding-top:56px}
+@media (prefers-reduced-motion:reduce){#auth .v4ld .lds{opacity:1;transform:none;transition:none}}
+/* headings */
+#auth .v4ld .ldk{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#auth .v4ld .ldk b{font:400 34px/1 "Bebas Neue",sans-serif;background:linear-gradient(170deg,#ffffff,#b9bdc5 40%,#4a4d55 55%,#d7dade 75%,#8a8f98);-webkit-background-clip:text;background-clip:text;color:transparent}
+#auth .v4ld .ldk span{font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#ff4d6d;display:flex;align-items:center;gap:12px;flex:1}
+#auth .v4ld .ldk span::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,77,109,.5),transparent)}
+#auth .v4ld .ldh{margin:0;font:400 clamp(40px,11.5vw,54px)/.95 "Bebas Neue",sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+#auth .v4ld .ldp{margin:14px 0 0;font:500 18px/1.45 "Barlow Condensed",sans-serif;color:#b9b9c7}
+#auth .v4ld .ldchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#auth .v4ld .ldchips span{font:700 14px "Barlow Condensed",sans-serif;color:#e6e6ec;padding:8px 14px;border-radius:999px;border:1px solid #34343f;border-top-color:rgba(255,255,255,.22);background:linear-gradient(180deg,#1f1f26,#111116);box-shadow:0 8px 18px -10px rgba(0,0,0,.9)}
+#auth .v4ld .ldlab{display:block;font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8d8d9b;margin:14px 0 8px}
+#auth .v4ld .ldlab em{font-style:normal;color:#ff4d6d;margin-left:6px}
+/* feature lines */
+#auth .v4ld .ldlines{display:flex;flex-direction:column;margin-top:22px}
+#auth .v4ld .ldln{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.06);font:600 16.5px/1.3 "Barlow Condensed",sans-serif;color:#e6e6ec}
+#auth .v4ld .ldln:first-child{border-top:0}
+#auth .v4ld .ldic{width:36px;height:36px;border-radius:11px;flex:none;padding:1.5px;background:var(--v3chr);box-sizing:border-box}
+#auth .v4ld .ldic>span{width:100%;height:100%;border-radius:10px;background:linear-gradient(160deg,#2a0f17,#0c0c10);display:flex;align-items:center;justify-content:center}
+#auth .v4ld .ldic svg{fill:none;stroke:#ff6b88;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+/* device frame */
+#auth .v4ld .lddev{margin:28px auto 0;max-width:360px;border-radius:32px;padding:1.5px;background:linear-gradient(155deg,rgba(255,255,255,.7),rgba(255,255,255,.08) 28%,rgba(225,29,72,.55) 62%,rgba(255,255,255,.25) 90%);box-shadow:0 50px 90px -40px rgba(0,0,0,1),0 0 80px -30px rgba(225,29,72,.5)}
+#auth .v4ld .lddev.ldsm{max-width:300px}
+#auth .v4ld .lddi{border-radius:31px;padding:20px 18px;background:radial-gradient(120% 55% at 50% 0%,#2c0a15 0%,#120a0d 50%,#09090c 100%);overflow:hidden;position:relative}
+#auth .v4ld .lddi::before{content:"";position:absolute;left:0;right:0;top:0;height:40%;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent);pointer-events:none}
+#auth .v4ld .ldtk{display:inline-block;line-height:0}
+/* 01 home */
+#auth .v4ld .ldhome{display:flex;flex-direction:column;align-items:center;text-align:center}
+#auth .v4ld .ldhome .ldlab{margin-top:2px}
+#auth .v4ld .ldcd{font:400 54px/1 "Bebas Neue",sans-serif;color:#fff;letter-spacing:.01em}
+#auth .v4ld .ldcd small{font-size:26px;color:#6b6b78;margin-left:4px}
+#auth .v4ld .ldtkbig{position:relative;margin:16px 0 12px}
+#auth .v4ld .ldpct{position:absolute;left:0;right:0;top:50%;transform:translateY(-10%);font:400 46px/1 "Bebas Neue",sans-serif;color:#0b1230}
+#auth .v4ld .ldfull{font:800 20px "Barlow Condensed",sans-serif}
+#auth .v4ld .ldstreak{font:600 15px "Barlow Condensed",sans-serif;color:#b9b9c7;margin-top:2px}
+#auth .v4ld .ldbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:16px}
+#auth .v4ld .ldb{display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-radius:16px}
+#auth .v4ld .ldb b{font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.03em}
+#auth .v4ld .ldb small{font:600 13px "Barlow Condensed",sans-serif;opacity:.85;margin-top:2px}
+#auth .v4ld .ldb.red{background:var(--v3red);box-shadow:0 10px 24px -8px rgba(225,29,72,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+#auth .v4ld .ldb.dark{background:linear-gradient(180deg,#22222a,#111116);border:1px solid #34343f;border-top-color:rgba(255,255,255,.2)}
+/* 02 log */
+#auth .v4ld .ldlh{display:flex;align-items:center;justify-content:space-between}
+#auth .v4ld .ldlh .v3big{font-size:30px}
+#auth .v4ld .ldseg,#auth .v4ld .ldstp{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:#08080b;border:1px solid #2c2c37;box-shadow:inset 0 2px 5px rgba(0,0,0,.7)}
+#auth .v4ld .ldseg i,#auth .v4ld .ldstp i{font:700 14px "Barlow Condensed",sans-serif;font-style:normal;color:#8d8d9b;padding:6px 12px;border-radius:9px}
+#auth .v4ld .ldseg i.on,#auth .v4ld .ldstp i.on{background:linear-gradient(180deg,#ff2d55,#c8103a);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+#auth .v4ld .ldrt{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+#auth .v4ld .ldrt i,#auth .v4ld .ldlen i{font:400 19px/1 "Bebas Neue",sans-serif;font-style:normal;text-align:center;padding:9px 0 7px;border-radius:10px;background:linear-gradient(180deg,#1d1d24,#111116);border:1px solid #2c2c37;border-top-color:rgba(255,255,255,.14);color:#d6d6e0}
+#auth .v4ld .ldrt i.on,#auth .v4ld .ldlen i.on{background:linear-gradient(180deg,#ff2d55,#c8103a);border-color:#ff4d6d;color:#fff;box-shadow:0 6px 14px -6px rgba(225,29,72,.8)}
+#auth .v4ld .ldlen{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#auth .v4ld .ldrel{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);font:700 16px "Barlow Condensed",sans-serif}
+#auth .v4ld .ldsw{position:relative;width:50px;height:30px;border-radius:15px;background:#26262e;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+#auth .v4ld .ldsw.on{background:linear-gradient(90deg,#9d0f30,#e11d48)}
+#auth .v4ld .ldsw i{position:absolute;top:2px;left:22px;width:26px;height:26px;border-radius:50%;background:var(--v3chr);box-shadow:0 2px 6px rgba(0,0,0,.6)}
+#auth .v4ld .ldtags{display:flex;flex-wrap:wrap;gap:6px}
+#auth .v4ld .ldtags i{font:700 13.5px "Barlow Condensed",sans-serif;font-style:normal;padding:6px 12px;border-radius:999px;border:1px solid #34343f;color:#b9b9c7;background:#111116}
+#auth .v4ld .ldtags i.on{color:#ffd1db;border-color:rgba(255,107,136,.45);background:linear-gradient(180deg,rgba(225,29,72,.28),rgba(225,29,72,.1))}
+#auth .v4ld .ldsave{display:flex;align-items:center;justify-content:center;height:54px;margin-top:18px;border-radius:16px;background:var(--v3red);font:400 26px/1 "Bebas Neue",sans-serif;letter-spacing:.06em;box-shadow:0 12px 26px -10px rgba(225,29,72,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+/* 03 duel / 04 crew */
+#auth .v4ld .ldtop{display:flex;justify-content:space-between;font:800 11.5px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b9b9c7}
+#auth .v4ld .ldlive{display:flex;align-items:center;gap:7px;color:#ff4d6d}
+#auth .v4ld .ldlive i{width:7px;height:7px;border-radius:50%;background:#ff2d55;box-shadow:0 0 10px #ff2d55;animation:ldpulse 1.6s ease-in-out infinite}
+@keyframes ldpulse{50%{opacity:.35}}
+#auth .v4ld .ldend{text-align:center;margin-top:8px}
+#auth .v4ld .ldend span{display:block;font:800 10.5px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8d8d9b}
+#auth .v4ld .ldend b{font:400 30px/1.1 "Bebas Neue",sans-serif;font-weight:400;letter-spacing:.03em}
+#auth .v4ld .ldvs{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+#auth .v4ld .ldp1{display:flex;flex-direction:column;align-items:center;gap:6px;width:104px}
+#auth .v4ld .ldp1 b{font:800 18px "Barlow Condensed",sans-serif;margin-top:4px}
+#auth .v4ld .ldp1 small{font:600 13px "Barlow Condensed",sans-serif;color:#8d8d9b;margin-top:-6px}
+#auth .v4ld .ldsc{display:flex;flex-direction:column;align-items:center;gap:8px}
+#auth .v4ld .ldsc b{font:400 56px/1 "Bebas Neue",sans-serif}
+#auth .v4ld .ldsc em{font-style:normal;color:#6b6b78;margin:0 2px}
+#auth .v4ld .ldcoin{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--v3chr);color:#141418;font:400 18px/1 "Bebas Neue",sans-serif;box-shadow:0 6px 14px rgba(0,0,0,.6)}
+#auth .v4ld .ldlead{text-align:center;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font:800 17px "Barlow Condensed",sans-serif}
+#auth .v4ld .ldcw{display:flex;align-items:center;gap:16px;margin-top:14px}
+#auth .v4ld .ldcwt{position:relative;flex:none}
+#auth .v4ld .ldcnt{position:absolute;left:0;right:0;top:46%;text-align:center;font:400 42px/1 "Bebas Neue",sans-serif;color:#0b1230}
+#auth .v4ld .ldcnt em{font-style:normal;font-size:22px;color:#4a4f66}
+#auth .v4ld .ldcwi{flex:1;min-width:0}
+#auth .v4ld .ldcn{display:block;font:400 30px/.95 "Bebas Neue",sans-serif;margin-bottom:8px}
+#auth .v4ld .ldcm{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid rgba(255,255,255,.06)}
+#auth .v4ld .ldcn+.ldcm{border-top:0}
+#auth .v4ld .ldcm b{flex:1;font:700 16px "Barlow Condensed",sans-serif}
+#auth .v4ld .ldcm.me b{color:#ff8aa2}
+#auth .v4ld .ldcm em{font:400 24px/1 "Bebas Neue",sans-serif;font-style:normal}
+#auth .v4ld .ldmore{font:700 13px "Barlow Condensed",sans-serif;color:#8d8d9b;padding-top:4px}
+/* 05 awards */
+#auth .v4ld .ldawg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+#auth .v4ld .ldawc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 14px;border-radius:22px;background:radial-gradient(90% 70% at 50% 35%,rgba(225,29,72,.22),transparent 70%),linear-gradient(180deg,#16161c,#0c0c10);border:1px solid #26262e;border-top-color:rgba(255,255,255,.16)}
+#auth .v4ld .ldawi{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+#auth .v4ld .ldawi:not(.ok)::before{content:"";width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a3a44,#141418 70%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.08);animation:ldpulse 1.4s ease-in-out infinite}
+#auth .v4ld .ldawi img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.7));animation:softIn .5s ease both}
+#auth .v4ld .ldawc b{font:800 15px "Barlow Condensed",sans-serif;color:#e6e6ec;text-align:center}
+/* 06 stats */
+#auth .v4ld .ldstp{display:flex;width:100%;box-sizing:border-box}
+#auth .v4ld .ldstp i{flex:1;text-align:center}
+#auth .v4ld .ldtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#auth .v4ld .ldtiles>div{position:relative;padding:12px;border-radius:16px;background:linear-gradient(180deg,#1a1a21,#0f0f13);border:1px solid #26262e;border-top-color:rgba(255,255,255,.14)}
+#auth .v4ld .ldtiles small{display:block;font:800 10.5px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d9b}
+#auth .v4ld .ldtiles b{display:block;font:400 38px/1 "Bebas Neue",sans-serif;margin-top:4px}
+#auth .v4ld .ldtiles b span{font-size:16px;color:#8d8d9b;margin-left:4px}
+#auth .v4ld .ldtiles em{position:absolute;right:12px;top:12px;font:800 12px "Barlow Condensed",sans-serif;font-style:normal;color:#4ade80}
+#auth .v4ld .ldbars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:96px;align-items:end}
+#auth .v4ld .ldbars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+#auth .v4ld .ldbars i{width:100%;border-radius:6px;background:linear-gradient(180deg,#5d606a,#2a2a33)}
+#auth .v4ld .ldbars i.now{background:linear-gradient(180deg,#ff4d6d,#9d0f30);box-shadow:0 0 16px rgba(225,29,72,.5)}
+#auth .v4ld .ldbars small{font:700 11px "Barlow Condensed",sans-serif;color:#8d8d9b}
+#auth .v4ld .ldhr{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:26px}
+#auth .v4ld .ldhr i{border-radius:3px;background:#ff2d55}
+#auth .v4ld .ldhrl{display:flex;justify-content:space-between;font:700 10.5px "Barlow Condensed",sans-serif;color:#6b6b78;margin-top:4px}
+#auth .v4ld .ldins{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(225,29,72,.1);border:1px solid rgba(225,29,72,.25);font:700 14.5px "Barlow Condensed",sans-serif;color:#ffd1db}
+/* 07 inbox */
+#auth .v4ld .ldibh .v3big{font-size:34px}
+#auth .v4ld .ldrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+#auth .v4ld .ldlab+.ldrow{border-top:0}
+#auth .v4ld .ldrt2{flex:1;min-width:0;display:flex;flex-direction:column}
+#auth .v4ld .ldrt2 b{font:800 15.5px/1.2 "Barlow Condensed",sans-serif}
+#auth .v4ld .ldrt2 small{font:600 13px "Barlow Condensed",sans-serif;color:#8d8d9b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#auth .v4ld .ldacts{display:flex;flex-direction:column;gap:5px}
+#auth .v4ld .ldacts i{font:700 13px "Barlow Condensed",sans-serif;font-style:normal;text-align:center;padding:5px 10px;border-radius:9px;border:1px solid #34343f;background:#16161c}
+#auth .v4ld .ldacts i.go{background:var(--v3red);border-color:#ff4d6d}
+#auth .v4ld .ldrx{display:flex;align-items:center;gap:4px;font:700 13px "Barlow Condensed",sans-serif;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,107,136,.4);background:rgba(225,29,72,.14)}
+#auth .v4ld .ldrx svg{fill:#ff8aa2;stroke:none}
+/* 08 locker */
+#auth .v4ld .ldlk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px}
+#auth .v4ld .ldlki{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 12px;border-radius:18px;background:linear-gradient(180deg,#17171d,#0c0c10);border:1px solid #26262e;border-top-color:rgba(255,255,255,.14)}
+#auth .v4ld .ldlki.on{border-color:#e11d48;box-shadow:0 0 0 1px rgba(225,29,72,.5),0 12px 30px -12px rgba(225,29,72,.6)}
+#auth .v4ld .ldlki b{font:800 14px "Barlow Condensed",sans-serif;margin-top:4px}
+#auth .v4ld .ldlki small{font:700 11px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8d8d9b}
+#auth .v4ld .ldlki.on small{color:#ff6b88}
+#auth .v4ld .ldlki:nth-child(4){opacity:.55}
+/* 09 pin */
+#auth .v4ld .ldpin{display:flex;flex-direction:column;align-items:center;text-align:center}
+#auth .v4ld .ldpin>svg{width:140px;height:auto}
+#auth .v4ld .ldpin .v3big{font-size:24px;margin-top:14px}
+#auth .v4ld .lddots{display:flex;gap:14px;margin:12px 0 16px}
+#auth .v4ld .lddots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 0 0 1.5px #5d606a}
+#auth .v4ld .lddots i.on{background:radial-gradient(circle at 35% 30%,#ff7a95,#e11d48 55%,#8a0c2a);box-shadow:0 0 0 1.5px #ff4d6d,0 0 12px rgba(225,29,72,.7)}
+#auth .v4ld .ldkeys{display:grid;grid-template-columns:repeat(3,52px);gap:10px 18px}
+#auth .v4ld .ldkeys i{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 24px/1 "Bebas Neue",sans-serif;font-style:normal;border:1px solid #34343f;border-top-color:rgba(255,255,255,.24);background:radial-gradient(90% 90% at 30% 20%,#2a2a33,#141419 60%,#0c0c10)}
+#auth .v4ld .ldkeys i.e{visibility:hidden}
+/* final */
+#auth .v4ld .ldfin{display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 0 48px}
+#auth .v4ld .ldfin>svg{width:220px;height:auto;margin-bottom:22px;filter:drop-shadow(0 14px 30px rgba(225,29,72,.35))}
+#auth .v4ld .ldfb{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;margin-top:26px}
+html[data-theme] #auth .v4ld .ldfb .v3btn{width:100%;height:58px;font-size:26px}
+html[data-theme] #auth .v4ld .autry{color:#d6d6e0;font:700 16px "Barlow Condensed",sans-serif;padding:8px 0;text-decoration:underline;text-underline-offset:4px;background:none;border:0}
 
 #holo{position:fixed;inset:0;z-index:98;background:rgba(4,4,6,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;perspective:900px;padding:20px}
 #holo[hidden]{display:none}
@@ -8479,6 +8632,116 @@ lnTankCard = function (c) {
     rows.slice(0, max).map(function (x) { var nm = x.m.me ? 'You' : (x.m.dn || cxName(x.m.n)); return '<div class="tcm' + (x.m.me ? ' me' : '') + '">' + v3av(x.m.me ? (P.name || 'Y') : x.m.n, 28) + '<b>' + esc(nm) + '</b><em>' + cxFmt(x.c, c.unit) + '</em></div>'; }).join('') +
     (rows.length > max ? '<div class="tcmore">+' + (rows.length - max) + ' more</div>' : '') + '</div></div></div></div></div>';
 };
+
+
+/* ===================== v4 landing: full redesign below the tank hero ===================== */
+V3.ic.clock = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+V3.ic.chart = '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';
+V3.ic.eye = '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+V3.ic.tag = '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>';
+V3.ic.trash = '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>';
+V3.ic.target = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>';
+V3.ic.cal = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';
+V3.ic.users = '<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 14c3 0 6 2 6 5"/>';
+V3.ic.inbox = '<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>';
+function ldLine(ic, t) { return '<div class="ldln"><span class="ldic"><span>' + v3i(ic, 18) + '</span></span><span>' + t + '</span></div>'; }
+function ldHead(n, k, h, p) { return '<div class="ldk"><b>' + n + '</b><span>' + k + '</span></div><h3 class="ldh">' + h + '</h3><p class="ldp">' + p + '</p>'; }
+function ldDev(inner, cls) { return '<div class="lddev' + (cls ? ' ' + cls : '') + '"><div class="lddi">' + inner + '</div></div>'; }
+function ldTank(lv, w, h, liq, top) { return '<span class="ldtk"' + (liq ? ' style="--tkLiq:' + liq + ';--tkTop:' + top + '"' : '') + '>' + frTank(lv, true, w, h) + '</span>'; }
+(function () {
+  var lp = document.querySelector('#auth .lp'), hero = lp && lp.querySelector('.v3au'); if (!lp || !hero) return;
+  var h = '';
+  /* what it is */
+  h += '<section class="lds ldintro" id="v4ld"><div class="ldk"><b>00</b><span>What it is</span></div><h3 class="ldh">A private tracker<br>with a competitive edge.</h3>' +
+    '<p class="ldp">Creamer records when you finish, how long it took and how good it was. It turns that into a live tank, clear stats, 3D awards and competition with friends. No photos, no notes, no location.</p>' +
+    '<div class="ldchips"><span>Numbers and times only</span><span>Friends you approve</span><span>PIN lock</span><span>18+</span></div></section>';
+  /* 01 tank */
+  h += '<section class="lds">' + ldHead('01', 'The tank', 'It fills while you wait.', 'Your tank empties when you log a load and refills over the time you choose, from one hour to a few days. Friends see a small version next to your name.') +
+    ldDev('<div class="ldhome"><span class="ldlab">Time since last load</span><div class="ldcd" data-ldcd="' + (Date.now() - (19 * 3600 + 42 * 60) * 1000) + '"></div>' +
+      '<div class="ldtkbig">' + ldTank(.62, 128, 196) + '<b class="ldpct">62%</b></div><div class="ldfull">Full in 12h 18m</div><div class="ldstreak">Streak 6 days</div>' +
+      '<div class="ldbtns"><span class="ldb red"><b>&#9679; START NOW</b><small>counts live</small></span><span class="ldb dark"><b>+ LOG PAST</b><small>already happened</small></span></div></div>') +
+    '<div class="ldlines">' + ldLine('clock', 'Refill time from 1 hour to several days') + ldLine('drop', 'Live wave and a countdown to full') + '</div></section>';
+  /* 02 logging */
+  var chips = function (a, on) { return a.map(function (x) { return '<i' + (x === on ? ' class="on"' : '') + '>' + x + '</i>'; }).join(''); };
+  h += '<section class="lds">' + ldHead('02', 'Logging', 'Two taps. Done.', 'Start the live timer when you begin, or log a past session with a start and an end. Rate it, say whether it was released and add tags if you want.') +
+    ldDev('<div class="ldlog"><div class="ldlh"><span class="v3big">NEW SESSION</span><span class="ldseg"><i class="on">Live</i><i>Past</i></span></div>' +
+      '<span class="ldlab">Rating</span><div class="ldrt">' + chips([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 8) + '</div>' +
+      '<span class="ldlab">Length</span><div class="ldlen">' + chips(['5m', '10m', '15m', '20m', '30m'], '15m') + '</div>' +
+      '<div class="ldrel"><span>Released</span><span class="ldsw on"><i></i></span></div>' +
+      '<span class="ldlab">Tags</span><div class="ldtags"><i class="on">late night</i><i class="on">weekend</i><i>quick</i><i>+ add</i></div>' +
+      '<span class="ldsave">SAVE</span></div>') +
+    '<div class="ldlines">' + ldLine('clock', 'Live timer keeps counting with the app closed') + ldLine('star', 'Rating from 1 to 10, picked by you') + ldLine('tag', 'Your own tags, kept on every session') + '</div></section>';
+  /* 03 duels */
+  h += '<section class="lds">' + ldHead('03', 'Duels', 'Call out a friend.', 'Type their @username, pick what counts and how long it runs. Both tanks fill live. The winner gets a 3D award with the other name engraved on it.') +
+    ldDev('<div class="ldduel"><div class="ldtop"><span class="ldlive"><i></i>Live duel</span><span>Most loads</span></div><div class="ldend"><span>Ends in</span><b data-ldend="' + (Date.now() + (28 * 3600 + 12 * 60) * 1000) + '"></b></div>' +
+      '<div class="ldvs"><div class="ldp1">' + ldTank(.34, 92, 140) + '<b>You</b><small>Tank 34%</small></div><div class="ldsc"><b>4<em>:</em>3</b><span class="ldcoin">VS</span></div><div class="ldp1">' + ldTank(.81, 92, 140, 'linear-gradient(180deg,#f4f5f8,#c9ccd3 40%,#8a8f98)', '#fff') + '<b>Dex</b><small>Tank 81%</small></div></div>' +
+      '<div class="ldlead">You lead by 1</div></div>') +
+    '<div class="ldlines">' + ldLine('swords', 'Most loads, most sessions or best rating') + ldLine('award', 'The winner gets an award with a name on it') + ldLine('chart', 'Head-to-head record on every friend page') + '</div></section>';
+  /* 04 crew tanks */
+  var crew = [['You', 5, 1], ['Theo', 4], ['Nico', 3], ['Ruben', 2]];
+  h += '<section class="lds">' + ldHead('04', 'Crew tanks', 'Fill one tank together.', 'Up to 30 people share one tank. Set a goal in loads, sessions or minutes and add a deadline if you want. Fill it and everyone gets a trophy with the tank&rsquo;s name.') +
+    ldDev('<div class="ldcrew"><div class="ldtop"><span class="ldlive"><i></i>Crew tank</span><span>Loads</span></div><div class="ldend"><span>Ends in</span><b data-ldend="' + (Date.now() + (3 * 86400 + 5 * 3600) * 1000) + '"></b></div>' +
+      '<div class="ldcw"><div class="ldcwt">' + ldTank(.7, 118, 190) + '<b class="ldcnt">14<em>/20</em></b></div><div class="ldcwi"><b class="ldcn">THE NIGHT SHIFT</b>' +
+      crew.map(function (m) { return '<div class="ldcm' + (m[2] ? ' me' : '') + '">' + v3av(m[0], 28) + '<b>' + m[0] + '</b><em>' + m[1] + '</em></div>'; }).join('') + '<div class="ldmore">+2 more</div></div></div></div>') +
+    '<div class="ldlines">' + ldLine('users', 'Up to 30 people, up to 3 tanks at a time') + ldLine('target', 'Goal in loads, sessions or minutes') + ldLine('cal', 'Optional deadline') + '</div></section>';
+  /* 05 awards */
+  h += '<section class="lds ldaw">' + ldHead('05', 'Awards', 'Medals you can spin.', 'Every award is a 3D medal in chrome and enamel. Drag to spin it, tap to flip it and read the engraving on the back. Limited editions appear on special dates.') +
+    '<div class="ldawg">' + [['ten', 'Perfect 10', {}], ['pduel', 'Beat Dex', {name: 'DEX'}], ['pcrew', 'The Night Shift', {name: 'NIGHT SHIFT', sub: 'WK 48'}], ['og', 'Founder', {}]].map(function (a, i) { return '<div class="ldawc"><span class="ldawi" data-ldaw="' + i + '"></span><b>' + a[1] + '</b></div>'; }).join('') + '</div></section>';
+  /* 06 stats */
+  var wk = [2, 1, 3, 0, 2, 4, 2], mx = 4, hrs = [0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 1, 1, 0, 0, 1, 1, 2, 2, 3, 4, 6, 7, 5];
+  h += '<section class="lds">' + ldHead('06', 'Stats', 'Your numbers, read clearly.', 'Week, month, year or all time. Activity, streaks, the hours and weekdays you log most, ratings and your records, in one place.') +
+    ldDev('<div class="ldst"><div class="ldstp"><i class="on">Week</i><i>Month</i><i>Year</i><i>All</i></div>' +
+      '<div class="ldtiles"><div><small>Loads</small><b>14</b><em class="up">+3</em></div><div><small>Avg rating</small><b>7.4</b><em class="up">+0.6</em></div><div><small>Streak</small><b>6<span>days</span></b></div><div><small>Avg length</small><b>17<span>min</span></b></div></div>' +
+      '<span class="ldlab">Activity</span><div class="ldbars">' + wk.map(function (v, i) { return '<div><i class="' + (i === 5 ? 'now' : '') + '" style="height:' + Math.max(6, v / mx * 100) + '%"></i><small>' + 'MTWTFSS'.charAt(i) + '</small></div>'; }).join('') + '</div>' +
+      '<span class="ldlab">Rhythm</span><div class="ldhr">' + hrs.map(function (v) { return '<i style="opacity:' + (v ? .25 + v / 7 * .75 : .08) + '"></i>'; }).join('') + '</div><div class="ldhrl"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>' +
+      '<div class="ldins">Most active between 21:00 and 23:00</div></div>') + '</section>';
+  /* 07 inbox and friends */
+  h += '<section class="lds">' + ldHead('07', 'Friends and inbox', 'One inbox for everything.', 'Challenges, tank invites and friend requests wait at the top until you answer. Below them: your new awards, finished duels and what your friends are up to.') +
+    ldDev('<div class="ldib"><div class="ldibh"><span class="v3big">INBOX</span></div><span class="ldlab">Needs you <em>2</em></span>' +
+      '<div class="ldrow">' + v3av('Theo', 36) + '<span class="ldrt2"><b>Theo challenges you</b><small>Most loads · 3 days</small></span><span class="ldacts"><i class="go">Accept</i><i>Decline</i></span></div>' +
+      '<div class="ldrow">' + v3av('Ruben', 36) + '<span class="ldrt2"><b>Join the tank Night Shift</b><small>Ruben invited you · 6 members</small></span><span class="ldacts"><i class="go">Join</i></span></div>' +
+      '<span class="ldlab">Friends</span>' +
+      '<div class="ldrow">' + v3av('Marco', 36) + '<span class="ldrt2"><b>Marco logged a load · 9/10</b><small>12 min ago · late night</small></span><span class="ldrx">' + v3i('drop', 14) + '3</span></div>' +
+      '<div class="ldrow">' + v3av('Dex', 36) + '<span class="ldrt2"><b>Dex nudged you</b><small>&ldquo;Your tank is full. Time to log?&rdquo;</small></span></div></div>') +
+    '<div class="ldlines">' + ldLine('inbox', 'Pending and done, so you know what needs an answer') + ldLine('eye', 'Tap a friend&rsquo;s tank to see every load, newest first') + ldLine('drop', 'React to a load or nudge a friend with your own message') + '</div></section>';
+  /* 08 locker */
+  var liq = [['Cream', '', '', .72], ['Cherry', 'linear-gradient(180deg,#ff6b88,#e11d48 45%,#7d0c26)', '#ff8aa2', .58], ['Chrome', 'linear-gradient(180deg,#ffffff,#c9ccd3 40%,#6b6f78)', '#fff', .85], ['Midnight', 'linear-gradient(180deg,#5a5a68,#24242c 50%,#0b0b0e)', '#7a7a88', .44]];
+  h += '<section class="lds">' + ldHead('08', 'The Locker', 'Make it yours.', 'Liquid colours, splashes, sounds and titles unlock as you log, win duels and fill tanks. Nothing to buy.') +
+    '<div class="ldlk">' + liq.map(function (l, i) { return '<div class="ldlki' + (i === 0 ? ' on' : '') + '">' + ldTank(l[3], 62, 100, l[1], l[2]) + '<b>' + l[0] + '</b><small>' + (i === 0 ? 'In use' : i === 3 ? 'Locked' : 'Unlocked') + '</small></div>'; }).join('') + '</div></section>';
+  /* 09 private */
+  h += '<section class="lds">' + ldHead('09', 'Private by design', 'Nobody sees what you don&rsquo;t share.', 'Creamer stores numbers and times. Your stats stay with you until you choose to show them to friends you accepted.') +
+    ldDev('<div class="ldpin">' + v3plate('ldpp') + '<span class="v3big">ENTER YOUR PIN</span><div class="lddots"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="ldkeys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, ''].map(function (k) { return '<i' + (k === '' ? ' class="e"' : '') + '>' + k + '</i>'; }).join('') + '</div></div>', 'ldsm') +
+    '<div class="ldlines">' + ldLine('eye', 'No photos, notes or location. Ever.') + ldLine('users', 'Friends see your stats only if you allow it') + ldLine('lock', 'Lock the app with a 4-digit PIN') + ldLine('trash', 'Export or erase your data any time') + '</div></section>';
+  /* final */
+  h += '<section class="lds ldfin">' + v3plate('ldfp') + '<h3 class="ldh">Your tank is waiting.</h3><p class="ldp">Free. Takes a minute. 18+ only.</p>' +
+    '<div class="ldfb"><button type="button" class="v3btn red" data-au="up">CREATE ACCOUNT</button><button type="button" class="v3btn chrome" data-au="in">LOG IN</button><button type="button" class="autry" data-au="guest">Try it first, no account needed</button></div></section>';
+  var wrap = document.createElement('div'); wrap.className = 'v3 v4ld'; wrap.innerHTML = h;
+  hero.parentNode.insertBefore(wrap, hero.nextSibling);
+  /* tickers */
+  function ldTick() {
+    if ($('auth').hidden) return;
+    var now = Date.now();
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-ldcd]'), function (el) { var s = Math.floor((now - +el.getAttribute('data-ldcd')) / 1000); el.innerHTML = Math.floor(s / 3600) + 'H ' + ('0' + Math.floor(s % 3600 / 60)).slice(-2) + 'M<small>' + ('0' + s % 60).slice(-2) + '</small>'; });
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-ldend]'), function (el) { var s = Math.max(0, Math.floor((+el.getAttribute('data-ldend') - now) / 1000)), d = Math.floor(s / 86400); el.textContent = (d ? d + 'D ' : '') + ('0' + Math.floor(s % 86400 / 3600)).slice(-2) + ':' + ('0' + Math.floor(s % 3600 / 60)).slice(-2) + ':' + ('0' + s % 60).slice(-2); });
+  }
+  ldTick(); setInterval(ldTick, 1000);
+  /* reveal on scroll */
+  var secs = wrap.querySelectorAll('.lds');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.classList.contains('ldaw')) ldAwards(); } }); }, {threshold: .12});
+    Array.prototype.forEach.call(secs, function (s) { io.observe(s); });
+  } else Array.prototype.forEach.call(secs, function (s) { s.classList.add('in'); });
+  /* real 3D awards, rendered when the section comes into view */
+  var AWD = [['ten', {}], ['pduel', {name: 'DEX'}], ['pcrew', {name: 'NIGHT SHIFT', sub: 'WK 48'}], ['og', {}]], awGo = false;
+  function ldAwards() {
+    if (awGo) return; awGo = true;
+    var run = function () { var i = 0; (function nx() { if (i >= AWD.length) return; var a = AWD[i], el = wrap.querySelector('[data-ldaw="' + i + '"]'); i++;
+      window.AW3D.thumb(a[0], Object.assign({size: 320, rx: .1, ry: -.45}, a[1])).then(function (u) { el.innerHTML = '<img alt="" src="' + u + '">'; el.classList.add('ok'); setTimeout(nx, 30); }).catch(function () { setTimeout(nx, 30); }); })(); };
+    if (window.AW3D) run(); else window.addEventListener('aw3d', run, {once: true});
+  }
+  /* "What it is" goes to the new page */
+  $('auth').addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.aumore')) { var s = $('v4ld'); if (s) s.scrollIntoView({behavior: 'smooth', block: 'start'}); } });
+})();
 
 </script>
 </body>
