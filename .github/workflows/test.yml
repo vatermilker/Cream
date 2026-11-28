@@ -15,6 +15,13 @@ jobs:
         run: |
           python3 tools/build.py
           git diff --exit-code index.html || (echo "index.html is out of date or was edited by hand. Run python3 tools/build.py and commit." && exit 1)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Undefined names
+        run: |
+          npm ci
+          python3 tools/lint.py
       - name: Install browser
         run: |
           pip install playwright

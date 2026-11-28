@@ -1,0 +1,12 @@
+{
+  "name": "creamer",
+  "private": true,
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "lint": "python3 tools/lint.py",
+    "test": "python3 tests/smoke.py"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  }
+}
