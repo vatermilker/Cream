@@ -1,5 +1,5 @@
 /* ===================== live crew tank card: bigger tank, bigger name, people and their counts ===================== */
-lnTankCard = function (c) {
+function lnTankCard(c) {
   var s = cxSt(c), lv = Math.min(1, s.tot / c.goal), ins = cxIn(c);
   var rows = ins.map(function (m) { return {m: m, c: m.me ? cxMine(c) : m.c}; }).sort(function (a, b) { return (b.c - a.c) || (a.m.me ? -1 : b.m.me ? 1 : 0); });
   var max = rows.length > 5 ? 4 : 5;
@@ -9,6 +9,6 @@ lnTankCard = function (c) {
     '<div class="tci"><b class="tcn">' + esc(c.name) + '</b><div class="tcl">' +
     rows.slice(0, max).map(function (x) { var nm = x.m.me ? 'You' : (x.m.dn || cxName(x.m.n)); return '<div class="tcm' + (x.m.me ? ' me' : '') + '">' + v3av(x.m.me ? (P.name || 'Y') : x.m.n, 28) + '<b>' + esc(nm) + '</b><em>' + cxFmt(x.c, c.unit) + '</em></div>'; }).join('') +
     (rows.length > max ? '<div class="tcmore">+' + (rows.length - max) + ' more</div>' : '') + '</div></div></div></div></div>';
-};
+}
 
 

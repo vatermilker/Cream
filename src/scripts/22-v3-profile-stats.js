@@ -14,7 +14,7 @@ function v3sinceBlock(es, th, who, w, h, other) {
     '<div class="sub2">' + (lv >= 1 ? 'Full' : 'Full in ' + fmtGap(ms - el)) + (le ? ' · last one ' + le.rate + '/10, ' + fmtMin(le.dur) : '') + '</div></div>';
 }
 setInterval(function () { if (document.hidden) return; var els = document.querySelectorAll('[data-v3since]'); for (var i = 0; i < els.length; i++) { var t = +els[i].getAttribute('data-v3since'); if (t) els[i].innerHTML = v3since(t, true); } }, 1000);
-renderProfile = function () {
+function renderProfile() {
   if (!uid || (!CLOUD && !ACC[uid])) return;
   var c = ctxOf(E), es = earnedSet(), dn = cleanName(P.dname), nm = dn || '@' + P.name;
   var joined = new Date(CLOUD ? CUSER.created_at : ACC[uid].created).toLocaleDateString(undefined, {month: 'short', year: 'numeric'});
@@ -34,7 +34,7 @@ renderProfile = function () {
     '</div>';
   $('pf').innerHTML = h;
   setTimeout(awThumbs, 30);
-};
+}
 document.addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('#pfStatsOpen,#pfSetV3') : null; if (!b) return;
   if (b.id === 'pfStatsOpen') tab('stats'); else openSet();
@@ -110,7 +110,7 @@ function v3Stats() {
   h += '<button type="button" class="v3card stall" data-st="all"><span><b>All sessions</b><small>' + E.length + ' logged · search, edit, delete</small></span><i>&#8250;</i></button>';
   el.innerHTML = h;
 }
-renderStats = function () { if (!$('statsView').hidden) v3Stats(); };
+function renderStats() { if (!$('statsView').hidden) v3Stats(); }
 $('statsView').addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('[data-st]') : null; if (!b) return;
   var v = b.getAttribute('data-st');

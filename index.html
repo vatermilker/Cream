@@ -3112,7 +3112,6 @@ function ft(s) { if (S.h24 !== false) return s; var q = s.split(':'), hr = +q[0]
 function $(id) { return document.getElementById(id); }
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function hm(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-function dayKey(t) { var d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
 
 function sinceLabel(t, ago) {
   var m = Math.floor(Math.max(0, Date.now() - t) / 60000);
@@ -3125,12 +3124,6 @@ function tick() {
   checkNotifs(); if (uid) { renderFriendLists(false); tankShow(); evTick(); if (CLOUD && Date.now() - crewAt > 120000) crewLoad().then(renderCrew); }
   var els = document.querySelectorAll('[data-since]');
   for (var i = 0; i < els.length; i++) { var tx = sinceLabel(+els[i].getAttribute('data-since'), els[i].hasAttribute('data-ago')); if (els[i].hasAttribute('data-short')) tx = shortSince(tx); if (els[i].id === 'hSince') odoSet(els[i], tx); else els[i].textContent = tx; }
-}
-function sinceCell(u) {
-  if (!u) return '<span class="empty">unavailable</span>';
-  if (u.priv) return '<span class="empty">private</span>';
-  var l = lastOf(u.entries);
-  return l ? '<b data-since="' + l.t + '" data-ago="1">' + sinceLabel(l.t, true) + '</b>' : '<span class="empty">no loads yet</span>';
 }
 var fMoreOn = false, fAllOn = false;
 function friendDetail(u) {
@@ -3196,15 +3189,6 @@ function friendRow(f) {
   else if (f.u.priv) right = '<span class="frq">private</span>';
   else { var l = lastOf((f.u.entries || []).filter(function (x) { return x.rel; })); right = l ? '<b data-short data-since="' + l.t + '">' + shortSince(sinceLabel(l.t, false)) + '</b>' : '<span class="frq">no loads yet</span>'; }
   return avatar(f.n) + nm + '<span class="frt">' + (gapLvl(f.gap) === '2' ? '<i class="frdot" aria-label="3 days or more"></i>' : '') + right + (f.u && !f.u.priv ? miniTank(tankOf(f.u.entries, f.u.th)) : '') + '</span>';
-}
-function friendCard(f) {
-  var top = '<span class="frh">' + avatar(f.n) + '<span class="frn"><b>' + fnH(f.n) + '</b></span><i class="frgo" aria-hidden="true">&#8250;</i></span>';
-  if (!f.u) return top + '<span class="frm">Unavailable</span>';
-  if (f.u.priv) return top + '<span class="frm">Keeps their stats private</span>';
-  var es = f.u.entries || [], ll = lastOf(es.filter(function (x) { return x.rel; })), le = lastOf(es);
-  var big = ll ? '<span class="frbig" data-since="' + ll.t + '">' + sinceLabel(ll.t, false) + '</span><span class="frlab">since last load</span>' : '<span class="frbig fz">No loads yet</span>';
-  var last = le ? '<span class="frl2"><span class="frlab">Last session</span><span>' + spanTxt(le, false) + '</span><span>' + fmtMin(le.dur) + ' · rating ' + le.rate + '/10 · ' + (le.rel ? 'load' : 'not released') + '</span></span>' : '<span class="frl2"><span>No sessions yet</span></span>';
-  return top + '<span class="frmid">' + big + '</span>' + last;
 }
 function nickOf(n) { return (S.nick && S.nick[n]) || ''; }
 function fn(n) { return nickOf(n) || '@' + n; }
@@ -3525,11 +3509,6 @@ $('fBody').addEventListener('click', function (e) {
 /* ---------- In-app notifications ---------- */
 var NQ = [], NSHOW = [], MINE = {}, MINEC = {}, MILES = [3, 5, 7, 10, 14, 21, 30, 50, 75, 100, 150, 200, 365];
 function notifOn() { return S.nt !== false; }
-function notify(o) {
-  if (!uid || !notifOn()) return;
-  if (o.id && (NSHOW.some(function (n) { return n.id === o.id; }) || NQ.some(function (n) { return n.id === o.id; }))) return;
-  NQ.push(o); pumpN();
-}
 function pumpN() { while (NSHOW.length < 3 && NQ.length) showN(NQ.shift()); }
 function showN(o) {
   var el = document.createElement('div'); el.className = 'nt'; el.setAttribute('role', 'status');
@@ -3540,7 +3519,6 @@ function showN(o) {
   $('nots').appendChild(el); NSHOW.push(rec);
 }
 function closeN(rec) { clearTimeout(rec.t); var i = NSHOW.indexOf(rec); if (i < 0) return; NSHOW.splice(i, 1); if (rec.el.parentNode) rec.el.parentNode.removeChild(rec.el); pumpN(); }
-function clearN() { NQ = []; NSHOW.slice().forEach(closeN); }
 function goTab(v) { closeSet(); tab(v); }
 function goAdd() { closeSet(); openM(); }
 function goFriend(name) { closeSet(); openF = name; renderFriendView(); tab('friends'); }
@@ -3720,13 +3698,6 @@ function buildDuels(rows) {
   Object.keys(G.dset || {}).forEach(function (k) { if (!seen[k]) { var d = G.dset[k]; out.push({id: 'c' + k, cid: +k, f: d.f, st: d.st, a: 0, b: 0, k: d.k, done: true, res: d.res, my: d.my, th: d.th}); } });
   out.sort(function (x, y) { return x.cid - y.cid; });
   G.du = out;
-}
-function updateBadge() {
-  var b = $('tFriends'), el = b.querySelector('.nb');
-  if (!el) { el = document.createElement('b'); el.className = 'nb'; el.setAttribute('data-nosub', ''); b.appendChild(el); }
-  var n = CLOUD ? SOC.inc.length + (G.du || []).filter(function (d) { return d.pend === 'in'; }).length : 0;
-  el.hidden = !n; el.textContent = n > 9 ? '9+' : n;
-  b.setAttribute('aria-label', n ? 'Friends, ' + n + ' waiting' : 'Friends');
 }
 function renderRequests() {
   var el = $('rqCard'); if (!el) return;
@@ -4132,7 +4103,6 @@ document.addEventListener('scroll', function (e) {
   var k = Math.round(sl.scrollLeft / (sl.firstElementChild ? sl.firstElementChild.offsetWidth + 12 : 1)), ds = sl.parentNode.querySelectorAll('.spdots i');
   for (var q = 0; q < ds.length; q++) ds[q].classList.toggle('on', q === k);
 }, true);
-function renderStats() { $('sg').innerHTML = statsHtml(E, true); }
 /* ---------- game: LDs, levels, badges, challenges, shop ---------- */
 function saveG() { if (CLOUD) queueProf(); else wr('game', G); }
 function asc(a, b) { return a.t - b.t; }
@@ -4158,7 +4128,6 @@ function loadPoints(arr) {
 }
 var LN = ['Droplet', 'Dribble', 'Drizzle', 'Puddle', 'Splash', 'Stream', 'Creek', 'Pond', 'River', 'Lake', 'Waterfall', 'Ocean', 'Tsunami', 'Cosmic Cream'];
 function lvlOf(xp) { return Math.floor((1 + Math.sqrt(1 + 4 * xp / 25)) / 2); }
-function xpFor(L) { return 25 * L * (L - 1); }
 function lvlName(L) { return LN[Math.min(L, LN.length) - 1]; }
 function locked() { return 0; }
 function totals() { var lp = loadPoints(E), xp = lp + G.bonus; return {lp: lp, xp: xp, bal: Math.max(0, xp - G.spent - (G.lost || 0) - locked()), L: lvlOf(xp)}; }
@@ -4217,7 +4186,6 @@ function ctxOf(arr) {
   return c;
 }
 function rarOf(r) { return r <= 20 ? 'Common' : r <= 45 ? 'Uncommon' : r <= 75 ? 'Rare' : r <= 120 ? 'Epic' : 'Legendary'; }
-var RC = {Common: 'c', Uncommon: 'u', Rare: 'r', Epic: 'e', Legendary: 'l'};
 var BADGES = [
   ['m1', 'First Drop', 'Log your first session', 10, function (c) { return c.n >= 1; }, 'first'],
   ['s7', 'Week Streak', 'Log on 7 days in a row', 75, function (c) { return c.streak >= 7; }, 'wk'],
@@ -4451,50 +4419,7 @@ function equip(id) {
   var it = SMAP[id]; if (!it || (it.cost && !G.owned[id])) return;
   G.eq[it.kind] = id; saveG(); render();
 }
-function itemHtml(it, T) {
-  var owned = !it.cost || G.owned[it.id], on = DEFEQ[it.kind] ? eqOf(it.kind) === it.id : G.eq[it.kind] === it.id, btn;
-  if (it.id === 'fz' && (G.fz || 0) >= 3) btn = '<button type="button" disabled>Full (3)</button>';
-  else if (it.kind === 'use') btn = '<button type="button" data-buy="' + it.id + '"' + (T.bal < it.cost ? ' disabled' : '') + '>' + it.cost + ' LDs</button>';
-  else if (on) btn = '<button type="button" disabled>Equipped</button>';
-  else if (owned) btn = '<button type="button" class="go" data-eq="' + it.id + '">Equip</button>';
-  else if (it.lvl && T.L < it.lvl) btn = '<button type="button" disabled>Level ' + it.lvl + '</button>';
-  else btn = '<button type="button" data-buy="' + it.id + '"' + (T.bal < it.cost ? ' disabled' : '') + '>' + it.cost + ' LDs</button>';
-  var pv = it.kind === 'theme' ? '<i class="sw" style="background:' + it.bg + '"></i>' : it.kind === 'splash' ? '<i class="sw" style="background:' + it.plus + '"></i>' : it.kind === 'slime' ? '<i class="sw slsw' + (it.spark ? ' sp' : '') + '" style="background:' + it.b + '"></i>' : '';
-  if (it.kind === 'snd' || it.kind === 'pour') btn = '<button type="button" class="x prv" data-prev="' + it.id + '">Try it</button>' + btn;
-  return '<div class="it"><b>' + it.name + '</b>' + pv + (it.desc ? '<span>' + it.desc + '</span>' : '') + btn + '</div>';
-}
-function chList(data, sc, title, reset) {
-  var rows = data.filter(function (x) { return x.sc === sc; }).map(function (x) {
-    var act = x.claimed ? '<span class="empty">claimed</span>' : x.done ? '<button type="button" class="go x" data-claim="' + x.key + '">Claim +' + x.ch.r + '</button>' : '<span class="empty">+' + x.ch.r + '</span>';
-    return '<div class="ch"><div class="top"><b>' + x.ch.n + '</b>' + act + '</div><div class="bar"><i style="width:' + Math.round(x.p / x.ch.g * 100) + '%"></i></div><span class="sub">' + x.p + ' / ' + x.ch.g + '</span></div>';
-  }).join('');
-  return card(sc === 'd' ? '' : ' b', title, '<p class="sub" style="margin:-4px 0 6px">Resets in ' + reset + '</p>' + rows);
-}
 var rwAllB = false, rwSub = 'rw', DROPSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C12 2.5 5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5Z"/></svg>';
-function renderRewards() {
-  var T = totals(), now = Date.now(), cur = xpFor(T.L), nxt = xpFor(T.L + 1), es = earnedSet(), cl = claimables(), data = chData();
-  var t = SMAP[G.eq.title], ttl = t && t.cost ? t.name : '', bo = G.boosts.filter(function (b) { return now >= b.from && now < b.to; })[0];
-  var dk0 = ymd(new Date()); if (!G.dx || G.dx.d !== dk0) { G.dx = {d: dk0, xp: T.xp}; saveG(); }
-  var today = Math.max(0, T.xp - G.dx.xp), clSum = cl.reduce(function (s0, x) { return s0 + x.r; }, 0);
-  var top = '<div class="rwbal">' + DROPSVG + '<b>' + T.bal + '</b><span>LDs</span></div>' +
-    '<p class="rwtoday">' + (today ? '+' + today + ' earned today' : 'Nothing earned yet today') + (ttl ? ' · ' + esc(ttl) : '') + '</p>' +
-    '<ul class="rwhow"><li><b>+10</b><span>for each session, up to 3 a day</span></li><li><b>+5 to +20</b><span>for your first session of the day. Longer streak, more LDs</span></li><li><b>Extra</b><span>for challenges and awards. Claim them below</span></li></ul>' +
-    (bo ? '<p class="sub"><b>Double LDs active</b>, ends in ' + fmtGap(bo.to - now) + '.</p>' : '') +
-    (cl.length ? '<div class="row" style="max-width:320px"><button type="button" class="go" data-claim="all">Claim ' + cl.length + (cl.length === 1 ? ' reward' : ' rewards') + ' (+' + clSum + ')</button></div>' : '');
-  var out = [card(' span2 hero', 'Your LDs', top), chList(data, 'w', 'Earn more', fmtGap(winOf('w').b - now)).replace('Resets in', 'Weekly challenges, reset in')];
-  var got = BADGES.filter(function (b) { return es[b.id]; }).length;
-  var nextB = BADGES.filter(function (b) { return !es[b.id] && !b.lim; }).sort(function (a, b) { return a.r - b.r; }).slice(0, 3);
-  out.push(card(' span2', 'Awards', '<p class="rwbc"><b>' + got + '</b> of ' + BADGES.length + ' collected, plus one for every duel win and full crew tank</p>' + (nextB.length ? '<div class="sec">Closest next</div><div class="nbx">' + nextB.map(function (b) { return '<div><b>' + b.n + '</b><span>' + b.d + '</span><i>+' + b.r + '</i></div>'; }).join('') + '</div>' : '') + '<div class="row" style="max-width:320px;margin-top:12px"><button type="button" id="rwAw">Open your trophy case</button></div>'));
-  out.push('<div class="span2 rwshop"><button type="button" class="go" data-sub="shop">' + DROPSVG + 'Spend LDs in the Shop</button><p class="sub">Slime colours, drip styles, splashes, sounds and boosts.</p></div>');
-  var heads = {slime: 'Slime colour', drip: 'Drip style', pour: 'Logging splash', snd: 'Sound pack', theme: 'Themes', splash: 'Splash colors', title: 'Titles', fx: 'Save effects', use: 'Boosts and capsules'}, shop = '';
-  ['slime', 'drip', 'pour', 'snd', 'title', 'fx', 'use'].forEach(function (k) {
-    shop += '<div class="sec">' + heads[k] + '</div><div class="shop">' + SHOP.filter(function (i) { return i.kind === k; }).map(function (i) { return itemHtml(i, T); }).join('') + '</div>';
-  });
-  var shopCard = card(' span2 b', 'Shop', '<div class="balbig">' + DROPSVG + '<span>' + T.bal + '</span></div><p class="sub" style="margin:0 0 4px">Your LDs. Spend them on the items below.</p>' + shop);
-  var seg = rwSub === 'shop' ? '<div class="span2" id="rwSeg"><button type="button" data-sub="rw" class="rwback">Back to rewards</button></div>' : '<span id="rwSeg" hidden></span>';
-  balSet(T.bal);
-  $('rw').innerHTML = seg + (rwSub === 'shop' ? shopCard : out.join(''));
-}
 $('rw').addEventListener('click', function (e) {
   if (e.target.id === 'rwAllB') { rwAllB = !rwAllB; renderRewards(); return; }
   if (dailyClick(e)) return;
@@ -4680,7 +4605,6 @@ $('tagList').addEventListener('click', function (e) {
   cur.splice(i, 1); S.tags = cur; saveS(); $('tagMsg').textContent = ''; renderTagList(); renderTagBox();
 });
 
-function ord(n) { var v = n % 100, sfx = ['th', 'st', 'nd', 'rd']; return n + (sfx[(v - 20) % 10] || sfx[v] || sfx[0]); }
 
 /* ---------- Duels ---------- */
 var DS = {
@@ -4936,20 +4860,6 @@ function curStreak(arr) {
   var last = ks[ks.length - 1];
   return Math.round((dstart(Date.now()) - last) / 86400000) <= 1 ? m[last] : 0;
 }
-function renderProfile() {
-  if (!uid || (!CLOUD && !ACC[uid])) return;
-  var T = totals(), c = ctxOf(E), es = earnedSet(), sp = SMAP[G.eq.splash] || SMAP['default'], t = SMAP[G.eq.title], ttl = t && t.cost ? t.name : '';
-  var got = BADGES.filter(function (b) { return es[b.id]; }), top = got.slice().sort(function (a, b) { return b.r - a.r; }).slice(0, 4);
-  var joined = new Date(CLOUD ? CUSER.created_at : ACC[uid].created).toLocaleDateString(undefined, {month: 'long', year: 'numeric'});
-  var head = '<div style="display:flex;gap:16px;align-items:center"><div class="av" style="background:' + sp.plus + '">' + esc(P.name.charAt(0).toUpperCase()) + '</div><div style="min-width:0"><div class="bigt" style="font-size:30px;overflow-wrap:anywhere">@' + P.name + '</div>' + (ttl ? '<p class="sub" style="margin:2px 0 0">' + ttl + '</p>' : '') + '<p class="sub" style="margin:2px 0 0">Joined ' + joined + ' · ' + (P.pub ? 'public' : 'private') + '</p></div></div>' +
-    (P.bio ? '<p style="margin:14px 0 0">' + esc(P.bio) + '</p>' : '<p class="sub">No bio yet. Add one below.</p>') + '<div class="row" style="max-width:260px"><button type="button" id="pfSet">Settings</button></div>';
-  var nxt = xpFor(T.L + 1), cur = xpFor(T.L);
-  $('pf').innerHTML = card(' span2 hero', 'Profile', head + '<div class="plv"><span>LDs</span><span>' + T.bal + '</span></div>') +
-    
-    card('', 'Numbers', '<div class="tiles">' + tile(E.length, 'sessions') + tile(E.filter(function (x) { return x.rel; }).length, 'loads') + tile(curStreak(E), 'day streak') + tile(c.streak, 'best streak') + tile(avgOf(c.sum, c.n), 'avg rating') + tile(got.length + '/' + BADGES.length, 'awards') + '</div>') +
-    card(' span2 awcard', 'Trophy case', awCase());
-  setTimeout(awThumbs, 30);
-}
 $('pf').addEventListener('click', function (e) { if (e.target.id === 'pfSet') openSet(); });
 function renderEntries() {
   var used = {}; E.forEach(function (x) { (x.tags || []).forEach(function (t) { used[t] = (used[t] || 0) + 1; }); });
@@ -4983,29 +4893,9 @@ function savedTab() {
   renderRewards();
   return TABS.indexOf(v) >= 0 ? v : 'home';
 }
-function tab(v) {
-  if (GUEST && (v === 'friends' || v === 'rewards')) { openJoin(); return; }
-  try { localStorage.setItem('creamer:tab', v); } catch (e) {}
-  ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'].forEach(function (k) {
-    $(k + 'View').hidden = k !== v;
-    var kk = k === 'entries' ? 'home' : k, on = k === v || (v === 'entries' && k === 'home');
-    var b = $('t' + kk.charAt(0).toUpperCase() + kk.slice(1));
-    if (k === 'entries') return;
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-  if (v === 'entries') renderEntries();
-  window.scrollTo(0, 0);
-}
 
 /* ===== Settings sections ===== */
 var SGROUPS = [['acct', 'Account', 'Username, password, profile, log out', ['Account', 'Password', 'Profile', 'Session']], ['look', 'Look and feedback', 'Theme, sounds, vibration, effects', ['Look', 'Feedback']], ['log', 'Logging', 'Defaults, wording, tank, tags', ['Preferences', 'Tank', 'Tags']], ['priv', 'Privacy and security', 'Visibility, discovery, PIN lock', ['Privacy', 'PIN lock']], ['data', 'Your data', 'Export or delete your data', ['Data']], ['help', 'Help', 'Common questions and about', ['Common questions', 'About']]];
-function setGroup(g) {
-  var t = 'Settings';
-  SGROUPS.forEach(function (x) { if (x[0] === g) t = x[1]; });
-  $('setMenu').hidden = !!g; $('setBack').hidden = !g; $('setT').textContent = t;
-  Array.prototype.forEach.call(document.querySelectorAll('#settingsView .stack.home > section'), function (sc) { sc.hidden = sc.getAttribute('data-sg') !== g; });
-  $('settingsView').querySelector('.sbox').scrollTop = 0;
-}
 function buildSetMenu() {
   var m = '';
   SGROUPS.forEach(function (x) { if (GUEST && (x[0] === 'acct' || x[0] === 'priv')) return; m += '<button type="button" class="smi" data-g="' + x[0] + '"><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span><i aria-hidden="true">&rsaquo;</i></button>'; });
@@ -5342,7 +5232,6 @@ document.addEventListener('visibilitychange', function () {
 (function () { var rs = renderSettings; renderSettings = function () { rs.apply(this, arguments); renderPin(); }; })();
 
 /* ===== surprise events ===== */
-function hm2(x) { return x.from.split(':').map(Number); }
 var EVENTS = [
   {id: 'rush', n: 'Slime Rush', d: 'Every session pays extra.', r: 25, max: 2, w: 3},
   {id: 'happy', n: 'Happy Hour', d: 'One session, big bonus. Be quick.', r: 45, max: 1, w: 1},
@@ -5648,17 +5537,6 @@ function balSet(v) {
   (function f(t) { var q = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - q, 3); el.textContent = Math.round(from + (v - from) * e); if (q < 1) el._r = requestAnimationFrame(f); else if (v > from) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } })(t0);
 }
 
-(function () {
-  var tb = tab, ORD = ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'], cur = null;
-  tab = function (v) {
-    if (cur === null) cur = ORD.filter(function (k) { return $(k + 'View') && !$(k + 'View').hidden; })[0] || 'home';
-    var i0 = ORD.indexOf(cur), r = tb.apply(this, arguments), i1 = ORD.indexOf(v);
-    if (FXON() && i1 >= 0 && v !== cur) { var el = $(v + 'View'); if (el) { el.classList.remove('vin', 'vl', 'vr'); void el.offsetWidth; el.classList.add('vin', i1 > i0 ? 'vr' : 'vl'); clearTimeout(el._vt); el._vt = setTimeout(function () { el.classList.remove('vin', 'vl', 'vr'); }, 500); } }
-    if (i1 >= 0) cur = v;
-    if (v === 'friends') setTimeout(dropsSync, 30);
-    return r;
-  };
-})();
 
 var TKHOLD = 0, TK = {a: 0, v: 0, run: 0};
 function tankKick(f) { if (!FXON()) return; TK.v += f; if (!TK.run) { TK.run = 1; requestAnimationFrame(tankLoop); } }
@@ -5742,7 +5620,6 @@ function saveFx(rel) {
 })();
 
 var FXQ = [];
-function fxQueue(f) { if (!FXON()) return; FXQ.push(f); setTimeout(fxPump, 60); }
 function fxPump() { if (CR.busy || !$('holo').hidden || !$('awOv').hidden || !$('pour').hidden || !FXQ.length) return; FXQ.shift()(); }
 function holoBadge(b) {
   if (b && b.des) { awOpen(b.id, true); return; }
@@ -5757,15 +5634,6 @@ function holoBadge(b) {
   (function idle(now) { if (!live) return; if (!user) { var t = (now - t0) / 1000, tx = Math.sin(t * 1.3) * 0.6, ty = Math.cos(t * 0.9) * 0.5; if (t > 1) setP(0.5 + tx * 0.5, 0.5 + ty * 0.5); } requestAnimationFrame(idle); })(t0);
   function close() { live = false; h.hidden = true; h.removeEventListener('pointermove', mv); h.removeEventListener('click', close); setTimeout(fxPump, 200); }
   setTimeout(function () { h.addEventListener('click', close); }, 500);
-}
-function levelPour(L) {
-  var o = $('pour'); $('pL').textContent = L; $('pN').textContent = lvlName(L);
-  o.className = ''; o.hidden = false; void o.offsetWidth; o.className = 'in';
-  setTimeout(function () { buzz([40, 30, 80]); }, 800);
-  var done = false;
-  function drain() { if (done) return; done = true; o.className = 'out'; setTimeout(function () { o.hidden = true; o.className = ''; fxPump(); }, 870); }
-  var tm = setTimeout(drain, 3000);
-  o.onclick = function () { clearTimeout(tm); drain(); };
 }
 
 var DR = {b: [], run: 0, key: ''};
@@ -5853,15 +5721,14 @@ $('fInvite').addEventListener('click', fInvite);
 $('fEmpty').addEventListener('click', function (e) { if (e.target.closest('[data-fadd]')) fAddToggle(true); else if (e.target.closest('[data-finv]')) fInvite(); });
 
 /* ===== compete tiles + sheet ===== */
-var CMP = '';
 function cmpOpen(id, who) {
-  CMP = id; ['duCard', 'crewCard', 'duView'].forEach(function (k) { $(k).hidden = k !== id; });
+  ['duCard', 'crewCard', 'duView'].forEach(function (k) { $(k).hidden = k !== id; });
   var o = $('cmpOv'); clearTimeout(o._t); o.classList.remove('out'); o.hidden = false;
   render(); chipAll();
   if (who) { var sel = $('duF'); for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === who) { sel.value = who; chipAll(); } }
   setTimeout(function () { var x = $('cmpX'); if (x) x.focus({preventScroll: true}); }, 30);
 }
-function cmpClose() { var o = $('cmpOv'); if (o.hidden) return; CMP = ''; if (FXON()) { o.classList.add('out'); clearTimeout(o._t); o._t = setTimeout(function () { o.hidden = true; o.classList.remove('out'); }, 230); } else o.hidden = true; }
+function cmpClose() { var o = $('cmpOv'); if (o.hidden) return; if (FXON()) { o.classList.add('out'); clearTimeout(o._t); o._t = setTimeout(function () { o.hidden = true; o.classList.remove('out'); }, 230); } else o.hidden = true; }
 $('cmpX').addEventListener('click', cmpClose);
 $('cmpOv').addEventListener('click', function (e) { if (e.target === $('cmpOv')) cmpClose(); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('cmpOv').hidden) cmpClose(); });
@@ -6034,7 +5901,6 @@ $('psBio').addEventListener('input', function () { P.bio = $('psBio').value.slic
 $('psBio').addEventListener('change', function () { renderProfile(); });
 $('psNm').addEventListener('input', function () { S.nudgeMsg = $('psNm').value.trim().slice(0, 80); S.nmSet = true; saveS(); socCardFill(); });
 $('psInv').addEventListener('input', function () { S.inviteMsg = $('psInv').value.trim().slice(0, 100); saveS(); socCardFill(); });
-(function () { var rp = renderProfile; renderProfile = function () { var r = rp.apply(this, arguments); try { socCardFill(); } catch (e) {} return r; }; })();
 
 
 /* ---------- Awards (3D trophy case) ---------- */
@@ -6193,32 +6059,6 @@ function pinItems() {
   return pins;
 }
 function pinDesc() { return pinItems().map(function (x) { return {des: x.des, name: x.name || null, sub: x.wk || null, n: x.n}; }); }
-var PF_DRIP = '<svg class="pfdrip" viewBox="0 0 358 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H358 V18 C340 18 336 30 336 44 A8 8 0 0 1 320 44 C320 30 312 18 290 18 C250 18 246 26 246 36 A7 7 0 0 1 232 36 C232 24 220 18 190 18 C150 18 148 30 148 54 A9 9 0 0 1 130 54 C130 28 120 18 90 18 C60 18 58 26 58 34 A6 6 0 0 1 46 34 C46 24 30 18 0 18Z" fill="#f4f1ea"/><path d="M14 8 C80 4 200 4 340 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/></svg>';
-var PF_GEAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>';
-function pfHero(T, es) {
-  var dn = cleanName(P.dname), nm = dn || '@' + P.name, ini = (dn || P.name || '?').charAt(0).toUpperCase();
-  var joined = new Date(CLOUD ? CUSER.created_at : ACC[uid].created).toLocaleDateString(undefined, {month: 'short', year: 'numeric'});
-  var tags = (es.og ? '<span class="pft r">Founder</span>' : '') + '<span class="pft">' + (P.pub ? 'Public' : 'Private') + '</span><span class="pft">' + T.bal.toLocaleString() + ' LDs</span>';
-  return '<section class="card span2 pfhero"><h2>Profile</h2>' + PF_DRIP +
-    '<div class="pfrow"><div class="pfav"><i>' + esc(ini) + '</i></div><div class="pfbtns"><button type="button" id="pfSet" aria-label="Settings">' + PF_GEAR + '</button><button type="button" id="pfEdit">Edit profile</button></div></div>' +
-    '<p class="pfn">' + esc(nm) + '</p><p class="pfh">' + (dn ? '@' + esc(P.name) + '<i></i>' : '') + 'since ' + esc(joined) + '</p>' +
-    (P.bio ? '<p class="pfb">' + esc(P.bio) + '</p>' : '<p class="pfb pfm">No bio yet.</p>') + '<div class="pftags">' + tags + '</div></section>';
-}
-function pfShow() {
-  var pins = pinItems();
-  if (!pins.length) return card(' span2 pfshow', 'Showcase', '<p class="note">Earn your first award and it shows up here. Pin your favourite three in Edit profile.</p>');
-  return card(' span2 pfshow', 'Showcase', '<div class="pfsh">' + pins.map(function (x, i) { var k = awKey(x), src = AWC[k]; return '<button type="button" class="awt pfpin' + (i === 1 ? ' mid' : '') + '" data-aw="' + esc(x.key) + '" aria-label="' + esc(x.n) + '"><span class="awi" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span><b>' + esc(x.n) + '</b></button>'; }).join('') + '</div><div class="pfglow"></div>');
-}
-function pfStats(c) {
-  return '<div class="span2 pfst">' + [[E.length, E.length === 1 ? 'session' : 'sessions'], [c.streak, 'best streak'], [avgOf(c.sum, c.n), 'avg rating']].map(function (t) { return '<div><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('') + '</div>';
-}
-renderProfile = function () {
-  if (!uid || (!CLOUD && !ACC[uid])) return;
-  var T = totals(), c = ctxOf(E), es = earnedSet();
-  $('pf').innerHTML = pfHero(T, es) + pfShow() + pfStats(c) + card(' span2 awcard', 'Trophy case', awCase());
-  setTimeout(awThumbs, 30);
-  try { socCardFill(); } catch (e) {}
-};
 $('pf').addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#pfEdit')) peOpen(); });
 // friend display names everywhere fn() is used
 fn = function (n) { return nickOf(n) || dispOf(n) || '@' + n; };
@@ -6462,15 +6302,6 @@ function frDuelBig(d) {
     '<div class="fdrow"><div class="fdside">' + frTank(v.lm, true, 92, 142) + '<b>You</b><small>Tank ' + Math.floor(v.lm * 100) + '%</small></div>' +
     '<div class="fdmid"><div class="fdsc">' + dfmt(d.st, v.me) + '<i>:</i>' + dfmt(d.st, v.th) + '</div><span class="fdvs">VS</span></div>' +
     '<div class="fdside">' + frTank(v.lt, false, 92, 142) + '<b>' + nm + '</b><small>Tank ' + Math.floor(v.lt * 100) + '%</small></div></div><p class="fdlead">' + esc(v.lead) + '</p></div>';
-}
-function frDuelSlim(d) {
-  var v = frDuelVals(d);
-  return '<div class="fdslim"><span class="fdt2">' + frTank(v.lm, true, 24, 40) + frTank(v.lt, false, 24, 40) + '</span><span class="fdtx"><b>You vs ' + esc(frName(d.f)) + ' <small>· ' + esc(DS[d.st][0]) + '</small></b><small>' + esc(v.lead) + ' · <span data-end="' + d.b + '">' + cdTxt(d.b - Date.now()) + '</span></small></span><b class="fdsc2">' + dfmt(d.st, v.me) + ':' + dfmt(d.st, v.th) + '</b></div>';
-}
-function frDuelPend(d) {
-  var nm = esc(frName(d.f)), what = esc(DS[d.st][0]) + ' · ' + esc(durTxt(d));
-  if (d.pend === 'in') return '<div class="fdslim fdin"><span class="fdtx"><b>' + nm + ' challenges you</b><small>' + what + '</small></span><span class="fdbt"><button type="button" class="go" data-da="' + d.cid + '">Accept</button><button type="button" data-dd="' + d.cid + '">Decline</button></span></div>';
-  return '<div class="fdslim"><span class="fdtx"><b>Waiting for ' + nm + '</b><small>' + what + ' · they need to accept</small></span><span class="fdbt"><button type="button" data-dc="' + d.cid + '">Cancel</button></span></div>';
 }
 function frLB(list) {
   var now = Date.now(), wd0 = new Date(now); wd0.setHours(0, 0, 0, 0); wd0.setDate(wd0.getDate() - (wd0.getDay() + 6) % 7); var ws = wd0.getTime(), rows = [];
@@ -6793,7 +6624,6 @@ crewLoad = async function () {
 crewMembersIn = function () { return CREW && CREW.members ? cxIn(CREW) : []; };
 crewTotal = function (c) { c = c || CREW; return c && c.members ? cxTot(c) : 0; };
 myWeekCount = function () { return CREW && CREW.members ? cxMine(CREW) : 0; };
-function cxState(c) { return cxSt(c || CREW); }
 crewCheck = function () {
   if (!CREWS.list.length) return;
   G.crin = 1; G.crdone = G.crdone || {}; var hit = false;
@@ -7025,16 +6855,6 @@ function lnDuelCard(d) {
   }
   return '<div class="lnc" data-lnd="' + esc(String(d.cid || d.id)) + '" role="button" tabindex="0" aria-label="Open duel with ' + esc(frName(d.f)) + '">' + frDuelBig(d).replace('frTank(', 'frTank(') + '</div>';
 }
-function lnTankCard(c) {
-  var s = cxSt(c), lv = Math.min(1, s.tot / c.goal), ins = cxIn(c), rows = ins.map(function (m) { return {m: m, c: m.me ? cxMine(c) : m.c}; }).sort(function (a, b) { return b.c - a.c; }), top = Math.max(1, rows.length ? rows[0].c : 1);
-  return '<div class="lnc" data-lnt="' + c.id + '" role="button" tabindex="0" aria-label="Open ' + esc(c.name) + '"><div class="fduel lncr"><div class="fdtop"><span class="fdlive"><i></i>Crew tank</span><span class="fdst">' + esc(CXU[c.unit][0]) + '</span></div>' +
-    '<div class="fdend"><span>' + (c.dl ? 'Ends in' : 'Deadline') + '</span><b' + (c.dl ? ' data-end="' + c.dl + '">' + cdTxt(c.dl - Date.now()) : '>None') + '</b></div>' +
-    '<div class="lncrw"><div class="cxtk lntk">' + frTank(lv, true, 96, 150) + '<div class="cxtkl"><b>' + cxFmt(Math.min(s.tot, c.goal), c.unit) + '<em>/' + cxFmt(c.goal, c.unit) + '</em></b></div></div>' +
-    '<div class="lncri"><b class="lncn">' + esc(c.name) + '</b><small>' + ins.length + (ins.length === 1 ? ' person' : ' people') + '</small>' +
-    rows.slice(0, 4).map(function (x) { return '<div class="lncm">' + cxAv(x.m.n, 24) + '<span><b>' + esc(x.m.me ? 'You' : (x.m.dn || cxName(x.m.n))) + '</b><i><u style="width:' + Math.round(x.c / top * 100) + '%"></u></i></span><em>' + cxFmt(x.c, c.unit) + '</em></div>'; }).join('') +
-    (rows.length > 4 ? '<small>+' + (rows.length - 4) + ' more</small>' : '') + '</div></div>' +
-    '<div class="lncrb"><span>' + cxFmt(c.goal - s.tot, c.unit) + ' to go</span><span>You added ' + cxFmt(cxMine(c), c.unit) + '</span></div></div></div>';
-}
 function lnInvCard(x) {
   return '<div class="lnc" data-lninv="' + x.id + '"><div class="fduel lnin hot"><div class="fdtop"><span class="fdlive"><i></i>Tank invite</span><span class="fdst">' + x.cnt + (x.cnt === 1 ? ' member' : ' members') + '</span></div>' +
     '<div class="lninv">' + frTank(0.35, true, 96, 150) + '<b class="lncn">' + esc(x.name) + '</b><p>' + (x.from ? esc(cxName(x.from)) + ' invited you to fill this tank together.' : 'You are invited to fill this tank together.') + '</p></div>' +
@@ -7143,10 +6963,6 @@ function v3grad(p) {
 }
 var V3DROP = 'M80 22 C80 22 38 66 38 99 A42 42 0 0 0 122 99 C122 66 80 22 80 22 Z';
 /* mark 1a: chrome drop-C on card red */
-function v3mark(sz) {
-  var p = 'vm' + (++V3N);
-  return '<svg viewBox="0 0 160 160" width="' + sz + '" height="' + sz + '" aria-hidden="true">' + v3grad(p) + '<rect width="160" height="160" rx="36" fill="url(#' + p + 'g)"/><rect x="1.5" y="1.5" width="157" height="157" rx="35" fill="none" stroke="url(#' + p + 'c)" stroke-width="3" opacity=".85"/><path d="' + V3DROP + '" fill="none" stroke="url(#' + p + 'c)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="71 21 8"/></svg>';
-}
 /* plate Ea: chrome rim, card red inside, metal red drop-C close to the letters */
 function v3plate(cls) {
   var p = 'vp' + (++V3N);
@@ -7208,7 +7024,7 @@ function dockSync() {
   if (!on || !dk.offsetWidth) { pill.style.opacity = '0'; return; }
   pill.style.opacity = '1'; pill.style.width = on.offsetWidth + 'px'; pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
 }
-tab = function (v) {
+function tab(v) {
   if (GUEST && (v === 'friends' || v === 'rewards')) { openJoin(); return; }
   try { localStorage.setItem('creamer:tab', v === 'stats' || v === 'entries' ? 'profile' : v); } catch (e) {}
   ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'].forEach(function (k) { $(k + 'View').hidden = k !== v; });
@@ -7219,7 +7035,7 @@ tab = function (v) {
   if (v === 'rewards') { try { renderRewards(); } catch (e) { console.warn(e); } }
   window.scrollTo(0, 0);
   requestAnimationFrame(dockSync);
-};
+}
 $('enBack').addEventListener('click', function (e) { e.stopImmediatePropagation(); tab('stats'); }, true);
 (function () { var o = appShow; appShow = function (on) { var r = o.apply(this, arguments); requestAnimationFrame(dockSync); return r; }; })();
 
@@ -7238,7 +7054,7 @@ function inbKind(id, title) {
   return 'star';
 }
 function inbClean(s) { return String(s || '').replace(/\s*\+?\d+\s*LDs?\b[^.]*\.?/gi, '').replace(/\bLDs?\b/g, '').replace(/\s{2,}/g, ' ').trim(); }
-notify = function (o) {
+function notify(o) {
   if (!uid || !o || !o.title) return;
   inbLoad();
   var id = o.id ? String(o.id) : 'n' + Date.now() + Math.random().toString(36).slice(2, 5);
@@ -7252,9 +7068,9 @@ notify = function (o) {
   if (o.go) INBGO[id] = o.go;
   inbSave(); bellSync();
   if (!$('ibx').hidden) ibRender();
-};
-clearN = function () {};
-fxQueue = function () {};
+}
+function clearN() {}
+function fxQueue() {}
 (function () {
   var o = toast; toast = function (m) {
     m = String(m || '').replace(/(^|\s·\s)?\+?\d+ LDs/g, '').replace(/Daily LD limit reached/g, '').replace(/^\s*·\s*|\s*·\s*$/g, '').replace(/\s·\s\s·\s/g, ' · ').trim();
@@ -7325,7 +7141,7 @@ function ibClose() { $('ibx').hidden = true; document.documentElement.classList.
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d.hidden) ibClose(); });
 })();
-updateBadge = function () { bellSync(); };
+function updateBadge() { bellSync(); }
 (function () { var o = render; render = function () { var r = o.apply(this, arguments); try { bellSync(); } catch (e) {} requestAnimationFrame(dockSync); return r; }; })();
 /* locker liquid colour also tints your own tanks */
 (function () {
@@ -7398,7 +7214,7 @@ function v3sinceBlock(es, th, who, w, h, other) {
     '<div class="sub2">' + (lv >= 1 ? 'Full' : 'Full in ' + fmtGap(ms - el)) + (le ? ' · last one ' + le.rate + '/10, ' + fmtMin(le.dur) : '') + '</div></div>';
 }
 setInterval(function () { if (document.hidden) return; var els = document.querySelectorAll('[data-v3since]'); for (var i = 0; i < els.length; i++) { var t = +els[i].getAttribute('data-v3since'); if (t) els[i].innerHTML = v3since(t, true); } }, 1000);
-renderProfile = function () {
+function renderProfile() {
   if (!uid || (!CLOUD && !ACC[uid])) return;
   var c = ctxOf(E), es = earnedSet(), dn = cleanName(P.dname), nm = dn || '@' + P.name;
   var joined = new Date(CLOUD ? CUSER.created_at : ACC[uid].created).toLocaleDateString(undefined, {month: 'short', year: 'numeric'});
@@ -7418,7 +7234,7 @@ renderProfile = function () {
     '</div>';
   $('pf').innerHTML = h;
   setTimeout(awThumbs, 30);
-};
+}
 document.addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('#pfStatsOpen,#pfSetV3') : null; if (!b) return;
   if (b.id === 'pfStatsOpen') tab('stats'); else openSet();
@@ -7494,7 +7310,7 @@ function v3Stats() {
   h += '<button type="button" class="v3card stall" data-st="all"><span><b>All sessions</b><small>' + E.length + ' logged · search, edit, delete</small></span><i>&#8250;</i></button>';
   el.innerHTML = h;
 }
-renderStats = function () { if (!$('statsView').hidden) v3Stats(); };
+function renderStats() { if (!$('statsView').hidden) v3Stats(); }
 $('statsView').addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('[data-st]') : null; if (!b) return;
   var v = b.getAttribute('data-st');
@@ -7603,7 +7419,7 @@ function lkSw(it) {
   var ic = it.kind === 'snd' ? '&#9835;' : it.kind === 'title' ? 'Aa' : it.kind === 'fx' ? '&#10022;' : it.kind === 'pour' ? '&#8675;' : it.kind === 'drip' ? '&#8226;' : '';
   return '<span class="lksw"><span style="background:' + bg + '">' + ic + '</span></span>';
 }
-renderRewards = function () {
+function renderRewards() {
   var el = $('rw'); if (!el || !uid) return;
   el.className = 'v3 v3rw sgrid';
   var nNew = lkSync();
@@ -7616,7 +7432,7 @@ renderRewards = function () {
   h += '<div class="awcase">' + awCase() + '</div>';
   el.innerHTML = h;
   setTimeout(awThumbs, 30);
-};
+}
 function lkHtml() {
   var c = lkCtx(), owned = 0, all = 0, cur = SMAP[eqOf('slime')], sp = SMAP[eqOf('splash')];
   var h = '<div class="v3lk"><div class="lkhd"><button type="button" class="stbk v3card" data-rw="rw" aria-label="Back to rewards" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center">' + v3i('back', 18) + '</button><span class="v3big">LOCKER</span></div>';
@@ -7705,11 +7521,11 @@ function setSync() {
   try { socCardFill(); } catch (e) {}
   wrap.querySelector('.stnm').classList.toggle('on', SETOPEN === 'acct');
 }
-setGroup = function () {
+function setGroup() {
   $('setT').textContent = 'Settings';
   Array.prototype.forEach.call(document.querySelectorAll('#v3set .acb > section'), function (s) { s.hidden = false; });
   setSync();
-};
+}
 (function () { var o = openSet; openSet = function () { SETOPEN = ''; var r = o.apply(this, arguments); setSync(); return r; }; })();
 (function () { var o = renderSettings; renderSettings = function () { var r = o.apply(this, arguments); try { setSync(); } catch (e) {} return r; }; })();
 
@@ -7994,7 +7810,7 @@ function hxCard(n, me) {
 
 
 /* ===================== live crew tank card: bigger tank, bigger name, people and their counts ===================== */
-lnTankCard = function (c) {
+function lnTankCard(c) {
   var s = cxSt(c), lv = Math.min(1, s.tot / c.goal), ins = cxIn(c);
   var rows = ins.map(function (m) { return {m: m, c: m.me ? cxMine(c) : m.c}; }).sort(function (a, b) { return (b.c - a.c) || (a.m.me ? -1 : b.m.me ? 1 : 0); });
   var max = rows.length > 5 ? 4 : 5;
@@ -8004,7 +7820,7 @@ lnTankCard = function (c) {
     '<div class="tci"><b class="tcn">' + esc(c.name) + '</b><div class="tcl">' +
     rows.slice(0, max).map(function (x) { var nm = x.m.me ? 'You' : (x.m.dn || cxName(x.m.n)); return '<div class="tcm' + (x.m.me ? ' me' : '') + '">' + v3av(x.m.me ? (P.name || 'Y') : x.m.n, 28) + '<b>' + esc(nm) + '</b><em>' + cxFmt(x.c, c.unit) + '</em></div>'; }).join('') +
     (rows.length > max ? '<div class="tcmore">+' + (rows.length - max) + ' more</div>' : '') + '</div></div></div></div></div>';
-};
+}
 
 
 /* ===================== v4 landing: full redesign below the tank hero ===================== */

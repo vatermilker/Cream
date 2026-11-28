@@ -30,10 +30,6 @@ function v3grad(p) {
 }
 var V3DROP = 'M80 22 C80 22 38 66 38 99 A42 42 0 0 0 122 99 C122 66 80 22 80 22 Z';
 /* mark 1a: chrome drop-C on card red */
-function v3mark(sz) {
-  var p = 'vm' + (++V3N);
-  return '<svg viewBox="0 0 160 160" width="' + sz + '" height="' + sz + '" aria-hidden="true">' + v3grad(p) + '<rect width="160" height="160" rx="36" fill="url(#' + p + 'g)"/><rect x="1.5" y="1.5" width="157" height="157" rx="35" fill="none" stroke="url(#' + p + 'c)" stroke-width="3" opacity=".85"/><path d="' + V3DROP + '" fill="none" stroke="url(#' + p + 'c)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="71 21 8"/></svg>';
-}
 /* plate Ea: chrome rim, card red inside, metal red drop-C close to the letters */
 function v3plate(cls) {
   var p = 'vp' + (++V3N);
@@ -95,7 +91,7 @@ function dockSync() {
   if (!on || !dk.offsetWidth) { pill.style.opacity = '0'; return; }
   pill.style.opacity = '1'; pill.style.width = on.offsetWidth + 'px'; pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
 }
-tab = function (v) {
+function tab(v) {
   if (GUEST && (v === 'friends' || v === 'rewards')) { openJoin(); return; }
   try { localStorage.setItem('creamer:tab', v === 'stats' || v === 'entries' ? 'profile' : v); } catch (e) {}
   ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'].forEach(function (k) { $(k + 'View').hidden = k !== v; });
@@ -106,7 +102,7 @@ tab = function (v) {
   if (v === 'rewards') { try { renderRewards(); } catch (e) { console.warn(e); } }
   window.scrollTo(0, 0);
   requestAnimationFrame(dockSync);
-};
+}
 $('enBack').addEventListener('click', function (e) { e.stopImmediatePropagation(); tab('stats'); }, true);
 (function () { var o = appShow; appShow = function (on) { var r = o.apply(this, arguments); requestAnimationFrame(dockSync); return r; }; })();
 
@@ -125,7 +121,7 @@ function inbKind(id, title) {
   return 'star';
 }
 function inbClean(s) { return String(s || '').replace(/\s*\+?\d+\s*LDs?\b[^.]*\.?/gi, '').replace(/\bLDs?\b/g, '').replace(/\s{2,}/g, ' ').trim(); }
-notify = function (o) {
+function notify(o) {
   if (!uid || !o || !o.title) return;
   inbLoad();
   var id = o.id ? String(o.id) : 'n' + Date.now() + Math.random().toString(36).slice(2, 5);
@@ -139,9 +135,9 @@ notify = function (o) {
   if (o.go) INBGO[id] = o.go;
   inbSave(); bellSync();
   if (!$('ibx').hidden) ibRender();
-};
-clearN = function () {};
-fxQueue = function () {};
+}
+function clearN() {}
+function fxQueue() {}
 (function () {
   var o = toast; toast = function (m) {
     m = String(m || '').replace(/(^|\s·\s)?\+?\d+ LDs/g, '').replace(/Daily LD limit reached/g, '').replace(/^\s*·\s*|\s*·\s*$/g, '').replace(/\s·\s\s·\s/g, ' · ').trim();
@@ -212,7 +208,7 @@ function ibClose() { $('ibx').hidden = true; document.documentElement.classList.
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d.hidden) ibClose(); });
 })();
-updateBadge = function () { bellSync(); };
+function updateBadge() { bellSync(); }
 (function () { var o = render; render = function () { var r = o.apply(this, arguments); try { bellSync(); } catch (e) {} requestAnimationFrame(dockSync); return r; }; })();
 /* locker liquid colour also tints your own tanks */
 (function () {

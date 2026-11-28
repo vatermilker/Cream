@@ -49,11 +49,11 @@ function setSync() {
   try { socCardFill(); } catch (e) {}
   wrap.querySelector('.stnm').classList.toggle('on', SETOPEN === 'acct');
 }
-setGroup = function () {
+function setGroup() {
   $('setT').textContent = 'Settings';
   Array.prototype.forEach.call(document.querySelectorAll('#v3set .acb > section'), function (s) { s.hidden = false; });
   setSync();
-};
+}
 (function () { var o = openSet; openSet = function () { SETOPEN = ''; var r = o.apply(this, arguments); setSync(); return r; }; })();
 (function () { var o = renderSettings; renderSettings = function () { var r = o.apply(this, arguments); try { setSync(); } catch (e) {} return r; }; })();
 

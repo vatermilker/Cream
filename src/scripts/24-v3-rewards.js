@@ -42,7 +42,7 @@ function lkSw(it) {
   var ic = it.kind === 'snd' ? '&#9835;' : it.kind === 'title' ? 'Aa' : it.kind === 'fx' ? '&#10022;' : it.kind === 'pour' ? '&#8675;' : it.kind === 'drip' ? '&#8226;' : '';
   return '<span class="lksw"><span style="background:' + bg + '">' + ic + '</span></span>';
 }
-renderRewards = function () {
+function renderRewards() {
   var el = $('rw'); if (!el || !uid) return;
   el.className = 'v3 v3rw sgrid';
   var nNew = lkSync();
@@ -55,7 +55,7 @@ renderRewards = function () {
   h += '<div class="awcase">' + awCase() + '</div>';
   el.innerHTML = h;
   setTimeout(awThumbs, 30);
-};
+}
 function lkHtml() {
   var c = lkCtx(), owned = 0, all = 0, cur = SMAP[eqOf('slime')], sp = SMAP[eqOf('splash')];
   var h = '<div class="v3lk"><div class="lkhd"><button type="button" class="stbk v3card" data-rw="rw" aria-label="Back to rewards" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center">' + v3i('back', 18) + '</button><span class="v3big">LOCKER</span></div>';
