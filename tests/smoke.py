@@ -29,6 +29,9 @@ def serve():
 
 async def vendor_route(route):
     u = route.request.url
+    if VENDOR and '/__vendor/' in u:
+        p = os.path.join(VENDOR, u.split('/__vendor/', 1)[1])
+        if os.path.exists(p): return await route.fulfill(path=p, content_type=mimetypes.guess_type(p)[0] or 'application/octet-stream')
     if VENDOR and 'cdn.jsdelivr.net/npm/three@' in u:
         rel = u.split('/npm/three@', 1)[1].split('/', 1)[1].replace('three.module.min.js', 'three.module.js')
         p = os.path.join(VENDOR, 'three', rel)
@@ -36,9 +39,6 @@ async def vendor_route(route):
     if VENDOR and 'fonts.googleapis.com' in u:
         css = ''.join(open(os.path.join(VENDOR, '@fontsource', f)).read().replace('./files/', f'/__vendor/@fontsource/{f.split("/")[0]}/files/') for f in ['bebas-neue/400.css', 'barlow-condensed/500.css', 'barlow-condensed/600.css', 'barlow-condensed/700.css', 'barlow-condensed/800.css'] if os.path.exists(os.path.join(VENDOR, '@fontsource', f)))
         return await route.fulfill(body=css, content_type='text/css')
-    if VENDOR and '/__vendor/' in u:
-        p = os.path.join(VENDOR, u.split('/__vendor/', 1)[1])
-        if os.path.exists(p): return await route.fulfill(path=p, content_type=mimetypes.guess_type(p)[0] or 'application/octet-stream')
     if VENDOR and ('cdn.jsdelivr.net' in u or 'fonts.gstatic' in u):
         return await route.fulfill(body='', content_type='text/javascript')
     await route.continue_()
