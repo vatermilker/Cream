@@ -1,0 +1,31 @@
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: index.html must match the source
+        run: |
+          python3 tools/build.py
+          git diff --exit-code index.html || (echo "index.html is out of date or was edited by hand. Run python3 tools/build.py and commit." && exit 1)
+      - name: Install browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Smoke tests
+        run: python3 tests/smoke.py --no-build
+      - name: Screenshots on failure
+        if: failure()
+        run: SHOTS=1 python3 tests/smoke.py --no-build || true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: screenshots
+          path: tests/shots/

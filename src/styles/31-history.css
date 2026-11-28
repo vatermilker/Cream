@@ -1,0 +1,47 @@
+/* ===================== tank history ===================== */
+#hx{position:fixed;inset:0;z-index:88;background:rgba(0,0,0,.62);display:flex;flex-direction:column;justify-content:flex-end;animation:softIn .2s ease both}
+#hx[hidden]{display:none}
+#hx .hxs{display:flex;flex-direction:column;gap:10px;background:radial-gradient(100% 22% at 50% 0%,rgba(225,29,72,.14),transparent),#0b0b0f;border-radius:26px 26px 0 0;border-top:1px solid rgba(255,255,255,.18);height:calc(100dvh - 30px - env(safe-area-inset-top,0px));overflow:auto;overscroll-behavior:contain;padding:10px 16px calc(24px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+#hx .hxtop2{display:flex;align-items:center;gap:12px;position:sticky;top:-10px;z-index:2;margin:0 -16px;padding:6px 16px 10px;background:rgba(11,11,15,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#hx .hxhd{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+#hx .hxnm{min-width:0}
+#hx .hxnm .v3big{display:block;font-size:30px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hx .hxnm small{font:600 13.5px "Barlow Condensed",sans-serif;color:#b9b9c7}
+.hxsum{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 6px!important;text-align:center}
+.hxsum>div{min-width:0;border-left:1px solid rgba(255,255,255,.06)}
+.hxsum>div:first-child{border-left:0}
+.hxsum .v3big{display:block;font-size:28px;line-height:1}
+.hxsum .hxtop{font-size:20px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;color:#ff6b88}
+.hxsum small{font:700 11px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8d8d9b}
+.hxl2{padding:0!important;overflow:hidden}
+.hxr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid rgba(255,255,255,.05)}
+.hxl2 .hxr:first-child{border-top:0}
+.hxr.nr{opacity:.72}
+.hxtm{flex:none;width:62px}
+.hxtm b{display:block;font:400 24px/1 "Bebas Neue",sans-serif;color:#f4f4f7;letter-spacing:.02em}
+.hxtm small{display:block;margin-top:3px;font:600 12px "Barlow Condensed",sans-serif;color:#7d7d8a;white-space:nowrap}
+.hxmid{flex:1;min-width:0}
+.hxl{display:flex;align-items:baseline;gap:8px}
+.hxl b{font:800 16px "Barlow Condensed",sans-serif;color:#f4f4f7}
+.hxr.nr .hxl b{color:#b9b9c7}
+.hxl span{font:600 14px "Barlow Condensed",sans-serif;color:#8d8d9b}
+.hxtg{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.hxtg i{font:700 12.5px "Barlow Condensed",sans-serif;font-style:normal;color:#ffd1db;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,107,136,.35);background:linear-gradient(180deg,rgba(225,29,72,.22),rgba(225,29,72,.08))}
+.hxrt{flex:none;width:52px;text-align:right}
+.hxrt b{font:400 28px/1 "Bebas Neue",sans-serif;color:#fff}
+.hxrt small{font:700 12px "Barlow Condensed",sans-serif;color:#7d7d8a}
+.hxrt span{display:block;height:4px;border-radius:2px;background:#26262e;margin-top:5px;overflow:hidden}
+.hxrt span i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#9d0f30,#ff2d55)}
+.hxmore{height:48px;border-radius:14px;border:1px solid #34343f;border-top-color:rgba(255,255,255,.2);background:linear-gradient(180deg,#26262e,#131318);color:#f4f4f7;font:700 16px "Barlow Condensed",sans-serif}
+.hxend{margin:4px 0 0;text-align:center;font:600 13px "Barlow Condensed",sans-serif;color:#6b6b78}
+.hxempty{padding:16px;text-align:center;color:#b9b9c7;font:600 15px "Barlow Condensed",sans-serif}
+.hxc{padding:12px 0 4px!important;cursor:pointer}
+.hxc>.v3sec{padding:0 14px 4px}
+.hxc>.v3sec small{color:#ff6b88!important;font-weight:700}
+.hxc .hxday{padding:10px 14px 0;font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7d7d8a;border-top:1px solid rgba(255,255,255,.05)}
+.hxc .hxday+.hxr{border-top:0;padding-top:6px}
+.hxc:active{filter:brightness(1.12)}
+.hxhint{margin:-2px 0 4px;text-align:center;font:600 13px "Barlow Condensed",sans-serif;color:#7d7d8a}
+.flr>.fqtk,.pfsince .v3tk{cursor:pointer}
+.flr>.fqtk:active,.pfsince .v3tk:active{transform:scale(.95)}
+
