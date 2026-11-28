@@ -1654,6 +1654,68 @@ html[data-theme] .nt .ntb{color:var(--t-ink,#f4f4f7)}html[data-theme] .nt .ntb b
 .onbsw span{display:flex;flex-direction:column}.onbsw b{font:700 18px "Barlow Condensed",sans-serif}.onbsw small{font-size:14px;color:#b9b9c7}
 .onbsw i{width:52px;height:30px;border-radius:15px;background:#3a3a46;position:relative;flex:none;transition:background .2s}.onbsw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
 .onbsw[aria-checked="true"] i{background:#e11d48}.onbsw[aria-checked="true"] i::after{left:25px}
+#frCard,#cmpWrap{display:none!important}
+#frE{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.fsto{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 6px;margin:0 -2px;scrollbar-width:none}.fsto::-webkit-scrollbar{display:none}
+#frE .fst{flex:none;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0;width:64px;height:auto;color:var(--t-ink,#f4f4f7);display:flex;flex-direction:column;align-items:center;gap:3px;text-transform:none;letter-spacing:0;font:inherit;cursor:pointer}
+.fstr{padding:3px;border-radius:50%;background:#2c2c37;display:block}.fst.hot .fstr{background:conic-gradient(#e11d48,#ff8aa2,#e11d48)}
+.fstr .av{width:52px;height:52px;font-size:22px;box-shadow:0 0 0 2px var(--t-bg,#08080b)}
+.fst b{font-size:13px;font-weight:700;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fst small{font-size:11.5px;color:var(--t-mute,#b9b9c7);margin-top:-3px}
+.fsec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 -4px}.fsec span{font:800 12px var(--t-fb,"Barlow Condensed");letter-spacing:.16em;text-transform:uppercase;color:var(--t-mute,#b9b9c7)}.fsec small{font-size:14px;color:var(--t-mute,#b9b9c7)}
+.ftk{position:relative;display:inline-block;flex:none;padding:3px;box-sizing:border-box;background:linear-gradient(160deg,#ffffff,#b9bdc5 35%,#3b3e45 52%,#d7dade 70%,#8a8f98);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+.ftk.me{background:linear-gradient(160deg,#ff8aa2,#e11d48 40%,#7a0a22 75%,#ff4d73)}
+.ftk.lock{background:none;border:2px dashed #3a3a46;box-shadow:none}
+.ftki{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:radial-gradient(120% 80% at 30% 20%,#1c1c22,#050507)}
+.ftkl{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#ffffff 0%,#f3eee4 35%,#cfc6b4 100%);transition:height .9s cubic-bezier(.3,1.35,.5,1)}
+.ftkl svg{position:absolute;left:0;width:200%;pointer-events:none}.fwv{top:-9px;height:12px;fill:#fff;animation:fwv 2.6s linear infinite}.fwv2{top:-11px;height:14px;fill:#e9e3d6;opacity:.6;animation:fwv 4.2s linear infinite reverse}
+@keyframes fwv{to{transform:translateX(-50%)}}
+.fbub{position:absolute;left:30%;bottom:6px;width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(160,150,135,.8);opacity:0;animation:fbub 3.2s ease-in infinite}.fbub.b2{left:62%;bottom:16px;width:4px;height:4px;animation-delay:1.3s}.fbub.b3{left:46%;width:8px;height:8px;animation-delay:2.1s}
+@keyframes fbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-60px);opacity:0}}
+.ftkg{position:absolute;left:12%;top:8%;width:9%;height:60%;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none}
+html.nofx .fwv,html.nofx .fwv2,html.nofx .fbub{animation:none}
+.fduel{position:relative;border-radius:24px;overflow:hidden;border:1px solid #2c2c37;border-top-color:rgba(255,255,255,.18);background:radial-gradient(90% 70% at 50% 0%,#3a0a18 0%,#120609 55%,#08080b 100%);padding:14px 14px 14px;color:#f4f4f7}
+.fdtop{display:flex;justify-content:space-between;align-items:center}.fdlive{display:flex;align-items:center;gap:7px;font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ff6b88}
+.fdlive i{width:8px;height:8px;border-radius:50%;background:#e11d48;box-shadow:0 0 10px #e11d48;animation:fdpl 1.4s ease-in-out infinite}@keyframes fdpl{50%{opacity:.25}}
+.fdst{font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9b9c7}
+.fdend{text-align:center;margin-top:8px}.fdend span{display:block;font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b9b9c7}.fdend b{font:400 32px/1 "Bebas Neue",sans-serif;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.fdrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:6px;margin-top:8px}
+.fdside{display:flex;flex-direction:column;align-items:center;gap:8px}.fdside>b{font-size:17px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fdmid{display:flex;flex-direction:column;align-items:center;padding-bottom:44px}.fdsc{font:400 clamp(44px,14vw,60px)/1 "Bebas Neue",sans-serif;white-space:nowrap}.fdsc i{font-style:normal;color:#6b6b78;margin:0 5px}
+.fdvs{width:38px;height:38px;border-radius:50%;margin-top:4px;background:linear-gradient(145deg,#fff,#8a8f98 45%,#2b2d33 55%,#d9dce2);display:flex;align-items:center;justify-content:center;font:400 17px "Bebas Neue",sans-serif;color:#0b0b0e}
+.fdlead{margin:10px 0 0;text-align:center;font-size:16px;font-weight:700}
+.fdslim{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:var(--t-card,#121217);border:1px solid var(--t-edge,#2c2c37);border-top-color:rgba(255,255,255,.16);color:var(--t-ink,#f4f4f7)}
+.fdslim.fdin{border-color:#e11d48;background:#1a0b11}
+.fdt2{display:flex;gap:4px;align-items:flex-end}
+.fdtx{flex:1;min-width:0;display:flex;flex-direction:column}.fdtx b{font-size:16px}.fdtx b small{font-weight:500;color:var(--t-mute,#b9b9c7);font-size:14px}.fdtx>small{font-size:13.5px;color:var(--t-mute,#b9b9c7)}
+.fdsc2{font:400 28px "Bebas Neue",sans-serif}
+.fdbt{display:flex;gap:6px}#frE .fdbt button{height:40px;width:auto;padding:0 14px;margin:0;font-size:15px}
+#frE .fslot{width:100%;height:52px;margin:0;border-radius:16px;border:1px dashed #3a3a46!important;background:transparent!important;box-shadow:none!important;color:var(--t-ink,#d6d6e0);font:700 16px "Barlow Condensed",sans-serif;text-transform:none;letter-spacing:0;display:flex;align-items:center;justify-content:center;gap:8px}
+#frE .fslot small{font-weight:500;color:var(--t-mute,#b9b9c7);font-size:14px}
+.fbars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#frE .fbar{display:flex;align-items:center;gap:6px;width:100%;margin:0;height:auto;min-height:60px;padding:10px 12px;border-radius:16px;background:var(--t-card,#121217)!important;border:1px solid var(--t-edge,#2c2c37)!important;box-shadow:none!important;color:var(--t-ink,#f4f4f7);text-align:left;text-transform:none;letter-spacing:0;font:inherit}
+.fbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.fbt b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fbt small{font-size:13px;color:var(--t-mute,#b9b9c7)}
+.fbtank{display:block;height:10px;border-radius:5px;padding:2px;background:linear-gradient(90deg,#fff,#8a8f98);margin-bottom:4px}.fbtank i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#cfc6b4,#fff)}
+.fgo{font-style:normal;font-size:22px;color:var(--t-mute,#b9b9c7)}
+.fseg{display:flex;gap:6px;flex-wrap:wrap}
+#frE .fseg button{height:38px;width:auto;margin:0;padding:0 14px;border-radius:999px;border:1px solid var(--t-edge,#2c2c37)!important;background:var(--t-card,#121217)!important;box-shadow:none!important;color:var(--t-ink,#f4f4f7);font:700 14.5px "Barlow Condensed",sans-serif;text-transform:none;letter-spacing:0}
+#frE .fseg button[aria-pressed="true"]{border-color:#e11d48!important;background:#2a0f17!important;color:#fff}
+.flb{display:flex;flex-direction:column;gap:8px}
+.flr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:var(--t-card,#121217);border:1px solid var(--t-edge,#2c2c37);border-top-color:rgba(255,255,255,.16);color:var(--t-ink,#f4f4f7);cursor:pointer}
+.flr.me{border-color:#e11d48;background:#1a0b11;cursor:default}.flr:focus-visible{outline:2px solid #e11d48;outline-offset:2px}
+.flk{width:18px;text-align:center;font:400 22px "Bebas Neue",sans-serif;color:#6b6b78}.flr:first-child .flk{color:#ff6b88}
+.flt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}.flt b{font-size:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.flt b small{font-weight:500;font-size:13.5px;color:var(--t-mute,#b9b9c7)}.flt>small{font-size:13.5px;color:var(--t-mute,#b9b9c7)}
+.ftag{display:inline-block;margin-top:4px;font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#e11d48;color:#fff}.ftag.w{background:#f4f1ea;color:#0b0b0e}
+#frE .fnb{flex:none;height:40px;width:auto;margin:0;padding:0 14px;border-radius:999px;border:1px solid #3a3a46!important;background:#16161c!important;box-shadow:none!important;color:#f4f4f7;font:700 14px "Barlow Condensed",sans-serif;text-transform:none;letter-spacing:0}
+html[data-theme="shop"] .fduel{background:radial-gradient(90% 70% at 50% 0%,#3a0a18 0%,#120609 55%,#08080b 100%)}
+#edOv{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.6);display:flex;flex-direction:column;justify-content:flex-end;animation:softIn .25s ease both}#edOv[hidden]{display:none}
+#edOv input{width:100%;box-sizing:border-box;height:48px;border-radius:12px;border:1px solid #2c2c37;background:#1b1b23;color:#f4f4f7;padding:0 14px;font:600 17px "Barlow Condensed",sans-serif;margin:0;color-scheme:dark}
+#edOv .pehd button{height:44px;width:auto;margin:0;box-shadow:none;text-transform:none;letter-spacing:0;font:700 17px "Barlow Condensed",sans-serif}
+#edX{background:none!important;border:0!important;color:#b9b9c7!important;padding:0 4px!important}#edSave{padding:0 20px!important;border-radius:999px!important;border:0!important;background:#e11d48!important;color:#fff!important}
+#edRate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#edOv #edRate button{height:46px;border-radius:12px;border:1px solid #2c2c37;background:#14141a;color:#f4f4f7;font:400 22px "Bebas Neue",sans-serif;width:auto;margin:0;box-shadow:none;padding:0}
+#edOv #edRate button.on{background:#e11d48;border-color:#e11d48;color:#fff}
+#edOv #edDel{width:100%;height:48px;margin:6px 0 0;border-radius:12px;border:1px solid #5a1a2a!important;background:transparent!important;color:#ff8aa2;font:700 16px "Barlow Condensed",sans-serif;box-shadow:none;text-transform:none;letter-spacing:0}
+button.x.ed{margin-right:6px}
 #holo{position:fixed;inset:0;z-index:98;background:rgba(4,4,6,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;perspective:900px;padding:20px}
 #holo[hidden]{display:none}
 .hcard{--hx:50%;--hy:50%;--rx:0deg;--ry:0deg;position:relative;width:min(280px,78vw);aspect-ratio:5/7;border-radius:22px;background:linear-gradient(160deg,#1c1c24,#0d0d12);border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 60px rgba(255,255,255,.12);overflow:hidden;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;animation:hflip 1s cubic-bezier(.2,1.2,.3,1)}
@@ -2028,6 +2090,16 @@ html.nofx .livedot{animation:none}
 <div class="pef"><span class="pel"><span>Pinned awards</span><span>Pick 3</span></span><div id="pePick"></div></div>
 <div class="pef"><span class="pel">How friends see you</span><div id="pePrev"></div></div>
 </div></div>
+<div id="edOv" hidden role="dialog" aria-modal="true" aria-labelledby="edT"><div class="pesh">
+<div class="pegrab"></div>
+<div class="pehd"><button type="button" id="edX">Cancel</button><b id="edT">Edit session</b><button type="button" id="edSave">Save</button></div>
+<div class="pef"><label for="edStart">Started</label><input type="datetime-local" id="edStart"></div>
+<div class="pef"><label for="edDur">Length in minutes</label><input type="number" id="edDur" min="1" max="600" inputmode="numeric"></div>
+<div class="pef"><span class="pel">Rating</span><div id="edRate" role="group" aria-label="Rating from 1 to 10"></div></div>
+<div class="pef"><span class="pel">Released?</span><div class="seg" id="edRel"><button type="button" data-v="1" aria-pressed="true">Yes</button><button type="button" data-v="0" aria-pressed="false">No</button></div></div>
+<p class="pef" id="edMsg" role="alert" style="color:#ff8aa2;margin-top:10px;min-height:1em"></p>
+<button type="button" id="edDel">Delete this session</button>
+</div></div>
 <div id="awOv" hidden role="dialog" aria-modal="true" aria-label="Award"><div class="awin">
 <div class="awtop"><button type="button" id="awX" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="awNew" hidden>New award</span><span class="awsp"></span></div>
 <div id="awStage"></div>
@@ -2137,6 +2209,7 @@ html.nofx .livedot{animation:none}
 <form id="addForm" class="fadd" hidden><label for="fq" style="margin-top:0">Friend's username</label><div style="display:flex;gap:10px"><input type="text" id="fq" maxlength="21" placeholder="username" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex:1;width:auto;min-width:0"><button type="submit" class="go">Add</button></div></form>
 <p class="note" id="fMsg" role="status"></p>
 <section class="card b" id="rqCard" hidden></section>
+<div id="frE"></div>
 <div id="feedWrap" hidden><div class="fey"><span>Activity</span><button type="button" id="feedAll">See all</button></div><div id="feedTop" class="feedl"></div></div>
 <div id="frCard">
 <div class="fdrops" id="fDrops" hidden></div><p id="fDropN" hidden></p><p id="frSort" hidden></p>
@@ -2144,7 +2217,7 @@ html.nofx .livedot{animation:none}
 </div>
 <div id="cmpWrap"><div class="eyebrow">Compete</div>
 <div class="cmpt">
-<button type="button" class="ctile" data-cmp="duCard"><span class="ck">Duel</span><b id="ctDu">Duel a friend</b><span id="ctDuS">1 vs 1 for 3 or 7 days</span></button>
+<button type="button" class="ctile" data-cmp="duCard"><span class="ck">Duel</span><b id="ctDu">Duel a friend</b><span id="ctDuS">1 vs 1, from 5 minutes to 30 days</span></button>
 <button type="button" class="ctile" data-cmp="crewCard"><span class="ck">Crew tank</span><b id="ctCr">Start a crew</b><span id="ctCrS">Fill one tank together each week</span><i class="ctbar" id="ctCrB" hidden><u></u></i></button>
 <button type="button" class="ctile ctw" data-cmp="lgCard"><span class="ck">Weekly league</span><b id="ctLg">League</b><span id="ctLgS"></span></button>
 </div></div>
@@ -2423,7 +2496,7 @@ html.nofx .livedot{animation:none}
 <label for="duS">What counts</label>
 <select id="duS"><option value="n">Most sessions</option><option value="l">Most loads (released)</option><option value="m">Most total minutes</option><option value="a">Highest average rating (3+ sessions)</option><option value="d">Most active days</option></select>
 <label for="duD">Length</label>
-<select id="duD"><option value="3">3 days</option><option value="7">7 days</option></select>
+<select id="duD"><option value="60">1 hour</option><option value="1440">1 day</option><option value="4320" selected>3 days</option><option value="10080">7 days</option><option value="custom">Custom</option></select><div id="duDC" hidden style="display:none;gap:8px;margin-top:8px"><input type="number" id="duN" min="1" max="999" inputmode="numeric" aria-label="Duel length" placeholder="45" style="flex:1"><select id="duU" aria-label="Unit" style="width:auto"><option value="1">minutes</option><option value="60">hours</option><option value="1440">days</option></select></div>
 <div hidden><label for="duK">Stake</label><select id="duK"><option value="0">No stake</option></select></div>
 <div class="row"><button type="button" class="go" id="duGo">Start duel</button></div>
 <p class="note" id="duMsg" role="status" style="min-height:1.4em"></p>
@@ -2656,7 +2729,7 @@ function spanTxt(x, yr) {
 function entryRow(x, yr) {
   var d = new Date(x.t).toLocaleDateString(undefined, yr ? {day: 'numeric', month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short'});
   var tg = x.tags && x.tags.length ? '<small class="tg">' + x.tags.map(esc).join(', ') + '</small>' : '';
-  return '<li><span>' + spanTxt(x, yr) + '<small>' + fmtMin(x.dur) + ' · ' + (x.rel ? 'load' : 'not released') + '</small>' + tg + '</span><span class="rt" style="font-size:24px;font-weight:800">' + x.rate + '<i style="font-style:normal;font-size:13px;font-weight:600;opacity:.6">/10</i></span><button class="x" type="button" data-id="' + x.id + '" aria-label="Delete session">' + (delArm === String(x.id) ? 'sure?' : 'delete') + '</button></li>';
+  return '<li><span>' + spanTxt(x, yr) + '<small>' + fmtMin(x.dur) + ' · ' + (x.rel ? 'load' : 'not released') + '</small>' + tg + '</span><span class="rt" style="font-size:24px;font-weight:800">' + x.rate + '<i style="font-style:normal;font-size:13px;font-weight:600;opacity:.6">/10</i></span><button class="x ed" type="button" data-edit="' + x.id + '" aria-label="Edit session">edit</button><button class="x" type="button" data-id="' + x.id + '" aria-label="Delete session">' + (delArm === String(x.id) ? 'sure?' : 'delete') + '</button></li>';
 }
 function delClick(e) {
   var id = e.target.getAttribute && e.target.getAttribute('data-id'); if (!id) return;
@@ -3037,8 +3110,8 @@ function checkNotifs() {
     (G.du || []).forEach(function (d) {
       var sv = d.done ? 'done' : d.pend === 'in' ? 'pin' : d.pend === 'out' ? 'pout' : 'act', prev = n.du[d.cid];
       dn[d.cid] = sv + '|' + d.f;
-      if (prev === undefined) { if (sv === 'pin') notify({id: 'du:' + d.cid, title: fn(d.f) + ' challenged you to a duel', text: DS[d.st][0] + ', ' + d.days + ' days' + (false ? ', ' + d.k + ' LDs at stake.' : '.'), go: function () { goTab('friends'); }}); }
-      else if (prev.split('|')[0] === 'pout' && sv === 'act') notify({id: 'da:' + d.cid, title: fn(d.f) + ' accepted your duel', text: 'It runs for ' + d.days + ' days.', go: function () { goTab('friends'); }});
+      if (prev === undefined) { if (sv === 'pin') notify({id: 'du:' + d.cid, title: fn(d.f) + ' challenged you to a duel', text: DS[d.st][0] + ', ' + durTxt(d) + (false ? ', ' + d.k + ' LDs at stake.' : '.'), go: function () { goTab('friends'); }}); }
+      else if (prev.split('|')[0] === 'pout' && sv === 'act') notify({id: 'da:' + d.cid, title: fn(d.f) + ' accepted your duel', text: 'It runs for ' + durTxt(d) + '.', go: function () { goTab('friends'); }});
     });
     Object.keys(n.du).forEach(function (k) { if (!dn[k] && n.du[k].split('|')[0] === 'pout' && !MINEC[k]) notify({id: 'dx:' + k, title: fn(n.du[k].split('|')[1]) + ' declined your duel', text: 'Your stake is back.', go: function () { goTab('friends'); }}); });
     n.du = dn;
@@ -3139,7 +3212,7 @@ function buildDuels(rows) {
     seen[r.id] = 1;
     var a = r.starts_at ? Date.parse(r.starts_at) : 0, b = r.ends_at ? Date.parse(r.ends_at) : 0, ds = (G.dset || {})[r.id];
     if (r.status === 'declined' || r.status === 'cancelled') return;
-    var base = {id: 'c' + r.id, cid: r.id, f: r.other, st: r.stat, days: r.days, a: a, b: b, k: r.stake};
+    var base = {id: 'c' + r.id, cid: r.id, f: r.other, st: r.stat, days: r.days, mins: r.minutes || (r.days ? r.days * 1440 : 0), a: a, b: b, k: r.stake};
     if (r.status === 'pending') out.push(Object.assign(base, {done: false, pend: r.mine ? 'out' : 'in'}));
     else if (ds) out.push(Object.assign(base, {done: true, res: ds.res, my: ds.my, th: ds.th}));
     else out.push(Object.assign(base, {done: false}));
@@ -4185,8 +4258,8 @@ function renderDuels() {
   var du = G.du || [], act = du.filter(function (d) { return !d.done; }), now = Date.now();
   $('duList').innerHTML = act.length ? act.map(function (d) {
     var who = esc(fn(d.f)), stake = '';
-    if (d.pend === 'out') return '<div class="ch"><div class="top"><b>You vs ' + who + '</b><span class="empty">' + stake + '</span></div><p class="sub" style="margin:0">' + DS[d.st][0] + ', ' + d.days + ' days. Waiting for them to accept.</p><div class="row" style="margin-top:8px"><button type="button" class="x" data-dc="' + d.cid + '">Cancel</button></div></div>';
-    if (d.pend === 'in') return '<div class="ch"><div class="top"><b>' + who + ' challenges you</b><span class="empty">' + stake + '</span></div><p class="sub" style="margin:0">' + DS[d.st][0] + ', ' + d.days + ' days.</p><div class="row" style="margin-top:8px"><button type="button" class="go x" data-da="' + d.cid + '">Accept</button><button type="button" class="x" data-dd="' + d.cid + '">Decline</button></div></div>';
+    if (d.pend === 'out') return '<div class="ch"><div class="top"><b>You vs ' + who + '</b><span class="empty">' + stake + '</span></div><p class="sub" style="margin:0">' + DS[d.st][0] + ', ' + durTxt(d) + '. Waiting for them to accept.</p><div class="row" style="margin-top:8px"><button type="button" class="x" data-dc="' + d.cid + '">Cancel</button></div></div>';
+    if (d.pend === 'in') return '<div class="ch"><div class="top"><b>' + who + ' challenges you</b><span class="empty">' + stake + '</span></div><p class="sub" style="margin:0">' + DS[d.st][0] + ', ' + durTxt(d) + '.</p><div class="row" style="margin-top:8px"><button type="button" class="go x" data-da="' + d.cid + '">Accept</button><button type="button" class="x" data-dd="' + d.cid + '">Decline</button></div></div>';
     var u = api.find(d.f), me = dval(d.st, E, d.a, d.b), th = u && !u.priv ? dval(d.st, u.entries, d.a, d.b) : 0;
     return '<div class="ch"><div class="top"><b>You vs ' + who + '</b><span class="empty">' + stake + '</span></div><div class="kv"><span>' + DS[d.st][0] + '</span><b>' + dfmt(d.st, me) + ' to ' + dfmt(d.st, th) + '</b></div><p class="sub" style="margin:0">Ends in ' + fmtGap(d.b - now) + '.</p></div>';
   }).join('') : '<p class="sub" style="margin:0">No active duels.</p>';
@@ -4203,19 +4276,23 @@ $('duList').addEventListener('click', function (e) {
   else if (dc) { MINEC[dc] = 1; sb.rpc('cancel_duel', {duel_id: +dc}).then(done); }
 });
 $('duGo').addEventListener('click', function () {
-  var f = $('duF').value, st = $('duS').value, days = +$('duD').value, k = +$('duK').value, m = $('duMsg'), du = G.du || [];
+  var f = $('duF').value, st = $('duS').value, mins = duMins(), k = +$('duK').value, m = $('duMsg'), du = G.du || [];
+  if (!mins) { m.textContent = 'Pick a length from 5 minutes to 30 days.'; return; }
   if (!f) { m.textContent = 'Pick a friend with public stats first.'; return; }
   if (du.filter(function (d) { return !d.done; }).length >= 3) { m.textContent = 'You can run 3 duels at a time.'; return; }
   if (du.some(function (d) { return !d.done && d.f === f; })) { m.textContent = 'You already have a duel with @' + f + '.'; return; }
   if (CLOUD) {
-    sb.rpc('create_duel', {opp_name: f, p_stat: st, p_days: days, p_stake: k}).then(function (r) {
+    sb.rpc('create_duel_t', {opp_name: f, p_stat: st, p_minutes: mins, p_stake: k}).then(function (r) {
+      if (r.error && (mins === 4320 || mins === 10080)) return sb.rpc('create_duel', {opp_name: f, p_stat: st, p_days: mins / 1440, p_stake: k});
+      if (r.error) { r.error = {message: 'custom'}; } return r;
+    }).then(function (r) {
       var t = {ok: 'Challenge sent. They need to accept.', not_friend: 'You are not friends with @' + f + '.', not_public: 'Both of you need "My friends" stats (Settings, Privacy).', exists: 'You already have a duel with @' + f + '.', limit: 'You can run 3 duels at a time.', auth: 'Log in again.'};
-      m.textContent = r.error ? 'Something went wrong. Try again.' : (t[r.data] || 'Done.');
+      m.textContent = r.error ? (r.error.message === 'custom' ? 'That length needs the latest database update (duels_v2.sql). 3 or 7 days work now.' : 'Something went wrong. Try again.') : (t[r.data] || 'Done.');
       return refreshSocial().then(render);
     });
     return;
   }
-  var now = Date.now(); G.du = du.concat([{id: now, f: f, st: st, a: now, b: now + days * 86400000, k: k, done: false}]);
+  var now = Date.now(); G.du = du.concat([{id: now, f: f, st: st, a: now, b: now + mins * 60000, mins: mins, k: k, done: false}]);
   saveG(); m.textContent = 'Duel started.'; render();
 });
 
@@ -5392,7 +5469,7 @@ function renderCompete() {
   if (inc) { t = esc(fn(inc.f)) + ' challenges you'; st = 'Tap to accept or decline'; }
   else if (run) { var u = api.find(run.f), me = dval(run.st, E, run.a, run.b), th = u && !u.priv ? dval(run.st, u.entries, run.a, run.b) : 0; t = 'vs ' + esc(fn(run.f)); st = (me > th ? 'You lead ' : me < th ? 'Behind ' : 'Tied ') + dfmt(run.st, me) + ' to ' + dfmt(run.st, th) + ' · ' + fmtGap(run.b - now) + ' left'; }
   else if (act.length) { t = 'Waiting for ' + esc(fn(act[0].f)); st = 'They have not accepted yet'; }
-  else { t = 'Duel a friend'; st = '1 vs 1 for 3 or 7 days'; }
+  else { t = 'Duel a friend'; st = '1 vs 1, from 5 minutes to 30 days'; }
   $('ctDu').innerHTML = t; $('ctDuS').textContent = st;
   var cb = $('ctCrB');
   if (CREW && CREW.ok && CREW.members) { var tot = crewTotal(), pc = Math.min(100, Math.round(tot / CREW.goal * 100)); $('ctCr').textContent = CREW.name; $('ctCrS').textContent = tot >= CREW.goal ? 'Full! Badge progress for all' : tot + ' of ' + CREW.goal + ' this week'; cb.hidden = false; cb.firstChild.style.width = pc + '%'; }
@@ -5927,6 +6004,168 @@ setTimeout(function () { try { lwApply(); } catch (e) {} }, 0);
     if (w !== lwForms()[0]) { S.lw = w; saveS(); setTimeout(function () { flushProf().then(function () { location.reload(); }); }, 400); }
   }, true);
 })();
+
+/* ---------- Friends tab (E): circles, live duels, crew, leaderboard ---------- */
+var FRSEG = 'w', FRE_K = '';
+function durTxt(d) {
+  var m = d.mins || (d.days ? d.days * 1440 : d.b && d.a ? Math.round((d.b - d.a) / 60000) : 0);
+  if (!m) return '';
+  if (m % 1440 === 0) return m / 1440 + (m === 1440 ? ' day' : ' days');
+  if (m % 60 === 0) return m / 60 + (m === 60 ? ' hour' : ' hours');
+  if (m > 120) return Math.floor(m / 60) + 'h ' + (m % 60) + 'm';
+  return m + ' min';
+}
+function cdTxt(ms) {
+  var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return (d ? d + 'D ' : '') + p(h) + ':' + p(m) + ':' + p(x);
+}
+function agoS(t) { var m = Math.max(0, Math.floor((Date.now() - t) / 60000)); return m < 60 ? m + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : Math.floor(m / 1440) + 'd'; }
+function frTank(lv, me, w, h) {
+  lv = Math.max(0, Math.min(1, lv || 0)); var r = Math.round(w * .32);
+  return '<span class="ftk' + (me ? ' me' : '') + '" style="width:' + w + 'px;height:' + h + 'px;border-radius:' + r + 'px" role="img" aria-label="Tank ' + Math.round(lv * 100) + '% full"><span class="ftki" style="border-radius:' + Math.max(2, r - 3) + 'px">' +
+    (lv > 0 ? '<span class="ftkl" style="height:' + (lv * 100).toFixed(1) + '%"><svg class="fwv2" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 Q25 2 50 9 T100 9 T150 9 T200 9 T250 9 T300 9 T350 9 T400 9 V16 H0Z"/></svg><svg class="fwv" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q25 0 50 8 T100 8 T150 8 T200 8 T250 8 T300 8 T350 8 T400 8 V14 H0Z"/></svg>' + (h > 60 ? '<i class="fbub"></i><i class="fbub b2"></i><i class="fbub b3"></i>' : '') + '</span>' : '') +
+    '<span class="ftkg"></span></span></span>';
+}
+function frName(n) { return nickOf(n) || dispOf(n) || n; }
+function frStories(list) {
+  if (!list.length) return '';
+  return '<div class="fsto" role="list">' + list.map(function (f) {
+    var u = f.u, ok = u && !u.priv, l = ok ? lastOf((u.entries || []).filter(function (x) { return x.rel; })) : null, hot = l && Date.now() - l.t < 3 * 3600000;
+    return '<button type="button" role="listitem" class="fst' + (hot ? ' hot' : '') + '" data-open="' + esc(f.n) + '"><span class="fstr">' + avatar(f.n) + '</span><b>' + esc(frName(f.n)) + '</b><small>' + (l ? agoS(l.t) : u && u.priv ? 'private' : '—') + '</small></button>';
+  }).join('') + '</div>';
+}
+function frDuelVals(d) {
+  var u = api.find(d.f), me = dval(d.st, E, d.a, d.b), th = u && !u.priv ? dval(d.st, u.entries, d.a, d.b) : 0, mx = Math.max(me, th) || 1;
+  var lead = me > th ? 'You lead by ' + dfmt(d.st, d.st === 'a' ? me - th : me - th) : me < th ? frName(d.f) + ' leads by ' + dfmt(d.st, th - me) : 'All square';
+  return {me: me, th: th, lm: .14 + .74 * me / mx, lt: .14 + .74 * th / mx, lead: lead};
+}
+function frDuelBig(d) {
+  var v = frDuelVals(d), nm = esc(frName(d.f));
+  return '<div class="fduel"><div class="fdtop"><span class="fdlive"><i></i>Live duel</span><span class="fdst">' + esc(DS[d.st][0]) + '</span></div>' +
+    '<div class="fdend"><span>Ends in</span><b data-end="' + d.b + '">' + cdTxt(d.b - Date.now()) + '</b></div>' +
+    '<div class="fdrow"><div class="fdside">' + frTank(v.lm, true, 92, 142) + '<b>You</b></div>' +
+    '<div class="fdmid"><div class="fdsc">' + dfmt(d.st, v.me) + '<i>:</i>' + dfmt(d.st, v.th) + '</div><span class="fdvs">VS</span></div>' +
+    '<div class="fdside">' + frTank(v.lt, false, 92, 142) + '<b>' + nm + '</b></div></div><p class="fdlead">' + esc(v.lead) + '</p></div>';
+}
+function frDuelSlim(d) {
+  var v = frDuelVals(d);
+  return '<div class="fdslim"><span class="fdt2">' + frTank(v.lm, true, 24, 40) + frTank(v.lt, false, 24, 40) + '</span><span class="fdtx"><b>You vs ' + esc(frName(d.f)) + ' <small>· ' + esc(DS[d.st][0]) + '</small></b><small>' + esc(v.lead) + ' · <span data-end="' + d.b + '">' + cdTxt(d.b - Date.now()) + '</span></small></span><b class="fdsc2">' + dfmt(d.st, v.me) + ':' + dfmt(d.st, v.th) + '</b></div>';
+}
+function frDuelPend(d) {
+  var nm = esc(frName(d.f)), what = esc(DS[d.st][0]) + ' · ' + esc(durTxt(d));
+  if (d.pend === 'in') return '<div class="fdslim fdin"><span class="fdtx"><b>' + nm + ' challenges you</b><small>' + what + '</small></span><span class="fdbt"><button type="button" class="go" data-da="' + d.cid + '">Accept</button><button type="button" data-dd="' + d.cid + '">Decline</button></span></div>';
+  return '<div class="fdslim"><span class="fdtx"><b>Waiting for ' + nm + '</b><small>' + what + ' · they need to accept</small></span><span class="fdbt"><button type="button" data-dc="' + d.cid + '">Cancel</button></span></div>';
+}
+function frLB(list) {
+  var now = Date.now(), wd0 = new Date(now); wd0.setHours(0, 0, 0, 0); wd0.setDate(wd0.getDate() - (wd0.getDay() + 6) % 7); var ws = wd0.getTime(), rows = [];
+  var add = function (n, es, me, priv) {
+    var rel = (es || []).filter(function (x) { return x.rel; }), l = lastOf(rel);
+    rows.push({n: n, me: me, priv: priv, l: l, wk: rel.filter(function (x) { return x.t >= ws; }).length, all: rel.length, lv: priv ? 0 : tankOf(es)});
+  };
+  add(P.name || 'you', E, true, false);
+  list.forEach(function (f) { var u = f.u; if (!u) return; add(f.n, u.entries, false, !!u.priv); });
+  var key = FRSEG === 'w' ? 'wk' : FRSEG === 'a' ? 'all' : 'lv';
+  rows.sort(function (a, b) { return (a.priv - b.priv) || (b[key] - a[key]) || ((b.l ? b.l.t : 0) - (a.l ? a.l.t : 0)); });
+  var inDuel = {}; (G.du || []).forEach(function (d) { if (!d.done && !d.pend) inDuel[d.f] = 1; });
+  var w = lwForms(), seg = '<div class="fseg" role="group" aria-label="Sort friends">' + [['w', 'This week'], ['a', 'All time'], ['t', 'Full tanks']].map(function (s) { return '<button type="button" data-seg="' + s[0] + '" aria-pressed="' + (FRSEG === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>';
+  var rk = 0;
+  return seg + '<div class="flb">' + rows.map(function (r) {
+    if (!r.priv) rk++;
+    var sub = r.priv ? 'Keeps stats private' : (r.l ? 'Last one ' + sinceLabel(r.l.t, false).split(' ').slice(0, 2).join(' ') + ' ago' : 'No ' + w[1] + ' yet') + ' · ' + (FRSEG === 'a' ? r.all + ' total' : r.wk + ' this week');
+    var nm = r.me ? 'You' : esc(frName(r.n)), un = r.me ? (P.dname ? esc(cleanName(P.dname)) : '') : ((nickOf(r.n) || dispOf(r.n)) ? '@' + esc(r.n) : '');
+    var tk = r.priv ? '<span class="ftk lock" style="width:40px;height:64px;border-radius:13px" aria-label="Private"></span>' : frTank(r.lv, r.me, 40, 64);
+    var tag = !r.me && inDuel[r.n] ? '<span class="ftag">In a duel</span>' : r.lv >= 1 && !r.priv ? '<span class="ftag w">Full tank</span>' : '';
+    var nb = !r.me && !r.priv && canNudge(r.n) ? '<button type="button" class="fnb" data-nudge="' + esc(r.n) + '">Nudge</button>' : '';
+    return '<div class="flr' + (r.me ? ' me' : '') + '"' + (r.me ? '' : ' data-open="' + esc(r.n) + '" role="button" tabindex="0"') + '><span class="flk">' + (r.priv ? '' : rk) + '</span>' + tk + '<span class="flt"><b>' + nm + (un ? ' <small>' + un + '</small>' : '') + '</b><small>' + esc(sub) + '</small>' + tag + '</span>' + nb + '</div>';
+  }).join('') + '</div>';
+}
+function frE() {
+  var box = $('frE'); if (!box || !uid || !G) return;
+  var list = friendSort(), du = (G.du || []).filter(function (d) { return !d.done; }), act = du.filter(function (d) { return !d.pend; }), pend = du.filter(function (d) { return d.pend; });
+  var key = [FRSEG, F.join(','), JSON.stringify(du.map(function (d) { var v = d.pend ? 0 : frDuelVals(d); return [d.cid || d.id, d.pend, v.me, v.th]; })), list.map(function (f) { var u = f.u; return f.n + (u && !u.priv ? (u.entries || []).length + ':' + Math.floor(tankOf(u.entries) * 30) : 'p'); }).join(','), E.length, Math.floor(tankOf(E) * 30), $('ctCr').textContent, $('ctCrS').textContent, $('ctLg').textContent, P.dname || ''].join('|');
+  if (key === FRE_K) return; FRE_K = key;
+  if (!list.length) { box.innerHTML = ''; return; }
+  var h = frStories(list);
+  h += '<div class="fsec"><span>Live duels</span><small>' + du.length + ' of 3</small></div>';
+  act.forEach(function (d, i) { h += i === 0 ? frDuelBig(d) : frDuelSlim(d); });
+  pend.forEach(function (d) { h += frDuelPend(d); });
+  for (var s = du.length; s < 3; s++) h += '<button type="button" class="fslot" data-cmp="duCard">+ Start a duel<small>' + (3 - du.length) + (3 - du.length === 1 ? ' slot' : ' slots') + ' left</small></button>';
+  var cb = $('ctCrB'), pc = cb && !cb.hidden && cb.firstChild ? cb.firstChild.style.width : '';
+  h += '<div class="fbars"><button type="button" class="fbar" data-cmp="crewCard"><span class="fbt">' + (pc ? '<span class="fbtank"><i style="width:' + esc(pc) + '"></i></span>' : '') + '<b>' + esc($('ctCr').textContent) + '</b><small>' + esc($('ctCrS').textContent) + '</small></span><i class="fgo" aria-hidden="true">&#8250;</i></button>' +
+    '<button type="button" class="fbar" data-cmp="lgCard"><span class="fbt"><b>' + esc($('ctLg').textContent || 'Weekly league') + '</b><small>' + esc($('ctLgS').textContent) + '</small></span><i class="fgo" aria-hidden="true">&#8250;</i></button></div>';
+  h += '<div class="fsec"><span>Leaderboard</span><small>Tap a friend to open</small></div>' + frLB(list);
+  box.innerHTML = h;
+}
+(function () {
+  var rf = renderFriendLists; renderFriendLists = function () { var r = rf.apply(this, arguments); try { frE(); } catch (e) { console.warn(e); } return r; };
+  var rc = renderCompete; renderCompete = function () { var r = rc.apply(this, arguments); try { frE(); } catch (e) { console.warn(e); } return r; };
+})();
+$('frE').addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target : null; if (!t) return;
+  var b;
+  if ((b = t.closest('[data-seg]'))) { FRSEG = b.getAttribute('data-seg'); FRE_K = ''; frE(); return; }
+  if ((b = t.closest('[data-nudge]'))) return;
+  if ((b = t.closest('[data-da],[data-dd],[data-dc]'))) {
+    if (!CLOUD) return;
+    var da = b.getAttribute('data-da'), dd = b.getAttribute('data-dd'), dc = b.getAttribute('data-dc'), done = function () { return refreshSocial().then(render); };
+    if (da) sb.rpc('respond_duel', {duel_id: +da, accept: true}).then(done);
+    else if (dd) sb.rpc('respond_duel', {duel_id: +dd, accept: false}).then(done);
+    else if (dc) { MINEC[dc] = 1; sb.rpc('cancel_duel', {duel_id: +dc}).then(done); }
+    return;
+  }
+  if ((b = t.closest('[data-open]'))) { openF = b.getAttribute('data-open'); fMoreOn = false; fAllOn = false; renderFriendView(); window.scrollTo(0, 0); }
+});
+$('frE').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('data-open') && e.target.classList.contains('flr')) { e.preventDefault(); e.target.click(); } });
+setInterval(function () {
+  if ($('friendsView').hidden) return;
+  var els = document.querySelectorAll('#frE [data-end]'), now = Date.now();
+  for (var i = 0; i < els.length; i++) els[i].textContent = cdTxt(+els[i].getAttribute('data-end') - now);
+}, 1000);
+/* ---------- custom duel length ---------- */
+function duMins() {
+  var v = $('duD').value;
+  if (v !== 'custom') return +v;
+  var n = parseFloat($('duN').value), m = Math.round(n * +$('duU').value);
+  return m >= 5 && m <= 43200 ? m : 0;
+}
+$('duD').addEventListener('change', function () { var c = $('duD').value === 'custom'; $('duDC').hidden = !c; $('duDC').style.display = c ? 'flex' : 'none'; if (c) setTimeout(function () { $('duN').focus(); }, 50); });
+/* ---------- Edit a past session ---------- */
+var ED = null;
+function edOpen(id) {
+  var x = E.filter(function (q) { return String(q.id) === String(id); })[0]; if (!x) return;
+  ED = {id: x.id, rate: x.rate, rel: !!x.rel, tags: (x.tags || []).slice()};
+  var st = new Date(x.t - x.dur * 60000);
+  $('edStart').value = new Date(st.getTime() - st.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  $('edDur').value = x.dur; $('edMsg').textContent = ''; $('edDel').textContent = 'Delete this session'; ED.arm = false;
+  edDraw(); $('edOv').hidden = false; document.documentElement.classList.add('awlock');
+}
+function edClose() { $('edOv').hidden = true; document.documentElement.classList.remove('awlock'); ED = null; }
+function edDraw() {
+  $('edRate').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<button type="button" data-r="' + n + '" aria-pressed="' + (ED.rate === n) + '"' + (ED.rate === n ? ' class="on"' : '') + '>' + n + '</button>'; }).join('');
+  Array.prototype.forEach.call($('edRel').children, function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-v') === '1') === ED.rel)); });
+}
+$('edRate').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-r]') : null; if (!b || !ED) return; ED.rate = +b.getAttribute('data-r'); edDraw(); });
+$('edRel').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-v]') : null; if (!b || !ED) return; ED.rel = b.getAttribute('data-v') === '1'; edDraw(); });
+$('edX').addEventListener('click', edClose);
+$('edDel').addEventListener('click', function () {
+  if (!ED) return;
+  if (!ED.arm) { ED.arm = true; $('edDel').textContent = 'Tap again to delete'; return; }
+  var id = String(ED.id); E = E.filter(function (q) { return String(q.id) !== id; }); saveE(); edClose(); render(); toast('Session deleted');
+});
+$('edSave').addEventListener('click', function () {
+  if (!ED) return;
+  var st = new Date($('edStart').value).getTime(), dur = Math.round(+$('edDur').value);
+  if (!isFinite(st)) { $('edMsg').textContent = 'Pick when it started.'; return; }
+  if (!(dur >= 1 && dur <= 600)) { $('edMsg').textContent = 'Length must be between 1 and 600 minutes.'; return; }
+  var t = st + dur * 60000; if (t > Date.now() + 60000) { $('edMsg').textContent = 'It can not end in the future.'; return; }
+  var hm = function (d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
+  var id = String(ED.id), nx = {id: Date.now(), t: t, from: hm(new Date(st)), to: hm(new Date(t)), dur: dur, rate: ED.rate, rel: ED.rel, tags: ED.tags};
+  E = E.filter(function (q) { return String(q.id) !== id; }); E.push(nx); saveE(); edClose(); render(); toast('Session updated');
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('edOv').hidden) edClose(); });
+function edClick(e) { var b = e.target.closest ? e.target.closest('[data-edit]') : null; if (!b) return; e.stopPropagation(); edOpen(b.getAttribute('data-edit')); }
+$('hist').addEventListener('click', edClick, true);
+$('enList').addEventListener('click', edClick, true);
 </script>
 </body>
 </html>
