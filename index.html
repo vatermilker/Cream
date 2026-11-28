@@ -2421,7 +2421,7 @@ html.nofx .livedot{animation:none}
 <label for="duF" style="margin-top:0">Opponent</label>
 <select id="duF"></select>
 <label for="duS">What counts</label>
-<select id="duS"><option value="n">Most sessions</option><option value="m">Most total minutes</option><option value="a">Highest average rating (3+ sessions)</option><option value="d">Most active days</option></select>
+<select id="duS"><option value="n">Most sessions</option><option value="l">Most loads (released)</option><option value="m">Most total minutes</option><option value="a">Highest average rating (3+ sessions)</option><option value="d">Most active days</option></select>
 <label for="duD">Length</label>
 <select id="duD"><option value="3">3 days</option><option value="7">7 days</option></select>
 <div hidden><label for="duK">Stake</label><select id="duK"><option value="0">No stake</option></select></div>
@@ -4158,6 +4158,7 @@ $('lgCard').addEventListener('click', function (e) { var b = e.target.closest ? 
 /* ---------- Duels ---------- */
 var DS = {
   n: ['Most sessions', function (a) { return a.length; }],
+  l: ['Most loads', function (a) { return a.filter(function (x) { return x.rel; }).length; }],
   m: ['Most total minutes', function (a) { return a.reduce(function (t, x) { return t + x.dur; }, 0); }],
   a: ['Highest average rating', function (a) { return a.length >= 3 ? a.reduce(function (t, x) { return t + x.rate; }, 0) / a.length : 0; }],
   d: ['Most active days', function (a) { var d = {}; a.forEach(function (x) { d[dstart(x.t)] = 1; }); return Object.keys(d).length; }]
