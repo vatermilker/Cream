@@ -153,8 +153,16 @@ async def main():
         check(await pg.evaluate("getComputedStyle($('hmA')).display==='grid'"), 'desktop Home is two columns')
         await pg.evaluate("goFriend('soft_harbor')"); await pg.wait_for_timeout(600)
         check(await pg.evaluate("document.querySelectorAll('#fBody .dsplit>.dcol').length===2"), 'desktop friend page is two columns')
+        await pg.evaluate("logout()"); await pg.wait_for_timeout(1500)
+        check(await pg.evaluate("document.querySelector('#auth .v4ld').getBoundingClientRect().width>1000"), 'landing after log-out uses the full desktop width')
         await shot(pg, 'desktop_landing')
         check(not errs, 'no page errors on desktop ' + '; '.join(errs)); await pg.close()
+
+        print('small laptop window')
+        pg, errs = await page(b, 1024, 640)
+        await signup(pg)
+        check(await pg.evaluate("document.documentElement.classList.contains('dsk') && getComputedStyle($('hmA')).display==='grid'"), '1024px window gets the sidebar and two columns')
+        check(not errs, 'no page errors at 1024px ' + '; '.join(errs)); await pg.close()
 
         print('3D awards')
         pg, errs = await page(b)
