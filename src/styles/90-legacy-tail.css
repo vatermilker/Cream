@@ -1,10 +1,6 @@
 /* ===== level pour ===== */
 #pour{position:fixed;inset:0;z-index:99;pointer-events:auto;overflow:hidden}
 #pour[hidden]{display:none}
-.psheet{position:absolute;left:0;right:0;top:0;height:100%;background:#f6f4ef;transform:translateY(-120%);color:#0b0b0f}
-.pdrip{position:absolute;left:0;top:100%;width:100%;height:90px;fill:#f6f4ef}
-#pour.in .psheet{animation:pfall .8s cubic-bezier(.5,0,.75,0) forwards,pland .5s .8s cubic-bezier(.2,1.6,.4,1)}
-#pour.out .psheet{transform:translateY(0);animation:pdrain .85s cubic-bezier(.5,0,.8,.3) forwards}
 @keyframes pfall{to{transform:translateY(0)}}
 @keyframes pland{0%{transform:translateY(0) scaleY(1)}30%{transform:translateY(0) scaleY(.97)}100%{transform:translateY(0)}}
 @keyframes pdrain{to{transform:translateY(125%)}}
@@ -115,15 +111,6 @@ html[data-theme] .fht{margin:0!important;font-family:var(--t-fd,inherit)!importa
 .chips2 button[aria-pressed="true"]{background:var(--t-ink,#f4f4f7)!important;color:#0b0b0f!important;border-color:var(--t-ink,#f4f4f7)!important}
 .chips2 button:disabled{opacity:.4}
 
-/* ===== badge card, calmer ===== */
-.hcard{background:linear-gradient(165deg,#1c1c24 0%,#101016 60%,#0b0b0f 100%)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 50px rgba(255,255,255,.08)!important;transform-style:flat!important;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);border-radius:24px!important}
-.hfoil{border-radius:inherit;mix-blend-mode:normal!important;opacity:.16!important;background:linear-gradient(115deg,transparent 0%,rgba(255,255,255,.0) 30%,rgba(255,214,230,.9) 42%,rgba(214,236,255,.9) 50%,rgba(255,255,255,.9) 56%,transparent 70%) 0 0/250% 250%!important;background-position:var(--hx) var(--hy)!important;animation:none!important}
-.hglare{border-radius:inherit;mix-blend-mode:normal!important;background:radial-gradient(circle at var(--hx) var(--hy),rgba(255,255,255,.18),rgba(255,255,255,0) 50%)!important}
-.hbadge{width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ffffff,#e9e8ee 55%,#bdbcc7 100%);box-shadow:inset -6px -8px 16px rgba(0,0,0,.2),0 12px 30px rgba(0,0,0,.6);color:#0b0b0f}
-.hbadge svg{width:46px;height:46px}
-.hrar{background:transparent!important;border:1px solid rgba(255,255,255,.35)}
-.hin h3{font-family:var(--t-fd,inherit);font-size:36px!important;letter-spacing:.02em;font-weight:400}
-
 /* ===== friend tanks ===== */
 .mtank{width:24px;height:40px;flex:0 0 auto;display:block}
 .mtank .mtg{fill:var(--t-in,#1b1b23)}
@@ -153,10 +140,7 @@ html:not(.nofx) .ov:not([hidden])>.card{animation:softIn .24s ease-out!important
 html:not(.nofx) .ov.out{animation:softOut .18s ease-in forwards!important}
 html:not(.nofx) .ov.out>.card{animation:none!important}
 html:not(.nofx) .wel:not([hidden])>.welBox,.wel:not([hidden])>*{animation:softIn .24s ease-out!important}
-.hcard{animation:softIn .35s ease-out!important}
-#holo:not([hidden]){animation:softIn .25s ease-out}
 .nt{animation:softIn .25s ease-out!important}
-#pour.in .psheet{animation:pfall .9s cubic-bezier(.45,0,.55,1) forwards!important}
 
 /* ===== social ===== */
 #feedWrap[hidden],#nudgeBar[hidden],#rxHome[hidden]{display:none!important}

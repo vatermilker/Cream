@@ -484,7 +484,6 @@ function checkNotifs() {
   var nb = BADGES.filter(function (b) { return es[b.id] && !n.bd[b.id]; });
   G.awt = G.awt || {}; nb.forEach(function (b) { n.bd[b.id] = 1; if (!G.awt[b.id]) G.awt[b.id] = Date.now(); });
   Object.keys(n.bd).forEach(function (k) { if (!es[k]) delete n.bd[k]; });
-  if (nb.length) { var hb = nb[0]; fxQueue(function () { holoBadge(hb); }); }
   if (nb.length && nb.length <= 2) nb.forEach(function (b) { notify({id: 'bd:' + b.id, title: 'New award: ' + b.n, text: b.d.replace(/\.?$/, '.') + ' Tap to see it.', go: function () { goBadge(b.id); }}); });
   else if (nb.length) notify({title: nb.length + ' new awards', text: nb.slice(0, 2).map(function (b) { return b.n; }).join(', ') + ' and more.', go: function () { goTab('rewards'); }});
   // level
@@ -1605,61 +1604,6 @@ $('duGo').addEventListener('click', function () {
   saveG(); m.textContent = 'Duel started.'; render();
 });
 
-/* ---------- Year in numbers ---------- */
-var BGS = ['linear-gradient(160deg,#fff,#fbc2d6)', 'linear-gradient(160deg,#fff4dc,#ffd0b0)', 'linear-gradient(160deg,#eafaf1,#bfe8d3)', 'linear-gradient(160deg,#eef5ff,#c3d7f2)', 'linear-gradient(160deg,#fff7d6,#f1d37a)', 'linear-gradient(160deg,#ffe0e8,#f48fb1)'];
-var wrYear = 0, wrI = 0, wrS = [], wrTx = 0;
-function wrapSlides(yr) {
-  var a = yr ? new Date(yr, 0, 1).getTime() : 0, b = yr ? new Date(yr + 1, 0, 1).getTime() : 9e15;
-  var s = E.filter(function (x) { return x.t >= a && x.t < b; }).sort(asc), n = s.length, lab = yr ? String(yr) : 'All time', q = 0, i;
-  var out = [{bg: BGS[0], k: 'Your year', big: lab, c: 'in numbers.', chips: true}];
-  var bg = function () { return BGS[(++q) % BGS.length]; };
-  if (!n) { out.push({bg: bg(), k: 'Nothing here yet', big: '0', c: 'Log a session and come back.'}); return out; }
-  var tot = 0, rsum = 0, rc = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], per = {Morning: 0, Afternoon: 0, Evening: 0, Night: 0}, hrs = [], wd = [0, 0, 0, 0, 0, 0, 0], mo = {}, dm = {}, tg = {};
-  for (i = 0; i < 24; i++) hrs.push(0);
-  s.forEach(function (x) {
-    tot += x.dur; rsum += x.rate; rc[x.rate - 1]++;
-    var h = new Date(x.t - x.dur * 60000).getHours(); hrs[h]++;
-    per[h >= 5 && h < 12 ? 'Morning' : h >= 12 && h < 17 ? 'Afternoon' : h >= 17 && h < 22 ? 'Evening' : 'Night']++;
-    wd[(new Date(x.t).getDay() + 6) % 7]++;
-    var d = new Date(x.t), mk = d.getFullYear() * 100 + d.getMonth(); mo[mk] = (mo[mk] || 0) + 1;
-    var dk = dstart(x.t); dm[dk] = (dm[dk] || 0) + 1;
-    (x.tags || []).forEach(function (t) { tg[t] = (tg[t] || 0) + 1; });
-  });
-  var WN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var titles = {Morning: 'Early bird', Afternoon: 'Afternoon regular', Evening: 'Evening regular', Night: 'Night owl'}, ph = {Morning: 'in the morning', Afternoon: 'in the afternoon', Evening: 'in the evening', Night: 'at night'};
-  var topP = Object.keys(per).reduce(function (x, y) { return per[y] > per[x] ? y : x; }), peakH = hrs.indexOf(Math.max.apply(null, hrs));
-  var days = Object.keys(dm).map(Number), busy = days.reduce(function (x, y) { return dm[y] > dm[x] || (dm[y] === dm[x] && y > x) ? y : x; });
-  var mk = Object.keys(mo).reduce(function (x, y) { return mo[y] > mo[x] ? y : x; }), pw = wd.indexOf(Math.max.apply(null, wd));
-  var sm = dayStreakMap(s, G.fd), longest = 1; Object.keys(sm).forEach(function (k) { if (sm[k] > longest) longest = sm[k]; });
-  var avg = (rsum / n).toFixed(1), modeR = rc.indexOf(Math.max.apply(null, rc)) + 1, T = totals(), got = BADGES.filter(function (x) { return earnedSet()[x.id]; }).length;
-  out.push({bg: bg(), k: 'You logged', big: n, c: (n === 1 ? 'entry' : 'entries') + ' on ' + days.length + (days.length === 1 ? ' different day.' : ' different days.')});
-  out.push({bg: bg(), k: 'Time spent', big: fmtDur(tot), c: 'in total, ' + fmtDur(tot / n) + ' per session on average.'});
-  out.push({bg: bg(), k: 'Average rating', big: avg, c: 'Most common rating: ' + modeR + '. Tens given: ' + rc[9] + '.'});
-  out.push({bg: bg(), k: 'Your style', big: titles[topP], c: Math.round(per[topP] / n * 100) + '% of your sessions start ' + ph[topP] + '. Peak hour: ' + pad(peakH) + ':00.'});
-  out.push({bg: bg(), k: 'Busiest weekday', big: WN[pw], c: wd[pw] + ' sessions landed on a ' + WN[pw] + '.'});
-  out.push({bg: bg(), k: 'Best month', big: MN[mk % 100], c: mo[mk] + ' sessions. Busiest single day: ' + fmtDate(busy) + ' with ' + dm[busy] + '.'});
-  out.push({bg: bg(), k: 'Longest streak', big: longest + (longest === 1 ? ' day' : ' days'), c: 'in a row' + (G.fd && Object.keys(G.fd).length ? ', freezes included.' : '.')});
-  var tk = Object.keys(tg).sort(function (x, y) { return tg[y] - tg[x]; });
-  if (tk.length) out.push({bg: bg(), k: 'Top tag', big: esc(tk[0]), c: 'used ' + tg[tk[0]] + ' times' + (tk.length > 1 ? '. Next: ' + tk.slice(1, 3).map(function (t) { return esc(t) + ' (' + tg[t] + ')'; }).join(', ') + '.' : '.')});
-  out.push({bg: bg(), k: 'Right now', big: 'Level ' + T.L, c: got + ' of ' + BADGES.length + ' awards.'});
-  var lines = [['Entries', n], ['Active days', days.length], ['Total time', fmtDur(tot)], ['Average rating', avg], ['Longest streak', longest + ' d'], ['Style', titles[topP]], ['Busiest weekday', WN[pw]], ['Best month', MN[mk % 100]]];
-  if (tk.length) lines.push(['Top tag', tk[0]]);
-  out.push({bg: bg(), k: 'Summary', big: lab, c: '', list: lines});
-  return out;
-}
-function drawWrap() {
-  var sl = wrS[wrI], h = '';
-  $('wr').style.background = sl.bg;
-  $('wrDots').innerHTML = wrS.map(function (_, k) { return '<i' + (k <= wrI ? ' class="on"' : '') + '></i>'; }).join('');
-  h += '<p class="wk">' + sl.k + '</p><div class="wb">' + sl.big + '</div>' + (sl.c ? '<p class="wc">' + sl.c + '</p>' : '');
-  if (sl.chips) {
-    var ys = {}; E.forEach(function (x) { ys[new Date(x.t).getFullYear()] = 1; });
-    h += '<div class="chips" style="justify-content:center">' + Object.keys(ys).sort().reverse().map(function (y) { return '<button type="button" data-y="' + y + '" aria-pressed="' + (+y === wrYear) + '">' + y + '</button>'; }).join('') + '<button type="button" data-y="0" aria-pressed="' + (wrYear === 0) + '">All time</button></div>';
-  }
-  if (sl.list) h += '<div class="wsum">' + sl.list.map(function (r) { return kv(r[0], esc(r[1])); }).join('') + '</div><div class="row" style="justify-content:center"><button type="button" id="wrCopy" style="flex:none">Copy summary</button></div>';
-  $('wrBody').innerHTML = h;
-  $('wrPrev').disabled = wrI === 0; $('wrNext').disabled = wrI === wrS.length - 1;
-}
 var WEL = [
   ['Welcome to Creamer', 'A private tracker for your own numbers: when, how long and how it rated. It turns your sessions into stats, streaks and rewards. You never write text, only ratings, times and tags.'],
   ['Log a session', 'Tap Log a session on the Home screen. Set the rating, the from and to times and the yes or no, add tags if you like, then save. Home shows the time since your last session and your streak.'],
@@ -1679,28 +1623,6 @@ function maybeWelcome() { if (uid && !G.wel && !E.length) openWel(false); }
 $('welNext').addEventListener('click', function () { if (welI >= WEL.length - 1) closeWel(); else { welI++; welShow(); } });
 $('welSkip').addEventListener('click', function () { if (welI === 0) closeWel(); else { welI--; welShow(); } });
 $('welAgain').addEventListener('click', function () { closeSet(); openWel(true); });
-function openWrap() {
-  var y = new Date().getFullYear();
-  wrYear = E.some(function (x) { return new Date(x.t).getFullYear() === y; }) ? y : 0;
-  wrS = wrapSlides(wrYear); wrI = 0; drawWrap(); $('wr').hidden = false; document.body.style.overflow = 'hidden';
-  if (!((G.st || {}).wr)) { G.st = Object.assign({}, G.st, {wr: 1}); saveG(); render(); }
-}
-function closeWrap() { $('wr').hidden = true; lock(); }
-document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.wrOpen')) openWrap(); });
-$('wrX').addEventListener('click', closeWrap);
-$('wrNext').addEventListener('click', function () { if (wrI < wrS.length - 1) { wrI++; drawWrap(); } });
-$('wrPrev').addEventListener('click', function () { if (wrI > 0) { wrI--; drawWrap(); } });
-$('wrBody').addEventListener('click', function (e) {
-  var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
-  if (b.getAttribute('data-y') !== null) { wrYear = +b.getAttribute('data-y'); wrS = wrapSlides(wrYear); drawWrap(); return; }
-  if (b.id === 'wrCopy') {
-    var sl = wrS[wrS.length - 1], txt = 'Creamer, ' + sl.big + '\n' + sl.list.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
-    try { navigator.clipboard.writeText(txt).then(function () { toast('Summary copied'); }, function () { toast('Copy is blocked in this browser'); }); } catch (x) { toast('Copy is blocked in this browser'); }
-  }
-});
-$('wr').addEventListener('touchstart', function (e) { wrTx = e.touches[0].clientX; }, {passive: true});
-$('wr').addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - wrTx; if (Math.abs(dx) < 60) return; if (dx < 0) $('wrNext').click(); else $('wrPrev').click(); }, {passive: true});
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('wr').hidden) closeWrap(); });
 function segClick(id, fn) {
   $(id).addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button') : null, v = b && b.getAttribute('data-v');
@@ -2477,7 +2399,7 @@ function creamBurst(o) {
       if (!q.gone) { q.el.setAttribute('cx', q.x.toFixed(1)); q.el.setAttribute('cy', q.y.toFixed(1)); }
     });
     if (alive && t < 3) requestAnimationFrame(fr);
-    else { g.innerHTML = ''; sv.style.display = 'none'; CR.busy = Math.max(0, CR.busy - 1); if (!hit && o.onHit) o.onHit(); if (!CR.busy) fxPump(); }
+    else { g.innerHTML = ''; sv.style.display = 'none'; CR.busy = Math.max(0, CR.busy - 1); if (!hit && o.onHit) o.onHit(); }
   }
   requestAnimationFrame(fr);
   return true;
@@ -2517,22 +2439,6 @@ function saveFx(rel) {
   b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 })();
 
-var FXQ = [];
-function fxPump() { if (CR.busy || !$('holo').hidden || !$('awOv').hidden || !$('pour').hidden || !FXQ.length) return; FXQ.shift()(); }
-function holoBadge(b) {
-  if (b && b.des) { awOpen(b.id, true); return; }
-  var h = $('holo'), c = $('hcard');
-  $('hRar').textContent = b.rar; $('hName').textContent = b.n; $('hDesc').textContent = b.d.replace(/\.?$/, '.'); $('hRew').textContent = '';
-  c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
-  h.hidden = false; buzz([20, 40, 30, 40, 60]);
-  var t0 = performance.now(), live = true, user = false;
-  function setP(px, py) { c.style.setProperty('--hx', (px * 100).toFixed(1) + '%'); c.style.setProperty('--hy', (py * 100).toFixed(1) + '%'); c.style.setProperty('--ry', ((px - 0.5) * 26).toFixed(1) + 'deg'); c.style.setProperty('--rx', ((0.5 - py) * 22).toFixed(1) + 'deg'); }
-  function mv(e) { var r = c.getBoundingClientRect(); user = true; setP(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))); }
-  h.addEventListener('pointermove', mv);
-  (function idle(now) { if (!live) return; if (!user) { var t = (now - t0) / 1000, tx = Math.sin(t * 1.3) * 0.6, ty = Math.cos(t * 0.9) * 0.5; if (t > 1) setP(0.5 + tx * 0.5, 0.5 + ty * 0.5); } requestAnimationFrame(idle); })(t0);
-  function close() { live = false; h.hidden = true; h.removeEventListener('pointermove', mv); h.removeEventListener('click', close); setTimeout(fxPump, 200); }
-  setTimeout(function () { h.addEventListener('click', close); }, 500);
-}
 
 var DR = {b: [], run: 0, key: ''};
 function dropsSync() {
@@ -2930,7 +2836,6 @@ function awOpen(key, isNew) {
 function awClose() {
   if (AWV) { AWV.dispose(); AWV = null; }
   AWCUR = null; $('awOv').hidden = true; document.documentElement.classList.remove('awlock');
-  setTimeout(fxPump, 200);
 }
 $('awX').addEventListener('click', awClose);
 $('awCl').addEventListener('click', function (e) { var t = e.target.closest ? e.target.closest('[data-claim]') : null; if (!t) return; claim(t.getAttribute('data-claim')); $('awCl').innerHTML = '<p class="note" style="text-align:center">Claimed.</p>'; });

@@ -29,16 +29,9 @@ button.x{padding:0 14px;font-size:14px}
 .toast{z-index:120}
 .wr{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px));background:#fbd3e1}
 .wr[hidden]{display:none}
-.wrTop{display:flex;gap:12px;align-items:center}
-#wrDots{display:flex;gap:4px;flex:1;min-width:0}
-#wrDots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.7)}
-#wrDots i.on{background:#cf4a78}
-#wrBody{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:12px;overflow:auto;min-height:0;padding:0 4px}
 .wk{font-size:20px;margin:0;color:var(--mute)}
 .wb{font-size:clamp(44px,17vw,88px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
 .wc{font-size:20px;margin:0 auto;max-width:420px}
-.wrNav{display:flex;gap:12px}.wrNav button{flex:1}
-.wsum{text-align:left;max-width:420px;margin:0 auto;width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips button{min-height:40px;padding:0 14px;font-size:15px;background:#fdf1f4;max-width:100%;overflow-wrap:anywhere;white-space:normal}
 .chips button[aria-pressed="true"]{background:#f7a9c2;box-shadow:inset 0 5px 0 rgba(160,50,90,.25)}
@@ -559,8 +552,6 @@ html[data-theme] .ov{background:rgba(0,0,0,.72)}
 html[data-theme] .ov .card{border-radius:18px 18px 0 0}
 html[data-theme] .gate{background:var(--t-bg)}
 html[data-theme] .wr{background:var(--t-bg)}
-html[data-theme] #wrDots i{background:rgba(255,255,255,.2)}
-html[data-theme] #wrDots i.on{background:var(--t-acc)}
 html[data-theme] #boot{background:radial-gradient(80% 50% at 50% 60%,rgba(255,45,85,.18),transparent),#08080b}
 html[data-theme] .sub,html[data-theme] .note,html[data-theme] .mini div{color:var(--t-mute)}
 html[data-theme] .mini b{color:var(--t-ink)}
