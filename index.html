@@ -4372,6 +4372,7 @@ function renderDuels() {
   }).join('') : '<p class="sub" style="margin:0">No active duels.</p>';
   var hist = du.filter(function (d) { return d.done; }).slice(-5).reverse();
   $('duHist').innerHTML = hist.length ? '<div class="sec">Finished</div>' + hist.map(function (d) { return kv((d.res === 'w' ? 'Won' : d.res === 'l' ? 'Lost' : 'Draw') + ' vs @' + esc(d.f), dfmt(d.st, d.my) + ' to ' + dfmt(d.st, d.th)); }).join('') : '';
+  if (!$('cmpOv').hidden) chipAll();
 }
 $('duList').addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('button') : null; if (!b || !CLOUD) return;
@@ -5295,7 +5296,6 @@ function renderCompete() {
   if (!$('cmpOv').hidden) chipAll();
 }
 (function () { var rc = renderCrew; renderCrew = function () { var r = rc.apply(this, arguments); try { renderCompete(); } catch (e) {} return r; }; })();
-(function () { var rd = renderDuels; renderDuels = function () { var r = rd.apply(this, arguments); if (!$('cmpOv').hidden) chipAll(); return r; }; })();
 
 /* ===== social: feed, reactions, nudges ===== */
 var SOCR = [], SOCAT = 0, SOCBUSY = 0, SOCOK = true, RXT = null, NMTO = '';
@@ -7123,6 +7123,8 @@ $('authForm').addEventListener('submit', function (e) {
   };
 })();
 (function () { var o = appShow; appShow = function (on) { var r = o.apply(this, arguments); if (on) auClose(); return r; }; })();
+/* the log-in screen may already be up before this file ran (no backend round trip): open the sheet for returning users now */
+if (!$('auth').hidden && authMode === 'in' && hadAcct() && !AU.auto && $('auSh').hidden) { AU.auto = 1; setTimeout(function () { if (!$('auth').hidden && $('auSh').hidden) auOpen('in'); }, 60); }
 /* the 18+ question now lives on the tank hero and in the sheet */
 gate.hidden = true; try { lock(); } catch (e) {}
 /* guests: no friend features anywhere */

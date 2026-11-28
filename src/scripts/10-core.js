@@ -1547,6 +1547,7 @@ function renderDuels() {
   }).join('') : '<p class="sub" style="margin:0">No active duels.</p>';
   var hist = du.filter(function (d) { return d.done; }).slice(-5).reverse();
   $('duHist').innerHTML = hist.length ? '<div class="sec">Finished</div>' + hist.map(function (d) { return kv((d.res === 'w' ? 'Won' : d.res === 'l' ? 'Lost' : 'Draw') + ' vs @' + esc(d.f), dfmt(d.st, d.my) + ' to ' + dfmt(d.st, d.th)); }).join('') : '';
+  if (!$('cmpOv').hidden) chipAll();
 }
 $('duList').addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('button') : null; if (!b || !CLOUD) return;
@@ -2470,7 +2471,6 @@ function renderCompete() {
   if (!$('cmpOv').hidden) chipAll();
 }
 (function () { var rc = renderCrew; renderCrew = function () { var r = rc.apply(this, arguments); try { renderCompete(); } catch (e) {} return r; }; })();
-(function () { var rd = renderDuels; renderDuels = function () { var r = rd.apply(this, arguments); if (!$('cmpOv').hidden) chipAll(); return r; }; })();
 
 /* ===== social: feed, reactions, nudges ===== */
 var SOCR = [], SOCAT = 0, SOCBUSY = 0, SOCOK = true, RXT = null, NMTO = '';

@@ -74,6 +74,8 @@ $('authForm').addEventListener('submit', function (e) {
   };
 })();
 (function () { var o = appShow; appShow = function (on) { var r = o.apply(this, arguments); if (on) auClose(); return r; }; })();
+/* the log-in screen may already be up before this file ran (no backend round trip): open the sheet for returning users now */
+if (!$('auth').hidden && authMode === 'in' && hadAcct() && !AU.auto && $('auSh').hidden) { AU.auto = 1; setTimeout(function () { if (!$('auth').hidden && $('auSh').hidden) auOpen('in'); }, 60); }
 /* the 18+ question now lives on the tank hero and in the sheet */
 gate.hidden = true; try { lock(); } catch (e) {}
 /* guests: no friend features anywhere */
