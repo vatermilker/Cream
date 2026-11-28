@@ -35,7 +35,6 @@ html.lvmini .wrap{padding-bottom:calc(210px + env(safe-area-inset-bottom,0px))!i
 .wrap>header.v3h h1{margin:0!important;line-height:0!important;font-size:0!important;flex:none}
 .wrap>header.v3h h1 svg.v3plate{display:block;width:164px;height:42px}
 .wrap>header.v3h .who{display:flex;align-items:center;gap:8px;margin:0}
-#hTitle,#hBal{display:none!important}
 html[data-theme] .wrap>header.v3h .gear{width:44px!important;height:44px!important;min-height:0!important;padding:0!important;border-radius:14px!important;border:1px solid #2c2c37!important;border-top-color:rgba(255,255,255,.22)!important;background:linear-gradient(180deg,#1c1c23,#0e0e12)!important;color:#f4f4f7!important;box-shadow:0 6px 16px rgba(0,0,0,.45)!important;display:flex!important;align-items:center;justify-content:center;position:relative}
 html[data-theme] .wrap>header.v3h .gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2}
 html[data-theme] .wrap>header.v3h .gear[aria-pressed="true"]{background:var(--v3red)!important;border-color:transparent!important}

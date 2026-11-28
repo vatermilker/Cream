@@ -79,7 +79,7 @@ function lastOf(arr) { var m = null; arr.forEach(function (x) { if (!m || x.t > 
 function tick() {
   checkNotifs(); if (uid) { renderFriendLists(false); tankShow(); evTick(); if (CLOUD && Date.now() - crewAt > 120000) crewLoad().then(renderCrew); }
   var els = document.querySelectorAll('[data-since]');
-  for (var i = 0; i < els.length; i++) { var tx = sinceLabel(+els[i].getAttribute('data-since'), els[i].hasAttribute('data-ago')); if (els[i].hasAttribute('data-short')) tx = shortSince(tx); if (els[i].id === 'hSince') odoSet(els[i], tx); else els[i].textContent = tx; }
+  for (var i = 0; i < els.length; i++) { var tx = sinceLabel(+els[i].getAttribute('data-since'), els[i].hasAttribute('data-ago')); if (els[i].hasAttribute('data-short')) tx = shortSince(tx); if (false) odoSet(els[i], tx); else els[i].textContent = tx; }
 }
 var fMoreOn = false, fAllOn = false;
 function friendDetail(u) {
@@ -122,12 +122,6 @@ function friendSort() {
   }).sort(function (a, b) { return a.gap === b.gap ? (a.n < b.n ? -1 : 1) : b.gap - a.gap; });
 }
 function gapLvl(g) { return g < 0 ? 'x' : g < 43200000 ? '0' : g < 259200000 ? '1' : '2'; }
-function agoCell(f) {
-  if (!f.u) return '<span class="ago lx">unavailable</span>';
-  if (f.u.priv) return '<span class="ago lx">private</span>';
-  var l = lastOf((f.u.entries || []).filter(function (x) { return x.rel; }));
-  return l ? '<b class="ago l' + gapLvl(f.gap) + '" data-since="' + l.t + '" data-ago="1">' + sinceLabel(l.t, true) + '</b>' : '<span class="ago l2">no loads yet</span>';
-}
 var MTN = 0;
 function shortSince(t) { return t.split(' ').slice(0, 2).join(' '); }
 function tankOf(es, h) { var l = lastOf((es || []).filter(function (x) { return x.rel; })), ms = (+h > 0 ? +h : tankHrs()) * 3600000, el = l ? Date.now() - l.t : ms; return Math.max(0, Math.min(1, el / ms)); }
@@ -164,9 +158,6 @@ function renderFriendLists(force) {
   $('fl').innerHTML = list.length ? me + list.map(function (f) {
     var cn = canNudge(f.n); return '<li' + (cn ? ' class="nud"' : '') + '><button class="frr g' + gapLvl(f.gap) + '" type="button" data-open="' + esc(f.n) + '">' + friendRow(f) + '</button>' + (cn ? '<button type="button" class="nudgeb" data-nudge="' + esc(f.n) + '">' + rIc('drop', 15) + 'Nudge</button>' : '') + '</li>';
   }).join('') : '';
-  $('hf').innerHTML = list.length ? list.slice(0, 5).map(function (f) {
-    return '<li><span class="nm">' + avatar(f.n, true) + '<b>' + fnH(f.n) + '</b></span>' + agoCell(f) + '</li>';
-  }).join('') + (list.length > 5 ? '<li class="empty">+' + (list.length - 5) + ' more in the Friends tab</li>' : '') : '<li class="empty">No friends yet.</li><li class="empty"><button type="button" data-gotab="friends" data-addf="1">Add a friend</button></li>';
 }
 function spanTxt(x, yr) {
   var e = new Date(x.t), st = new Date(x.t - x.dur * 60000), o = yr ? {day: 'numeric', month: 'short', year: 'numeric'} : {day: 'numeric', month: 'short'};
@@ -193,21 +184,12 @@ function render() {
   applyTheme();
   if (!uid) return;
   duelSettle();
-  var rows = E.slice().sort(function (a, b) { return b.t - a.t; }).slice(0, histAll ? 20 : 5);
-  $('hist').innerHTML = rows.length ? rows.map(entryRow).join('') : '<li class="empty">No sessions yet. Tap Log a session.</li>';
   if (!$('entriesView').hidden) renderEntries();
-  var l = lastOf(E.filter(function (x) { return x.rel; })), hs = $('hSince');
-  if (l) {
-    hs.setAttribute('data-since', l.t); odoSet(hs, sinceLabel(l.t, false));
-    $('hLast').textContent = 'Last load ' + (ymd(new Date(l.t - l.dur * 60000)) !== ymd(new Date(l.t)) ? spanTxt(l, false) : fmtDate(l.t) + ', ' + ft(l.from) + '–' + ft(l.to)) + ', rating ' + l.rate + '.';
-  } else { hs.removeAttribute('data-since'); odoSet(hs, 'No loads yet'); $('hLast').textContent = E.length ? 'The timer starts when you log a session as released.' : 'Tap the button below to log your first session.'; }
-  hs.classList.toggle('hz', !l);
-  $('histMore').hidden = E.length <= 5; $('histMore').textContent = histAll ? 'Show less' : 'Show more';
-  renderSettings(); balSet(totals().bal); updateBadge(); checkNotifs();
+  renderSettings(); updateBadge(); checkNotifs();
   renderHomeCh(); renderStreak(); renderRequests(); renderDuels();
   renderFriendLists(true); runShow(); tankShow(); renderPin(); renderEvents(); evTick(); renderCrew();
-  renderStats(); statsLoad();
-  $('guestBar').hidden = !GUEST; $('gStat').hidden = GUEST;
+  renderStats();
+  $('guestBar').hidden = !GUEST;
   renderFriendView();
   applyEq();
   renderRewards();
@@ -298,7 +280,6 @@ document.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape') return;
   if (!$('ov').hidden) closeM();
 });
-$('hist').addEventListener('click', delClick);
 $('enList').addEventListener('click', delClick);
 function clean(s) { return s.toLowerCase().replace(/[^a-z0-9_]/g, ''); }
 function checkName(n) {
@@ -1329,7 +1310,6 @@ var DEFEQ = {theme: 'strawberry', splash: 'default', title: 't_none', fx: 'none'
 function eqOf(k) { var v = G.eq[k]; return SMAP[v] && SMAP[v].kind === k ? v : DEFEQ[k]; }
 function applyEq() {
   var r = document.documentElement.style, th = SMAP[G.eq.theme] || SMAP.strawberry, sp = SMAP[G.eq.splash] || SMAP['default'];
-  var t = SMAP[G.eq.title]; $('hTitle').textContent = t && t.cost ? t.name : '';
   var sl = SMAP[eqOf('slime')], de = document.documentElement;
   r.setProperty('--slF', sl.f); r.setProperty('--slB', sl.b); r.setProperty('--slE', sl.e); r.setProperty('--slC', sl.c);
   de.classList.toggle('sl-spark', !!sl.spark);
@@ -1449,7 +1429,6 @@ $('dch').addEventListener('click', function (e) {
   var t = e.target.closest ? e.target.closest('button') : null, k = t && t.getAttribute('data-claim');
   if (k) claim(k);
 });
-$('histMore').addEventListener('click', function () { histAll = !histAll; render(); });
 function segSet(id, on) { Array.prototype.forEach.call($(id).children, function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-v') === '1') === on ? 'true' : 'false'); }); }
 function renderSettings() {
   document.documentElement.classList.toggle('nofx', !FXON());
@@ -1837,7 +1816,6 @@ $('enTags').addEventListener('click', function (e) {
 });
 $('enSort').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button') : null; if (b) { entSort = b.getAttribute('data-s'); renderEntries(); } });
 $('enMore').addEventListener('click', function () { entMax += 50; renderEntries(); });
-$('allBtn').addEventListener('click', function () { entFilter = ''; entMax = 50; tab('entries'); });
 $('enBack').addEventListener('click', function () { tab('home'); });
 var TABS = ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'];
 function savedTab() {
@@ -1865,7 +1843,6 @@ function buildSetMenu() {
 })();
 function openSet() { buildSetMenu(); setGroup(''); $('settingsView').hidden = false; $('gear').setAttribute('aria-pressed', 'true'); $('settingsView').querySelector('.sbox').scrollTop = 0; lock(); }
 function closeSet() { $('settingsView').hidden = true; $('gear').setAttribute('aria-pressed', 'false'); lock(); }
-$('hBal').addEventListener('click', function () { rwSub = 'shop'; try { localStorage.setItem('creamer:rw', 'shop'); } catch (e) {} tab('rewards'); renderRewards(); });
 $('gear').addEventListener('click', function () { if ($('settingsView').hidden) openSet(); else closeSet(); });
 $('setX').addEventListener('click', closeSet);
 var sDown = false;
@@ -2092,28 +2069,6 @@ $('tankSel').addEventListener('change', function () { if ($('tankSel').value ===
 
 
 /* ===== global numbers ===== */
-var GST = GST || {members: null, active: null, loads: null, at: 0, demo: false};
-function gmsList() { return [100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000, 5000000]; }
-function renderGlobal() {
-  if (!$('gsLoads')) return;
-  var n = function (v) { return v === null ? '–' : (+v).toLocaleString(); };
-  $('gsAct').textContent = n(GST.active); $('gsMem').textContent = n(GST.members); $('gsLoads').textContent = n(GST.loads);
-  var L = GST.loads, nx = 0, pv = 0, i, GMS = gmsList();
-  if (L !== null) { for (i = 0; i < GMS.length; i++) { if (GMS[i] > L) { nx = GMS[i]; break; } pv = GMS[i]; } if (!nx) nx = L + 1; }
-  $('gsBar').style.width = nx ? Math.max(2, Math.round((L - pv) / (nx - pv) * 100)) + '%' : '0%';
-  $('gsNext').textContent = nx ? (nx - L).toLocaleString() + ' more until ' + nx.toLocaleString() + (GST.demo ? '. Demo mode shows only your own numbers.' : '.') : '';
-}
-function statsLoad(force) {
-  if (!uid) return;
-  if (!CLOUD) { var wk = Date.now() - 7 * 86400000; GST = {members: 1, active: E.some(function (x) { return x.t > wk; }) ? 1 : 0, loads: E.length, at: Date.now(), demo: true}; renderGlobal(); return; }
-  if (!force && Date.now() - GST.at < 45000) return;
-  GST.at = Date.now();
-  sb.rpc('app_stats').then(function (r) {
-    if (r.error || !r.data) return;
-    GST.members = +r.data.members; GST.active = +r.data.active; GST.loads = +r.data.loads; GST.demo = false; renderGlobal();
-  });
-}
-setInterval(function () { if (uid && !document.hidden && $('homeView') && !$('homeView').hidden) statsLoad(); }, 30000);
 
 /* ===== PIN lock ===== */
 var authSeen = authSeen || false, pinBooted = pinBooted || false, pinMode = pinMode || '', pinBuf = pinBuf || '', pinFirst = pinFirst || '', pinFails = pinFails || 0, pinWaitTo = pinWaitTo || 0, pinHid = pinHid || 0, pinNext = pinNext || null;
@@ -2478,15 +2433,6 @@ function odoSet(el, txt) {
   var cs = el.querySelectorAll('.odc'), k = 0;
   txt.split('').forEach(function (c) { if (/\d/.test(c)) { cs[k].style.transform = 'translateY(-' + (+c * 10) + '%)'; k++; } });
   el.setAttribute('aria-label', txt);
-}
-function balSet(v) {
-  var el = $('hBalN'); if (!el) return;
-  var had = el.hasAttribute('data-v'), from = +el.getAttribute('data-v');
-  el.setAttribute('data-v', v);
-  if (!had || !FXON() || from === v || isNaN(from)) { cancelAnimationFrame(el._r); el.textContent = v; return; }
-  var t0 = performance.now(), d = Math.min(1400, 500 + Math.abs(v - from) * 8);
-  cancelAnimationFrame(el._r);
-  (function f(t) { var q = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - q, 3); el.textContent = Math.round(from + (v - from) * e); if (q < 1) el._r = requestAnimationFrame(f); else if (v > from) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } })(t0);
 }
 
 
@@ -3357,7 +3303,6 @@ $('edSave').addEventListener('click', function () {
 });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('edOv').hidden) edClose(); });
 function edClick(e) { var b = e.target.closest ? e.target.closest('[data-edit]') : null; if (!b) return; e.stopPropagation(); edOpen(b.getAttribute('data-edit')); }
-$('hist').addEventListener('click', edClick, true);
 $('enList').addEventListener('click', edClick, true);
 /* ---------- Log sheet (L) ---------- */
 var LG = {custom: false, edit: null, arm: false}, LGL = [5, 10, 20, 30, 45], LGMO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

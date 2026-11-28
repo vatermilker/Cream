@@ -71,8 +71,6 @@
 <header>
 <h1><svg class="lgh" viewBox="0 0 160 160" aria-hidden="true"><use href="#lg"/></svg>Creamer</h1>
 <div class="who">
-<span id="hTitle" class="sub" style="margin:0"></span>
-<button id="hBal" class="gear bal" type="button" aria-label="Your LDs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C12 2.5 5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5Z"/></svg><span id="hBalN">0</span></button>
 <button id="gear" class="gear" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </div>
 </header>
@@ -81,27 +79,22 @@
 <section class="card" id="guestBar" hidden><h2>Guest mode</h2><p class="sub" style="margin:0 0 10px">Saved on this device only. Create a free account to keep your data, get +100 LDs and unlock friends, duels, crews and rewards.</p><div class="row"><button type="button" class="go" id="gbUp">Create account</button><button type="button" id="gbIn">Log in</button></div></section>
 <div id="nudgeBar" hidden></div>
 <section class="card hero">
-<div class="hrow"><div class="htxt">
-<div style="font-size:18px">Time since last load</div>
-<div class="big" id="hSince">–</div>
-</div>
+<div class="hrow">
 <div class="tank" id="tank" aria-label="Tank level"><svg viewBox="0 0 80 132" aria-hidden="true"><defs><clipPath id="tclip"><rect x="8" y="10" width="64" height="114" rx="24"/></clipPath></defs>
 <rect class="tg" x="5" y="7" width="70" height="120" rx="27"/>
 <g clip-path="url(#tclip)"><g id="tLiq" style="transform:translateY(124px)"><g id="tRot"><g class="twv b"><path d="M-120 2Q-110 -4 -100 2T-80 2T-60 2T-40 2T-20 2T0 2T20 2T40 2T60 2T80 2T100 2T120 2T140 2T160 2T180 2T200 2V200H-120Z"/></g><g class="twv f"><path d="M-120 0Q-105 -7 -90 0T-60 0T-30 0T0 0T30 0T60 0T90 0T120 0T150 0T180 0T210 0V200H-120Z"/></g></g><g class="tbub" id="tBub"><circle cx="22" cy="0" r="2.4"/><circle cx="36" cy="0" r="1.5"/><circle cx="50" cy="0" r="2.8"/><circle cx="60" cy="0" r="1.7"/><circle cx="29" cy="0" r="1.2"/></g></g></g>
 <path class="tm" d="M60 38h8M60 67h8M60 96h8"/><path class="tgl" d="M18 30C18 22 22 18 28 16"/>
 </svg><div class="tpc" id="tPct">100%</div><div class="tsub" id="tSub">Full</div></div>
 </div>
-<p class="sub" id="hLast"></p>
 <button type="button" class="rxh" id="rxHome" hidden></button>
 <div class="hact"><button class="logb" id="add" type="button" hidden aria-label="Log a past session"><span class="hb1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Log past</span><span class="hb2">already happened</span></button><div id="runBox"><button type="button" class="go" id="runGo" aria-label="Start now, counts live"><span class="hb1"><i class="livedot" aria-hidden="true"></i>Start now</span><span class="hb2">counts live</span></button><div id="runOn" hidden><div class="runl"><i class="livedot" aria-hidden="true"></i>Live</div><div class="runt" id="runT">0:00</div><div class="runb"><button type="button" class="go" id="runStop">Stop and save</button><button type="button" id="runX">Cancel</button></div></div></div></div>
 <p class="note runhint" id="runHint" hidden>Start now counts the time for you. Tap Stop when you are done.</p>
 <div id="hStreak"></div>
 </section>
 
-<div class="eyebrow">Today</div>
 <div id="todayBox">
-<section class="card evc" id="evCard" hidden></section>
 <section class="card soft" id="crewHome" hidden></section>
+<section class="card evc" id="evCard" hidden></section>
 <section class="card b" id="dchCard">
 <h2 id="dchH" role="button" tabindex="0" aria-expanded="false">Today's challenge</h2>
 <p class="dsum" id="dchSum"></p>
@@ -109,24 +102,6 @@
 </section>
 </div>
 
-<div class="eyebrow">Recent</div>
-<section class="card">
-<h2>My last sessions</h2>
-<ul id="hist"></ul>
-<div class="row" style="margin-top:8px"><button type="button" id="histMore" hidden>Show more</button><button type="button" id="allBtn">All sessions</button></div>
-</section>
-
-<section class="card b soft">
-<h2>Friends</h2>
-<ul id="hf"></ul>
-</section>
-<section class="card" id="gStat" aria-label="Everyone">
-<h2>Everyone, right now</h2>
-<div class="gs"><div><b id="gsAct">–</b><span>active this week</span></div><div><b id="gsMem">–</b><span>members</span></div></div>
-<div class="gl"><span>Sessions logged by everyone</span><b id="gsLoads">–</b></div>
-<div class="gmeter" role="img" aria-label="Progress to the next milestone"><i id="gsBar"></i></div>
-<p class="sub" id="gsNext"></p>
-</section>
 </div>
 </div>
 
