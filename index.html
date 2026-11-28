@@ -1905,6 +1905,76 @@ html[data-theme] #crewCard .cxkick{height:34px;min-width:34px;padding:0 8px;bord
 html[data-theme] #crewCard .cxadd{width:100%;height:48px;margin:12px 0 0;border-radius:14px;border:1px dashed #3a3a46;background:transparent;color:#d6d6e0;font:700 16px "Barlow Condensed",sans-serif}
 html[data-theme] #crewCard .cxleave{width:100%;height:46px;margin:12px 0 0;border-radius:12px;border:1px solid #2c2c37;background:transparent;color:#b9b9c7;font:700 16px "Barlow Condensed",sans-serif}
 .mtw{animation:mtw 2.6s linear infinite}@keyframes mtw{to{transform:translateX(40px)}}html.nofx .mtw{animation:none}
+/* Live now */
+.lnf{display:flex;gap:6px}
+html[data-theme] #frE .lnf button{height:38px;width:auto;margin:0;padding:0 14px;border-radius:999px;border:1px solid #2c2c37;background:#121217;color:#f4f4f7;font:700 15px "Barlow Condensed",sans-serif;box-shadow:none;text-transform:none;letter-spacing:0}
+html[data-theme] #frE .lnf button[aria-pressed="true"]{border-color:#e11d48;background:#2a0f17}
+#frE .lnf button span{color:#b9b9c7}
+.lnr{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lnr::-webkit-scrollbar{display:none}
+.lnc{flex:none;width:min(330px,calc(100vw - 56px));height:390px;scroll-snap-align:start;cursor:pointer;border-radius:24px;outline-offset:2px}
+.lnr .lnc:only-child{width:100%}
+.lnc>.fduel{height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.lnc>.fduel .fdrow{flex:1;align-items:center}
+.lnc .fdlead{margin-top:auto}
+.lnc .fduel.hot{border-color:#e11d48}
+.lnbt{display:flex;gap:8px;margin-top:12px}
+html[data-theme] .lnbt button{flex:1;height:48px;width:auto;margin:0;border-radius:14px;border:1px solid #3a3a46;background:#16161c;color:#fff;font:700 17px "Barlow Condensed",sans-serif;box-shadow:none;text-transform:none;letter-spacing:0}
+html[data-theme] .lnbt button.go{background:#e11d48;border-color:#e11d48}
+.lncrw{flex:1;display:flex;gap:14px;align-items:center;margin-top:8px;min-height:0}
+.cxtk.lntk,.lninv .fqtk{flex:none}
+.cxtk{position:relative;display:inline-block}
+.cxtkl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.lntk .cxtkl b{font:400 36px/.9 "Bebas Neue",sans-serif}
+.cxtkl em{font-style:normal;opacity:.55}
+.lncri{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lncn{font:400 30px/1 "Bebas Neue",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.lncri>small{font-size:13px;color:#b9b9c7;margin-bottom:4px}
+.lncm{display:flex;align-items:center;gap:7px;padding:3px 0}
+.lncm>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lncm b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lncm i{height:5px;border-radius:3px;background:#1f1f27;overflow:hidden;display:block}
+.lncm u{display:block;height:100%;background:linear-gradient(90deg,#cfc6b4,#fff);text-decoration:none}
+.lncm>em{font:400 20px/1 "Bebas Neue",sans-serif;font-style:normal}
+.lncrb{display:flex;justify-content:space-between;margin-top:10px;font-size:16px;font-weight:700}
+.lncrb span:first-child{color:#ff6b88}.lncrb span:last-child{color:#d6d6e0}
+.cxav{border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#ff4d73,#9d0f30 70%);display:inline-flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-style:normal;color:#fff}
+.lninv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.lninv p,.lnempty p{margin:0;font-size:15px;color:#d6d6e0}
+.lnempty{justify-content:center;align-items:center;text-align:center;gap:8px}
+.lndots{display:flex;justify-content:center;gap:6px;margin-top:-4px}
+.lndots i{width:6px;height:6px;border-radius:3px;background:#3a3a46;transition:width .2s}
+.lndots i.on{width:18px;background:#e11d48}
+.lnadd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[data-theme] #frE .lnadd button{height:48px;width:auto;margin:0;border-radius:14px;border:1px dashed #3a3a46;background:transparent;color:#d6d6e0;font:700 15px "Barlow Condensed",sans-serif;box-shadow:none;text-transform:none;letter-spacing:0}
+html[data-theme] #frE .lnadd button:disabled{opacity:.4}
+html[data-theme] #frE .lnarch{display:flex;align-items:center;gap:12px;width:100%;height:auto;min-height:60px;margin:0;padding:8px 14px;border-radius:16px;border:1px solid #2c2c37;background:#121217;color:#f4f4f7;text-align:left;box-shadow:none;text-transform:none;letter-spacing:0;font-family:"Barlow Condensed",sans-serif}
+#frE .lnarch>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+#frE .lnarch b{font-size:17px}#frE .lnarch small{font-size:13.5px;color:#b9b9c7;font-weight:500}
+#frE .lnarch>i{font-style:normal;font-size:24px;color:#b9b9c7}
+.fbars>button:only-child{grid-column:1/-1}
+/* duel detail + archive */
+#duView{color:#f4f4f7}
+html[data-theme] #duView .cxh,html[data-theme] #crewCard .cxh{margin:0 0 10px!important;font:400 34px/1 "Bebas Neue",sans-serif!important;letter-spacing:1px!important;color:#f4f4f7!important;text-shadow:none!important}
+#duView .fduel{margin-bottom:12px}
+.dvbar{height:8px;border-radius:4px;background:#1f1f27;overflow:hidden}.dvbar i{display:block;height:100%;background:#e11d48}
+.dvbl{display:flex;justify-content:space-between;gap:8px;margin:6px 0 10px;font-size:13px;color:#b9b9c7}
+.dvkv{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #1f1f27;font-size:16px}.dvkv span{color:#b9b9c7}
+.dvgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
+.dvgrid>div{border-radius:16px;border:1px solid #2c2c37;background:#121217;padding:12px;display:flex;flex-direction:column}
+.dvgrid small{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#b9b9c7}
+.dvgrid b{font:400 40px/1 "Bebas Neue",sans-serif;margin:4px 0}
+.dvgrid span{font-size:13.5px;color:#b9b9c7}
+#duView .cxnote{margin:8px 0 0;font-size:13.5px;color:#b9b9c7;text-align:center}
+html[data-theme] #crewCard .cxback{height:40px;width:auto;margin:0 0 8px;padding:0 12px 0 8px;border-radius:12px;border:1px solid #2c2c37;background:#16161c;color:#f4f4f7;font:700 15px "Barlow Condensed",sans-serif}
+#crewCard .cxarch{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+html[data-theme] #crewCard .cxai{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;border:1px solid #2c2c37;background:#121217;color:#f4f4f7;text-align:left;font-family:"Barlow Condensed",sans-serif}
+#crewCard .cxain{flex:1;min-width:0;display:flex;flex-direction:column}
+#crewCard .cxain b{font:400 24px/1 "Bebas Neue",sans-serif}
+#crewCard .cxain small{font-size:13.5px;color:#b9b9c7}
+#crewCard .cxaf{font:400 28px/1 "Bebas Neue",sans-serif;text-align:right}
+#crewCard .cxaf small{display:block;font:700 11px "Barlow Condensed",sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#b9b9c7}
+html[data-theme] #crewCard .cxgo:disabled{opacity:.4}
 #holo{position:fixed;inset:0;z-index:98;background:rgba(4,4,6,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;perspective:900px;padding:20px}
 #holo[hidden]{display:none}
 .hcard{--hx:50%;--hy:50%;--rx:0deg;--ry:0deg;position:relative;width:min(280px,78vw);aspect-ratio:5/7;border-radius:22px;background:linear-gradient(160deg,#1c1c24,#0d0d12);border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 60px rgba(255,255,255,.12);overflow:hidden;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;animation:hflip 1s cubic-bezier(.2,1.2,.3,1)}
@@ -2677,6 +2747,7 @@ html.nofx .livedot{animation:none}
 
 <div class="ov cmpov" id="cmpOv" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Compete"><div class="cmphd"><button type="button" id="cmpX" aria-label="Close">&#215;</button></div><div id="cmpBody">
 <section class="card crewc" id="crewCard"></section>
+<section class="card soft" id="duView" hidden></section>
 <section class="card soft" id="lgCard"></section>
 <section class="card soft" id="duCard">
 <div class="duhd"><h2 class="duh">Throw down</h2></div>
@@ -5629,7 +5700,7 @@ $('fEmpty').addEventListener('click', function (e) { if (e.target.closest('[data
 /* ===== compete tiles + sheet ===== */
 var CMP = '';
 function cmpOpen(id, who) {
-  CMP = id; ['duCard', 'crewCard', 'lgCard'].forEach(function (k) { $(k).hidden = k !== id; });
+  CMP = id; ['duCard', 'crewCard', 'lgCard', 'duView'].forEach(function (k) { $(k).hidden = k !== id; });
   var o = $('cmpOv'); clearTimeout(o._t); o.classList.remove('out'); o.hidden = false;
   render(); chipAll();
   if (who) { var sel = $('duF'); for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === who) { sel.value = who; chipAll(); } }
@@ -6274,15 +6345,11 @@ function frE() {
   var box = $('frE'); if (!box || !uid || !G) return;
   var list = friendSort(), du = (G.du || []).filter(function (d) { return !d.done; }), act = du.filter(function (d) { return !d.pend; }), pend = du.filter(function (d) { return d.pend; });
   var key = [FRSEG, F.join(','), JSON.stringify(du.map(function (d) { var v = d.pend ? 0 : frDuelVals(d); return [d.cid || d.id, d.pend, v.me, v.th, Math.floor((v.lm || 0) * 50), Math.floor((v.lt || 0) * 50)]; })), list.map(function (f) { var u = f.u; return f.n + (u && !u.priv ? (u.entries || []).length + ':' + Math.floor(tankOf(u.entries, u.th) * 30) : 'p'); }).join(','), E.length, Math.floor(tankOf(E) * 30), $('ctCr').textContent, $('ctCrS').textContent, $('ctLg').textContent, P.dname || ''].join('|');
-  if (key === FRE_K) return; FRE_K = key;
+  key += '|' + lnKey(); if (key === FRE_K) return; FRE_K = key;
   if (!list.length) { box.innerHTML = ''; return; }
   var h = frStories(list);
-  h += '<div class="fsec"><span>Live duels</span><small>' + du.length + ' of 3</small></div>';
-  act.forEach(function (d, i) { h += i === 0 ? frDuelBig(d) : frDuelSlim(d); });
-  pend.forEach(function (d) { h += frDuelPend(d); });
-  for (var s = du.length; s < 3; s++) h += '<button type="button" class="fslot" data-cmp="duCard">+ Start a duel<small>' + (3 - du.length) + (3 - du.length === 1 ? ' slot' : ' slots') + ' left</small></button>';
-  var cb = $('ctCrB'), pc = cb && !cb.hidden && cb.firstChild ? cb.firstChild.style.width : '';
-  h += '<div class="fbars"><button type="button" class="fbar" data-cmp="crewCard"><span class="fbt">' + (pc ? '<span class="fbtank"><i style="width:' + esc(pc) + '"></i></span>' : '') + '<b>' + esc($('ctCr').textContent) + '</b><small>' + esc($('ctCrS').textContent) + '</small></span><i class="fgo" aria-hidden="true">&#8250;</i></button>' +
+  h += lnSection(act, pend);
+  h += '<div class="fbars">' +
     '<button type="button" class="fbar" data-cmp="lgCard"><span class="fbt"><b>' + esc($('ctLg').textContent || 'Weekly league') + '</b><small>' + esc($('ctLgS').textContent) + '</small></span><i class="fgo" aria-hidden="true">&#8250;</i></button></div>';
   h += '<div class="fsec"><span>Leaderboard</span><small>Tap a friend to open</small></div>' + frLB(list);
   box.innerHTML = h;
@@ -6520,77 +6587,99 @@ chipAll = function () { ['crGoal', 'crInv', 'crGoalSet'].forEach(chipify); };
   };
 })();
 try { lvShow(); } catch (e) {}
-/* ---------- Crew tank v2: name, description, up to 30, loads/sessions/minutes, optional deadline ---------- */
-var CX = {q: '', mem: [], unit: 'l', gi: 2, dl: 0, addQ: '', addOpen: false, kick: '', need: false};
+/* ---------- Crew tanks v3: up to 3 live tanks, archive of filled ones ---------- */
+var CX = {q: '', mem: [], unit: 'l', gi: 2, dl: 0, addQ: '', addOpen: false, kick: '', need: false, sel: 'new', pick: false, from: ''};
+var CREWS = {ok: true, inv: [], list: []}, CXDONE = {};
 var CXG = [10, 25, 50, 100], CXGM = [60, 300, 600, 1200], CXDL = [[0, 'None'], [7, '1 week'], [14, '2 weeks'], [30, '1 month'], ['c', 'Pick']];
 var CXU = {l: ['Loads', 'loads', 'load'], n: ['Sessions', 'sessions', 'session'], m: ['Minutes', 'minutes', 'minute']};
-function cxCount(es, unit, a, b) {
-  var s = 0; (es || []).forEach(function (x) { if (x.t < a || (b && x.t > b)) return; if (unit === 'l') { if (x.rel) s++; } else if (unit === 'm') s += +x.dur || 0; else s++; }); return s;
-}
+function cxCount(es, unit, a, b) { var s = 0; (es || []).forEach(function (x) { if (x.t < a || (b && x.t > b)) return; if (unit === 'l') { if (x.rel) s++; } else if (unit === 'm') s += +x.dur || 0; else s++; }); return s; }
 function cxFmt(v, unit) { return unit === 'm' ? (v >= 60 ? Math.floor(v / 60) + 'h' + (v % 60 ? ' ' + (v % 60) + 'm' : '') : v + 'm') : String(v); }
 function cxUnitTxt(unit, v) { var u = CXU[unit] || CXU.n; return v === 1 ? u[2] : u[1]; }
+function cxEnd(c) { var e = 0; if (c.dl) e = c.dl; if (c.done && (!e || c.done < e)) e = c.done; return e; }
+function cxMine(c) { var me = (c.members || []).filter(function (m) { return m.me; })[0]; return cxCount(E, c.unit, Math.max(c.st || 0, me ? me.j || 0 : 0), cxEnd(c)); }
+function cxIn(c) { return (c.members || []).filter(function (m) { return m.st === 'in'; }); }
+function cxTot(c) { return cxIn(c).reduce(function (s, m) { return s + (m.me ? cxMine(c) : m.c); }, 0); }
+function cxSt(c) { var tot = cxTot(c), full = tot >= c.goal, over = !full && !!c.dl && Date.now() > c.dl; return {tot: tot, full: full || !!c.filled, over: over || (!!c.done && !c.filled && tot < c.goal), live: !full && !over && !c.done && !c.filled}; }
+function cxLive() { return CREWS.list.filter(function (c) { return cxSt(c).live; }); }
+function cxArch() { return CREWS.list.filter(function (c) { return !cxSt(c).live; }).sort(function (a, b) { return (b.done || b.dl || b.st) - (a.done || a.dl || a.st); }); }
+function cxById(id) { return CREWS.list.filter(function (c) { return String(c.id) === String(id); })[0]; }
+function cxSync() { var a = cxLive()[0]; CREW = a ? Object.assign({ok: CREWS.ok, inv: CREWS.inv}, a) : {ok: CREWS.ok, inv: CREWS.inv}; }
+function cxDemoAll() {
+  var a = null; try { a = JSON.parse(localStorage.getItem(ukey('crews')) || 'null'); } catch (e) {}
+  if (!a) { a = []; var d = crewDemoGet(); if (d) { if (!d.unit) { d.unit = 'n'; d.st = crewWeek().a; } d.id = d.id || Date.now(); a.push(d); } cxDemoPut(a); crewDemoPut(null); }
+  return a;
+}
+function cxDemoPut(a) { try { localStorage.setItem(ukey('crews'), JSON.stringify(a)); } catch (e) {} }
+function cxDemoEdit(id, f) { var a = cxDemoAll(); a.forEach(function (d) { if (String(d.id) === String(id)) f(d); }); cxDemoPut(a.filter(function (d) { return !d.gone; })); }
 crewLoad = async function () {
   if (!uid) return;
   crewAt = Date.now();
   if (!CLOUD) {
-    var d = crewDemoGet();
-    if (!d) { CREW = {ok: true, inv: []}; return; }
-    if (!d.unit) { d.unit = 'n'; d.st = crewWeek().a; d.mine = true; d.members = d.members || []; crewDemoPut(d); }
-    CREW = {ok: true, inv: [], id: d.id || 1, name: d.name, desc: d.desc || '', unit: d.unit, goal: d.goal, dl: d.dl || 0, st: d.st, mine: true,
-      members: [{n: P.name || 'you', me: true, st: 'in', c: 0, j: d.st}].concat(d.members.filter(function (n) { return api.find(n); }).map(function (n) {
-        var u = api.find(n); return {n: n, me: false, st: 'in', j: d.st, c: u && !u.priv ? cxCount(u.entries, d.unit, d.st, d.dl) : 0};
-      }))};
-    return;
+    CREWS = {ok: true, inv: [], list: cxDemoAll().map(function (d) {
+      return {id: d.id, name: d.name, desc: d.desc || '', unit: d.unit, goal: d.goal, dl: d.dl || 0, st: d.st, done: d.done || 0, filled: !!d.filled, mine: true,
+        members: [{n: P.name || 'you', me: true, st: 'in', c: 0, j: d.st}].concat((d.members || []).filter(function (n) { return api.find(n); }).map(function (n) {
+          var u = api.find(n); return {n: n, me: false, st: 'in', j: d.st, c: u && !u.priv ? cxCount(u.entries, d.unit, d.st, cxEnd({dl: d.dl, done: d.done})) : 0};
+        }))};
+    })};
+    cxSync(); return;
   }
   try {
-    var r = await sb.rpc('my_crew2'); if (r.error) { CX.need = true; throw r.error; }
+    var r = await sb.rpc('my_crews3'); if (r.error) { CX.need = true; throw r.error; }
     CX.need = false;
     var iv = await sb.rpc('my_crew_invites'); if (iv.error) throw iv.error;
-    var rows = r.data || [], c = {ok: true, inv: (iv.data || []).map(function (x) { return {id: x.crew_id, name: x.name, from: x.from_name, cnt: x.members}; })};
-    if (rows.length) {
-      var x0 = rows[0]; c.id = x0.crew_id; c.name = x0.name; c.desc = x0.descr || ''; c.unit = x0.unit || 'n'; c.goal = x0.goal; c.dl = x0.deadline ? new Date(x0.deadline).getTime() : 0; c.st = new Date(x0.started_at).getTime(); c.mine = x0.owner_me;
-      c.members = rows.map(function (x) { if (x.display_name) { try { DNC[x.username] = x.display_name; } catch (e) {} } return {n: x.username, dn: x.display_name || '', me: x.is_me, st: x.status, c: x.cnt, j: x.joined_at ? new Date(x.joined_at).getTime() : c.st}; });
-    }
-    CREW = c;
-  } catch (e) { CREW = {ok: false, inv: []}; }
+    var by = {}, order = [];
+    (r.data || []).forEach(function (x) {
+      var c = by[x.crew_id];
+      if (!c) { c = by[x.crew_id] = {id: x.crew_id, name: x.name, desc: x.descr || '', unit: x.unit || 'n', goal: x.goal, dl: x.deadline ? new Date(x.deadline).getTime() : 0, st: new Date(x.started_at).getTime(), done: x.done_at ? new Date(x.done_at).getTime() : 0, filled: !!x.filled, mine: x.owner_me, members: []}; order.push(c); }
+      if (x.display_name) { try { DNC[x.username] = x.display_name; } catch (e) {} }
+      c.members.push({n: x.username, dn: x.display_name || '', me: x.is_me, st: x.status, c: x.cnt, j: x.joined_at ? new Date(x.joined_at).getTime() : c.st});
+    });
+    CREWS = {ok: true, inv: (iv.data || []).map(function (x) { return {id: x.crew_id, name: x.name, from: x.from_name, cnt: x.members}; }), list: order};
+  } catch (e) { CREWS = {ok: false, inv: [], list: []}; }
+  cxSync();
 };
-function cxMyCount() { if (!CREW || !CREW.members) return 0; var me = CREW.members.filter(function (m) { return m.me; })[0]; return cxCount(E, CREW.unit, Math.max(CREW.st || 0, me ? me.j || 0 : 0), CREW.dl); }
-crewTotal = function () { return crewMembersIn().reduce(function (s, m) { return s + (m.me ? cxMyCount() : m.c); }, 0); };
-myWeekCount = function () { return cxMyCount(); };
-function cxState() { var tot = crewTotal(), full = tot >= CREW.goal, over = !full && CREW.dl && Date.now() > CREW.dl; return {tot: tot, full: full, over: over}; }
+crewMembersIn = function () { return CREW && CREW.members ? cxIn(CREW) : []; };
+crewTotal = function (c) { c = c || CREW; return c && c.members ? cxTot(c) : 0; };
+myWeekCount = function () { return CREW && CREW.members ? cxMine(CREW) : 0; };
+function cxState(c) { return cxSt(c || CREW); }
 crewCheck = function () {
-  if (!CREW || !CREW.members) return;
-  G.crin = 1;
-  var s = cxState(), key = 'c' + CREW.id + ':' + CREW.name;
-  G.crdone = G.crdone || {};
-  if (s.full && !G.crdone[key]) {
-    G.crdone[key] = 1; G.crw = (G.crw || 0) + 1; G.pas = G.pas || {}; G.pas.init = 1; saveG();
-    paAdd('c', CREW.name || 'Your crew', Date.now(), {goal: CREW.goal, unit: CREW.unit});
-    notify({id: 'crew:' + key, title: 'Crew tank is full!', text: CREW.name + ' hit ' + cxFmt(CREW.goal, CREW.unit) + ' ' + cxUnitTxt(CREW.unit, CREW.goal) + '. Everyone gets the ' + CREW.name + ' award.', go: function () { cmpOpen('crewCard'); }});
-    toast('Crew tank full!'); splash('save'); wet('big'); buzz([30, 40, 30, 40, 80]);
-    return true;
-  }
+  if (!CREWS.list.length) return;
+  G.crin = 1; G.crdone = G.crdone || {}; var hit = false;
+  CREWS.list.forEach(function (c) {
+    var s = cxSt(c), key = 'c' + c.id + ':' + c.name;
+    if (CLOUD && !c.done && (s.full || s.over) && !CXDONE[c.id]) { CXDONE[c.id] = 1; sb.rpc('crew_done', {p_crew: c.id}).then(function () {}, function () {}); }
+    if (!CLOUD && !c.done && (s.full || s.over)) cxDemoEdit(c.id, function (d) { d.done = Date.now(); d.filled = s.full; });
+    if (s.full && !G.crdone[key]) {
+      G.crdone[key] = 1; G.crw = (G.crw || 0) + 1; G.pas = G.pas || {}; G.pas.init = 1; saveG(); hit = true;
+      paAdd('c', c.name || 'Your crew', Date.now(), {goal: c.goal, unit: c.unit});
+      notify({id: 'crew:' + key, title: 'Crew tank is full!', text: c.name + ' hit ' + cxFmt(c.goal, c.unit) + ' ' + cxUnitTxt(c.unit, c.goal) + '. Everyone gets the ' + c.name + ' award.', go: function () { lnOpenCrew(c.id); }});
+    }
+  });
+  if (hit) { toast('Crew tank full!'); splash('save'); wet('big'); buzz([30, 40, 30, 40, 80]); }
+  return hit;
 };
-function cxPool() { var a = F.slice(); try { (api.all ? api.all() : []).forEach(function (n) { if (a.indexOf(n) < 0) a.push(n); }); } catch (e) {} return a; }
+function cxPool() { return F.slice(); }
 function cxName(n) { var d = (typeof frName === 'function' ? frName(n) : n) || n; return String(d); }
 function cxAv(n, s) { var d = cxName(n); return '<i class="cxav" style="width:' + s + 'px;height:' + s + 'px;font-size:' + Math.round(s * .52) + 'px">' + esc(d.charAt(0).toUpperCase()) + '</i>'; }
 function cxTank(lv, w, h, big, small) { return '<div class="cxtk">' + frTank(lv, true, w, h) + '<div class="cxtkl"><b>' + big + '</b><span>' + small + '</span></div></div>'; }
 function cxSugs(q, taken) {
-  q = clean(q || ''); var pool = q ? cxPool() : F.slice(), out = pool.filter(function (n) { return taken.indexOf(n) < 0 && n !== P.name && (!q || n.indexOf(q) >= 0 || cxName(n).toLowerCase().indexOf(q) >= 0); }).slice(0, 8);
+  q = clean(q || ''); var pool = cxPool(), out = pool.filter(function (n) { return taken.indexOf(n) < 0 && n !== P.name && (!q || n.indexOf(q) >= 0 || cxName(n).toLowerCase().indexOf(q) >= 0); }).slice(0, 8);
   var h = out.map(function (n) { var d = cxName(n); return '<button type="button" data-cxadd="' + esc(n) + '">' + cxAv(n, 32) + '+ ' + esc(d) + (d !== n ? ' <small>@' + esc(n) + '</small>' : '') + '</button>'; }).join('');
   if (q.length >= 3 && out.indexOf(q) < 0 && taken.indexOf(q) < 0 && q !== P.name) h = '<button type="button" class="cxdash" data-cxadd="' + esc(q) + '">Add @' + esc(q) + '</button>' + h;
   return h;
 }
 function cxGoals() { return CX.unit === 'm' ? CXGM : CXG; }
-function cxGoalVal() { if (CX.gi === 4) { var v = Math.round(+($('cxGoalN') || {}).value || 0); return v >= 1 && v <= 100000 ? v : 0; } return cxGoals()[CX.gi]; }
-function cxDlVal() { var d = CXDL[CX.dl] ? CXDL[CX.dl][0] : 0; if (d === 'c') { var v = ($('cxDlD') || {}).value; if (!v) return -1; var t = new Date(v + 'T23:59:00').getTime(); return t > Date.now() ? t : -1; } return d ? Date.now() + d * 864e5 : 0; }
-function cxNew() {
-  var name = ($('cxName') || {}).value || CX.name || '', g = cxGoalVal(), ul = CXU[CX.unit][1];
-  var h = '';
-  if (CREW.inv && CREW.inv.length) h += CREW.inv.map(function (x) {
+function cxGoalVal() { if (CX.gi === 4) { var v = Math.round(+($('cxGoalN') || {}).value || +CX.gn || 0); return v >= 1 && v <= 100000 ? v : 0; } return cxGoals()[CX.gi]; }
+function cxDlVal() { var d = CXDL[CX.dl] ? CXDL[CX.dl][0] : 0; if (d === 'c') { var v = ($('cxDlD') || {}).value || CX.dld; if (!v) return -1; var t = new Date(v + 'T23:59:00').getTime(); return t > Date.now() ? t : -1; } return d ? Date.now() + d * 864e5 : 0; }
+function cxInvHtml() {
+  return (CREWS.inv || []).map(function (x) {
     return '<div class="cxinv"><div><b>' + esc(x.name) + '</b><span>' + (x.from ? esc(cxName(x.from)) + ' invited you' : 'You are invited') + ' · ' + x.cnt + (x.cnt === 1 ? ' member' : ' members') + '</span></div><div class="cxinvb"><button type="button" class="cxjoin" data-cra="' + x.id + '">Join</button><button type="button" data-crd="' + x.id + '">Decline</button></div></div>';
   }).join('');
-  h += '<h2 class="cxh">Start a crew</h2>' +
+}
+function cxNew() {
+  var name = CX.name || '', g = cxGoalVal(), ul = CXU[CX.unit][1], full3 = cxLive().length >= 3;
+  var h = cxInvHtml() + '<h2 class="cxh">Start a crew tank</h2>' +
+    (full3 ? '<p class="cxmsg">You are in 3 live tanks. Fill one or leave one to start another.</p>' : '') +
     '<div class="cxpost"><span id="cxTkN">' + cxTank(0, 150, 210, '0<em>/' + esc(g ? cxFmt(g, CX.unit) : '?') + '</em>', ul) + '</span><div class="cxpt" id="cxPT">' + esc(name.trim() || 'Your crew') + '</div><div class="cxps">Fill it and everyone gets a tank award with this name</div></div>' +
     '<span class="cxk">Name</span><input type="text" id="cxName" class="cxname" maxlength="30" placeholder="The Boys" aria-label="Crew name" value="' + esc(name) + '" autocomplete="off">' +
     '<textarea id="cxDesc" class="cxdesc" maxlength="140" rows="2" placeholder="Description (optional)" aria-label="Description">' + esc(CX.desc || '') + '</textarea>' +
@@ -6604,147 +6693,271 @@ function cxNew() {
     '<span class="cxk">Deadline</span><div class="cxseg c5">' + CXDL.map(function (d, i) { return '<button type="button" data-cxd="' + i + '" aria-pressed="' + (CX.dl === i) + '">' + d[1] + '</button>'; }).join('') + '</div>' +
     (CXDL[CX.dl] && CXDL[CX.dl][0] === 'c' ? '<div class="cxcust"><input type="date" id="cxDlD" min="' + ymd(new Date(Date.now() + 864e5)) + '" aria-label="Deadline date" value="' + esc(CX.dld || '') + '"></div>' : '') +
     '<p class="cxnote">Every ' + CXU[CX.unit][2] + ' anyone in the crew logs fills the tank. ' + (CX.dl ? 'Fill it before the deadline.' : 'No deadline: it stays open until it is full.') + '</p>' +
-    '<button type="button" class="cxgo" id="cxMake">START ' + esc((name.trim() || 'the crew').toUpperCase()) + '</button>' +
-    '<p class="cxnote c">Everyone gets an invite. The crew starts with whoever joins.</p>';
+    '<button type="button" class="cxgo" id="cxMake"' + (full3 ? ' disabled' : '') + '>START ' + esc((name.trim() || 'the crew').toUpperCase()) + '</button>' +
+    '<p class="cxnote c">Everyone gets an invite. The tank starts with whoever joins. You can be in 3 live tanks at a time.</p>';
   return h;
 }
-function cxPage() {
-  var s = cxState(), ms = CREW.members, u = CREW.unit, g = CREW.goal, lv = Math.min(1, s.tot / g), ul = cxUnitTxt(u, g).toUpperCase();
-  var line = s.full ? 'Full! Everyone gets the award' : s.over ? 'Ended ' + cxFmt(g - s.tot, u) + ' short' : cxFmt(g - s.tot, u) + ' to go';
-  var sub = CREW.dl ? (Date.now() < CREW.dl ? 'Ends in ' + fmtGap(CREW.dl - Date.now()) : 'Deadline passed') : 'No deadline';
-  var ins = crewMembersIn(), rows = ms.map(function (m) { return {m: m, c: m.st === 'in' ? (m.me ? cxMyCount() : m.c) : -1}; }).sort(function (a, b) { return b.c - a.c; });
+function cxDate(t) { var d = new Date(t); return d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''); }
+function cxPage(c) {
+  var s = cxSt(c), ms = c.members, u = c.unit, g = c.goal, lv = Math.min(1, s.tot / g), ul = cxUnitTxt(u, g).toUpperCase();
+  var line = s.full ? 'Filled!' : s.over ? 'Ended ' + cxFmt(g - s.tot, u) + ' short' : cxFmt(g - s.tot, u) + ' to go';
+  var sub = s.live ? (c.dl ? 'Ends in <span data-cxend="' + c.dl + '">' + cdTxt(c.dl - Date.now()) + '</span>' : 'No deadline') : (s.full ? 'Filled ' + cxDate(c.done || Date.now()) : 'Ended ' + cxDate(c.dl || c.done || Date.now())) + ' · started ' + cxDate(c.st);
+  var ins = cxIn(c), rows = ms.map(function (m) { return {m: m, c: m.st === 'in' ? (m.me ? cxMine(c) : m.c) : -1}; }).sort(function (a, b) { return b.c - a.c; });
   var top = Math.max(1, rows.length ? rows[0].c : 1), r = 0;
-  var h = '<div class="cxtop"><h2 class="cxh">' + esc(CREW.name) + '</h2>' + (CREW.desc ? '<p class="cxd">' + esc(CREW.desc) + '</p>' : '') + '</div>' +
+  var h = (CX.from ? '<button type="button" class="cxback" data-cxsel="' + CX.from + '">&#8249; ' + (CX.from === 'arch' ? 'Filled tanks' : 'Back') + '</button>' : '') +
+    '<div class="cxtop"><h2 class="cxh">' + esc(c.name) + '</h2>' + (c.desc ? '<p class="cxd">' + esc(c.desc) + '</p>' : '') + '</div>' +
     '<div class="cxbig">' + cxTank(lv, 170, 250, cxFmt(Math.min(s.tot, g), u) + '<em>/' + cxFmt(g, u) + '</em>', ul) + '<div class="cxln' + (s.full ? ' ok' : '') + '">' + line + '</div><div class="cxsub">' + sub + '</div></div>' +
-    '<div class="cxaw"><span class="cxmed"><i></i></span><span><b>' + esc(CREW.name) + '</b> tank award for all ' + ins.length + (s.full ? '. Unlocked.' : ' when it is full') + '</span></div>' +
+    '<div class="cxaw"><span class="cxmed"><i></i></span><span><b>' + esc(c.name) + '</b> tank award for all ' + ins.length + (s.full ? '. Unlocked.' : s.over ? '. Missed this time.' : ' when it is full') + '</span></div>' +
     '<div class="cxlist"><div class="cxlh"><span class="cxk">Contributions</span><small>' + ins.length + ' of 30 in</small></div>' +
     rows.map(function (x) {
-      var m = x.m, nm = m.me ? 'You' : (m.dn || cxName(m.n)), kick = CREW.mine && !m.me ? '<button type="button" class="cxkick" data-cxkick="' + esc(m.n) + '" aria-label="Remove ' + esc(nm) + '">' + (CX.kick === m.n ? 'Remove?' : '&#215;') + '</button>' : '';
+      var m = x.m, nm = m.me ? 'You' : (m.dn || cxName(m.n)), kick = c.mine && !m.me && s.live ? '<button type="button" class="cxkick" data-cxkick="' + esc(m.n) + '" aria-label="Remove ' + esc(nm) + '">' + (CX.kick === m.n ? 'Remove?' : '&#215;') + '</button>' : '';
       if (x.c < 0) return '<div class="cxr inv"><span class="cxrk"></span>' + cxAv(m.n, 34) + '<span class="cxrn"><b>' + esc(nm) + '</b><small>Invited, not joined yet</small></span>' + kick + '</div>';
       r++;
       return '<div class="cxr' + (m.me ? ' me' : '') + '"><span class="cxrk">' + r + '</span>' + cxAv(m.n, 34) + '<span class="cxrn"><b>' + esc(nm) + '</b><span class="cxbar"><i style="width:' + Math.round(x.c / top * 100) + '%"></i></span></span><span class="cxrc"><b>' + cxFmt(x.c, u) + '</b><small>' + (s.tot ? Math.round(x.c / s.tot * 100) : 0) + '%</small></span>' + kick + '</div>';
     }).join('') + '</div>';
-  if (CREW.mine && ms.length < 30 && !s.full) {
-    h += '<button type="button" class="cxadd" id="cxAddT">' + (CX.addOpen ? 'Done adding' : '+ Add members') + '</button>';
-    if (CX.addOpen) h += '<div class="cxq"><span>@</span><input type="text" id="cxAQ" placeholder="type a username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" aria-label="Add by username" value="' + esc(CX.addQ) + '"></div><div class="cxsug" id="cxASug">' + cxSugs(CX.addQ, ms.map(function (m) { return m.n; })) + '</div>';
-  } else if (!CREW.mine && !s.full) h += '<p class="cxnote c">Only the person who started the crew can add or remove members.</p>';
-  h += (s.full || s.over ? '<button type="button" class="cxgo" id="cxEnd">START A NEW CREW</button>' : '') + '<button type="button" class="cxleave" id="cxLeave">Leave crew</button>';
+  if (s.live) {
+    if (c.mine && ms.length < 30) {
+      h += '<button type="button" class="cxadd" id="cxAddT">' + (CX.addOpen ? 'Done adding' : '+ Add members') + '</button>';
+      if (CX.addOpen) h += '<div class="cxq"><span>@</span><input type="text" id="cxAQ" placeholder="type a username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" aria-label="Add by username" value="' + esc(CX.addQ) + '"></div><div class="cxsug" id="cxASug">' + cxSugs(CX.addQ, ms.map(function (m) { return m.n; })) + '</div>';
+    } else if (!c.mine) h += '<p class="cxnote c">Only the person who started the tank can add or remove members.</p>';
+    h += '<button type="button" class="cxleave" id="cxLeave">Leave this tank</button>';
+  } else h += '<button type="button" class="cxleave" id="cxLeave">Remove from my archive</button>';
   return h;
+}
+function cxArchHtml() {
+  var a = cxArch();
+  return '<h2 class="cxh">Filled tanks</h2><p class="cxnote">Every tank you finished stays here. Tap one to see who poured what.</p>' +
+    (a.length ? '<div class="cxarch">' + a.map(function (c) {
+      var s = cxSt(c);
+      return '<button type="button" class="cxai" data-cxsel="' + c.id + '" data-cxfrom="arch">' + frTank(Math.min(1, s.tot / c.goal), true, 44, 68) + '<span class="cxain"><b>' + esc(c.name) + '</b><small>' + (s.full ? 'Filled ' + cxDate(c.done || Date.now()) : 'Missed · ' + cxFmt(s.tot, c.unit) + ' of ' + cxFmt(c.goal, c.unit)) + ' · ' + cxIn(c).length + ' people</small></span><span class="cxaf">' + cxFmt(Math.min(s.tot, c.goal), c.unit) + '<small>' + cxUnitTxt(c.unit, c.goal) + '</small></span></button>';
+    }).join('') + '</div>' : '<p class="cxnote" style="margin-top:14px">No finished tanks yet.</p>');
 }
 renderCrew = function () {
   if (!uid) return;
   var el = $('crewCard'), hm0 = $('crewHome');
-  if (!CREW) { el.innerHTML = '<h2 class="cxh">Crew tank</h2><p class="cxnote">Loading…</p>'; hm0.hidden = true; if (!crewAt) crewLoad().then(renderCrew); return; }
-  if (!CREW.ok) { el.innerHTML = '<h2 class="cxh">Crew tank</h2><p class="cxnote">' + (CX.need ? 'Crews need the latest database update (crew_v2.sql).' : 'Crews are not available right now.') + '</p>'; hm0.hidden = true; return; }
-  crewCheck();
+  if (!crewAt) { el.innerHTML = '<h2 class="cxh">Crew tank</h2><p class="cxnote">Loading…</p>'; hm0.hidden = true; crewLoad().then(render); return; }
+  if (!CREWS.ok) { el.innerHTML = '<h2 class="cxh">Crew tank</h2><p class="cxnote">' + (CX.need ? 'Crew tanks need the latest database update (crew_v3.sql).' : 'Crews are not available right now.') + '</p>'; hm0.hidden = true; try { renderCompete(); } catch (e) {} return; }
+  crewCheck(); cxSync();
   var keep = document.activeElement && el.contains(document.activeElement) ? document.activeElement.id : '', pos = keep && document.activeElement.selectionStart;
-  var h = CREW.members ? cxPage() : cxNew();
+  var c = CX.sel !== 'new' && CX.sel !== 'arch' ? cxById(CX.sel) : null;
+  var h = CX.sel === 'arch' ? cxArchHtml() : c ? cxPage(c) : cxNew();
   if (crewMsg) h += '<p class="cxmsg" role="status">' + esc(crewMsg) + '</p>';
   el.innerHTML = h;
   if (keep && $(keep)) { var k = $(keep); k.focus({preventScroll: true}); try { if (pos != null) k.setSelectionRange(pos, pos); } catch (e) {} }
-  if (CREW.members) {
-    var s = cxState();
-    hm0.hidden = false;
-    hm0.innerHTML = '<div class="chm"><div class="chm-t"><span class="eyb">Crew tank</span><b>' + esc(CREW.name) + '</b><span>' + (s.full ? 'Full! Award unlocked' : cxFmt(s.tot, CREW.unit) + ' of ' + cxFmt(CREW.goal, CREW.unit) + ' ' + cxUnitTxt(CREW.unit, CREW.goal)) + '</span></div>' + frTank(Math.min(1, s.tot / CREW.goal), true, 56, 86) + '</div>';
-  } else hm0.hidden = true;
+  var a = cxLive()[0];
+  if (a) { var s = cxSt(a); hm0.hidden = false; hm0.innerHTML = '<div class="chm"><div class="chm-t"><span class="eyb">Crew tank' + (cxLive().length > 1 ? 's · ' + cxLive().length : '') + '</span><b>' + esc(a.name) + '</b><span>' + cxFmt(s.tot, a.unit) + ' of ' + cxFmt(a.goal, a.unit) + ' ' + cxUnitTxt(a.unit, a.goal) + '</span></div>' + frTank(Math.min(1, s.tot / a.goal), true, 56, 86) + '</div>'; }
+  else hm0.hidden = true;
   try { renderCompete(); } catch (e) {}
 };
-function cxDrawNew() { if (CREW && !CREW.members) renderCrew(); }
-function cxLive() {
-  var n = ($('cxName') || {}).value || ''; CX.name = n;
-  if ($('cxPT')) $('cxPT').textContent = n.trim() || 'Your crew';
-  var g = cxGoalVal(); if ($('cxTkN')) $('cxTkN').innerHTML = cxTank(0, 150, 210, '0<em>/' + esc(g ? cxFmt(g, CX.unit) : '?') + '</em>', CXU[CX.unit][1]);
-  if ($('cxMake')) $('cxMake').textContent = 'START ' + (n.trim() || 'the crew').toUpperCase();
-}
+setInterval(function () { var els = document.querySelectorAll('#crewCard [data-cxend]'); for (var i = 0; i < els.length; i++) els[i].textContent = cdTxt(+els[i].getAttribute('data-cxend') - Date.now()); }, 1000);
+function cxLiveName() { var n = CX.name || ''; if ($('cxPT')) $('cxPT').textContent = n.trim() || 'Your crew'; var g = cxGoalVal(); if ($('cxTkN')) $('cxTkN').innerHTML = cxTank(0, 150, 210, '0<em>/' + esc(g ? cxFmt(g, CX.unit) : '?') + '</em>', CXU[CX.unit][1]); if ($('cxMake')) $('cxMake').textContent = 'START ' + (n.trim() || 'the crew').toUpperCase(); }
 $('crewCard').addEventListener('input', function (e) {
   var id = e.target.id;
-  if (id === 'cxName' || id === 'cxGoalN') { if (id === 'cxGoalN') CX.gn = e.target.value; cxLive(); }
+  if (id === 'cxName') { CX.name = e.target.value; cxLiveName(); }
+  else if (id === 'cxGoalN') { CX.gn = e.target.value; cxLiveName(); }
   else if (id === 'cxDesc') CX.desc = e.target.value;
   else if (id === 'cxDlD') CX.dld = e.target.value;
   else if (id === 'cxQ') { CX.q = e.target.value; $('cxSug').innerHTML = cxSugs(CX.q, CX.mem); }
-  else if (id === 'cxAQ') { CX.addQ = e.target.value; $('cxASug').innerHTML = cxSugs(CX.addQ, CREW.members.map(function (m) { return m.n; })); }
+  else if (id === 'cxAQ') { CX.addQ = e.target.value; var c = cxById(CX.sel); $('cxASug').innerHTML = cxSugs(CX.addQ, c ? c.members.map(function (m) { return m.n; }) : []); }
 });
 $('crewCard').addEventListener('keydown', function (e) {
   if (e.key !== 'Enter') return; var id = e.target.id, q = clean(e.target.value || '');
   if ((id === 'cxQ' || id === 'cxAQ') && q.length >= 3) { e.preventDefault(); var b = $(id === 'cxQ' ? 'cxSug' : 'cxASug').querySelector('[data-cxadd]'); if (b) b.click(); }
 });
-async function cxInviteMany(list) {
+async function cxInviteMany(cid, list) {
   var bad = [];
   for (var i = 0; i < list.length; i++) {
-    try { var r = await sb.rpc('invite_to_crew', {name: list[i]}); if (r.error || r.data !== 'sent') bad.push('@' + list[i] + (r.data === 'busy' ? ' (in another crew)' : r.data === 'no_user' ? ' (no such user)' : '')); } catch (e) { bad.push('@' + list[i]); }
+    try { var r = await sb.rpc('invite_crew3', {p_crew: cid, name: list[i]}); if (r.error || r.data !== 'sent') bad.push('@' + list[i] + (r.data === 'no_user' ? ' (no such user)' : '')); } catch (e) { bad.push('@' + list[i]); }
   }
   return bad;
 }
+async function cxRespond(id, yes) {
+  if (!CLOUD) return;
+  if (yes && cxLive().length >= 3) { crewMsg = 'You are in 3 live tanks. Fill one or leave one first.'; render(); return; }
+  crewAct('respond_crew', {p_crew: +id, accept: yes}, yes ? 'You joined the tank.' : 'Invite declined.', function () {});
+}
 $('crewCard').addEventListener('click', async function (e) {
   var b = e.target.closest && e.target.closest('button'); if (!b) return;
-  var v;
+  var v, c = cxById(CX.sel);
+  if ((v = b.getAttribute('data-cxsel'))) { CX.sel = v === 'arch' || v === 'new' ? v : v; CX.from = b.getAttribute('data-cxfrom') || ''; CX.addOpen = false; CX.kick = ''; crewMsg = ''; renderCrew(); var cd = $('cmpOv').querySelector('.card'); if (cd) cd.scrollTop = 0; return; }
+  if ((v = b.getAttribute('data-cra'))) { cxRespond(v, true); return; }
+  if ((v = b.getAttribute('data-crd'))) { cxRespond(v, false); return; }
   if ((v = b.getAttribute('data-cxadd'))) {
-    if (CREW && CREW.members) {
+    if (c) {
       CX.addQ = '';
-      if (!CLOUD) { if (!api.find(v)) { crewMsg = 'No user @' + v + '.'; renderCrew(); return; } var d = crewDemoGet(); d.members.push(v); crewDemoPut(d); crewMsg = cxName(v) + ' joined (demo users join right away).'; await crewLoad(); render(); return; }
-      crewAct('invite_to_crew', {name: v}, 'Invite sent to @' + v + '.', function () {});
+      if (!CLOUD) { if (!api.find(v)) { crewMsg = 'No user @' + v + '.'; renderCrew(); return; } cxDemoEdit(c.id, function (d) { d.members = (d.members || []).concat([v]); }); crewMsg = cxName(v) + ' joined (demo users join right away).'; await crewLoad(); render(); return; }
+      crewAct('invite_crew3', {p_crew: c.id, name: v}, 'Invite sent to @' + v + '.', function () {});
       return;
     }
-    if (CX.mem.length >= 29) { crewMsg = 'A crew can have up to 30 people.'; renderCrew(); return; }
+    if (CX.mem.length >= 29) { crewMsg = 'A tank can have up to 30 people.'; renderCrew(); return; }
     if (CX.mem.indexOf(v) < 0) CX.mem.push(v); CX.q = ''; crewMsg = ''; renderCrew(); var q = $('cxQ'); if (q) q.focus({preventScroll: true}); return;
   }
   if ((v = b.getAttribute('data-cxrm'))) { CX.mem = CX.mem.filter(function (n) { return n !== v; }); renderCrew(); return; }
-  if ((v = b.getAttribute('data-cxu'))) { CX.unit = v; CX.gi = Math.min(CX.gi, 4); renderCrew(); return; }
+  if ((v = b.getAttribute('data-cxu'))) { CX.unit = v; renderCrew(); return; }
   if ((v = b.getAttribute('data-cxg'))) { CX.gi = +v; renderCrew(); if (CX.gi === 4 && $('cxGoalN')) $('cxGoalN').focus(); return; }
   if ((v = b.getAttribute('data-cxd'))) { CX.dl = +v; renderCrew(); return; }
-  if ((v = b.getAttribute('data-cxkick'))) {
+  if ((v = b.getAttribute('data-cxkick')) && c) {
     if (CX.kick !== v) { CX.kick = v; renderCrew(); return; }
     CX.kick = '';
-    if (!CLOUD) { var d2 = crewDemoGet(); d2.members = d2.members.filter(function (n) { return n !== v; }); crewDemoPut(d2); crewMsg = cxName(v) + ' removed.'; await crewLoad(); render(); return; }
-    crewAct('kick_crew', {name: v}, cxName(v) + ' removed.', function () {});
+    if (!CLOUD) { cxDemoEdit(c.id, function (d) { d.members = (d.members || []).filter(function (n) { return n !== v; }); }); crewMsg = cxName(v) + ' removed.'; await crewLoad(); render(); return; }
+    crewAct('kick_crew3', {p_crew: c.id, name: v}, cxName(v) + ' removed.', function () {});
     return;
   }
   if (b.id === 'cxAddT') { CX.addOpen = !CX.addOpen; CX.addQ = ''; renderCrew(); if (CX.addOpen && $('cxAQ')) $('cxAQ').focus(); return; }
   if (b.id === 'cxMake') {
-    var nm = ($('cxName').value || '').trim(), g = cxGoalVal(), dl = cxDlVal(), desc = ($('cxDesc').value || '').trim().slice(0, 140);
-    if (!nm) { crewMsg = 'Give the crew a name.'; renderCrew(); $('cxName').focus(); return; }
+    var nm = (CX.name || '').trim(), g = cxGoalVal(), dl = cxDlVal(), desc = (CX.desc || '').trim().slice(0, 140);
+    if (!nm) { crewMsg = 'Give the tank a name.'; renderCrew(); $('cxName').focus(); return; }
     if (!g) { crewMsg = 'Set a goal from 1 to 100000.'; renderCrew(); return; }
     if (dl < 0) { crewMsg = 'Pick a deadline date after today.'; renderCrew(); return; }
-    var mem = CX.mem.slice();
+    if (cxLive().length >= 3) { crewMsg = 'You are in 3 live tanks already.'; renderCrew(); return; }
+    var mem = CX.mem.slice(), reset = function () { CX.mem = []; CX.q = ''; CX.name = ''; CX.desc = ''; CX.gn = ''; CX.dld = ''; };
     if (!CLOUD) {
-      crewDemoPut({id: Date.now(), name: nm.slice(0, 30), desc: desc, unit: CX.unit, goal: g, dl: dl, st: Date.now(), members: mem.filter(function (n) { return api.find(n); })});
-      CX.mem = []; CX.q = ''; CX.name = ''; CX.desc = ''; crewMsg = 'Crew started.'; await crewLoad(); render(); return;
+      var id = Date.now(), all = cxDemoAll(); all.push({id: id, name: nm.slice(0, 30), desc: desc, unit: CX.unit, goal: g, dl: dl, st: Date.now(), members: mem.filter(function (n) { return api.find(n); })}); cxDemoPut(all);
+      reset(); CX.sel = id; CX.from = ''; crewMsg = 'Tank started.'; await crewLoad(); render(); return;
     }
     b.disabled = true; b.textContent = 'Starting…';
     try {
-      var r = await sb.rpc('create_crew2', {p_name: nm, p_desc: desc, p_unit: CX.unit, p_goal: g, p_deadline: dl ? new Date(dl).toISOString() : null});
+      var r = await sb.rpc('create_crew3', {p_name: nm, p_desc: desc, p_unit: CX.unit, p_goal: g, p_deadline: dl ? new Date(dl).toISOString() : null});
       if (r.error) throw r.error;
-      if (r.data !== 'ok') { crewMsg = {in_crew: 'You are already in a crew.', name: 'Give the crew a name.', auth: 'Log in again.'}[r.data] || 'Could not start the crew.'; b.disabled = false; renderCrew(); return; }
-      var bad = await cxInviteMany(mem);
-      CX.mem = []; CX.q = ''; CX.name = ''; CX.desc = '';
-      crewMsg = 'Crew started.' + (mem.length ? ' Invites sent' + (bad.length ? ', except ' + bad.join(', ') : '') + '.' : '');
-    } catch (er) { crewMsg = er && /create_crew2|function/.test(er.message || '') ? 'Crews need the latest database update (crew_v2.sql).' : 'Could not reach the server. Check your connection.'; }
+      var cid = +r.data;
+      if (!(cid > 0)) { crewMsg = {max: 'You are in 3 live tanks already.', name: 'Give the tank a name.', auth: 'Log in again.'}[r.data] || 'Could not start the tank.'; renderCrew(); return; }
+      var bad = await cxInviteMany(cid, mem); reset(); CX.sel = cid; CX.from = '';
+      crewMsg = 'Tank started.' + (mem.length ? ' Invites sent' + (bad.length ? ', except ' + bad.join(', ') : '') + '.' : '');
+    } catch (er) { crewMsg = er && /function|schema cache/.test(er.message || '') ? 'Crew tanks need the latest database update (crew_v3.sql).' : 'Could not reach the server. Check your connection.'; }
     await crewLoad(); render(); return;
   }
-  if (b.id === 'cxLeave' || b.id === 'cxEnd') {
-    if (b.id === 'cxLeave' && b.getAttribute('data-arm') !== '1') { b.setAttribute('data-arm', '1'); b.textContent = 'Tap again to leave'; return; }
-    CX.addOpen = false; crewAct('leave_crew', {}, b.id === 'cxEnd' ? 'Start your next crew below.' : 'You left the crew.', function () { crewDemoPut(null); });
+  if (b.id === 'cxLeave' && c) {
+    if (b.getAttribute('data-arm') !== '1') { b.setAttribute('data-arm', '1'); b.textContent = 'Tap again to confirm'; return; }
+    var cid2 = c.id; CX.addOpen = false; CX.sel = CX.from === 'arch' ? 'arch' : 'new'; CX.from = '';
+    crewAct('leave_crew3', {p_crew: cid2}, 'Done.', function () { cxDemoEdit(cid2, function (d) { d.gone = 1; }); });
   }
 });
-function cxCompeteTxt() { var s = cxState(); return s.full ? 'Full! Award unlocked' : s.over ? 'Deadline passed' : cxFmt(s.tot, CREW.unit) + ' of ' + cxFmt(CREW.goal, CREW.unit) + ' ' + cxUnitTxt(CREW.unit, CREW.goal); }
-/* full tanks keep moving: cap the drawn level so the waves and bubbles stay visible */
+crewAct = async function (fnName, args, okMsg, demo) {
+  crewMsg = '';
+  if (!CLOUD) { crewMsg = demo() || okMsg || ''; await crewLoad(); render(); clearTimeout(crewAct.t); crewAct.t = setTimeout(function () { crewMsg = ''; renderCrew(); }, 6000); return; }
+  try {
+    var r = await sb.rpc(fnName, args || {}); if (r.error) throw r.error;
+    var M = {max: 'You are in 3 live tanks. Fill one or leave one first.', name: 'Give the tank a name.', full: 'The tank is full of people (30).', exists: 'Already in the tank or invited.', gone: 'That is no longer open.', no_crew: 'You are not in that tank.', not_owner: 'Only the person who started the tank can do that.', no_user: 'No user with that username.'};
+    crewMsg = (r.data && M[r.data]) || okMsg || '';
+  } catch (e) { crewMsg = e && /function|schema cache/.test(e.message || '') ? 'Crew tanks need the latest database update (crew_v3.sql).' : 'Could not reach the server. Check your connection.'; }
+  await crewLoad(); render();
+  clearTimeout(crewAct.t); crewAct.t = setTimeout(function () { crewMsg = ''; renderCrew(); }, 6000);
+};
+function cxCompeteTxt() { var l = cxLive(); if (!l.length) return 'Fill one tank together, up to 30 people'; var c = l[0], s = cxSt(c); return cxFmt(s.tot, c.unit) + ' of ' + cxFmt(c.goal, c.unit) + ' ' + cxUnitTxt(c.unit, c.goal) + (l.length > 1 ? ' · +' + (l.length - 1) + ' more' : ''); }
+(function () {
+  var c = cmpOpen; cmpOpen = function (id) {
+    if (id === 'crewCard' && !CX.pick) { var l = cxLive(); CX.sel = l.length ? l[0].id : 'new'; CX.from = ''; }
+    CX.pick = false; CX.addOpen = false; CX.kick = '';
+    return c.apply(this, arguments);
+  };
+})();
+function lnOpenCrew(id, from) { CX.pick = true; CX.sel = id; CX.from = from || ''; crewMsg = ''; cmpOpen('crewCard'); }
+/* full tanks keep moving */
 (function () {
   var o = frTank; frTank = function (lv, me, w, h) {
     var s = o.apply(this, arguments); lv = Math.max(0, Math.min(1, +lv || 0));
     return lv > 0.9 ? s.replace(/(class="fqtkl" style="height:)[0-9.]+%/, '$1' + (90 + (lv - 0.9) * 30).toFixed(1) + '%') : s;
   };
 })();
-crewAct = async function (fnName, args, okMsg, demo) {
-  crewMsg = '';
-  if (!CLOUD) { crewMsg = demo() || okMsg || ''; await crewLoad(); render(); clearTimeout(crewAct.t); crewAct.t = setTimeout(function () { crewMsg = ''; renderCrew(); }, 6000); return; }
-  try {
-    var r = await sb.rpc(fnName, args || {}); if (r.error) throw r.error;
-    var M = {in_crew: 'You are already in a crew.', name: 'Give the crew a name.', not_friend: 'You can only invite friends.', busy: 'They are already in another crew.', full: 'The crew is full (30 people).', exists: 'Already in the crew or invited.', gone: 'That is no longer open.', no_crew: 'You are not in a crew.', not_owner: 'Only the person who started the crew can do that.', no_user: 'No user with that username.'};
-    crewMsg = (r.data && M[r.data]) || okMsg || '';
-  } catch (e) { crewMsg = e && /function|schema cache/.test(e.message || '') ? 'Crews need the latest database update (crew_v2.sql).' : 'Could not reach the server. Check your connection.'; }
-  await crewLoad(); render();
-  clearTimeout(crewAct.t); crewAct.t = setTimeout(function () { crewMsg = ''; renderCrew(); }, 6000);
-};
+/* ---------- Friends: Live now (duels + crew tanks, same-size cards), duel detail ---------- */
+var LNF = 'a', LNI = 0;
+function lnKey() { return LNF + '|' + JSON.stringify(CREWS.list.map(function (c) { var s = cxSt(c); return [c.id, s.tot, s.live, c.members.length]; })) + '|' + (CREWS.inv || []).length + '|' + (CREWS.ok ? 1 : 0); }
+function lnDuelCard(d) {
+  if (d.pend) {
+    var nm = esc(frName(d.f)), u = api.find(d.f), lt = u && !u.priv ? tankOf(u.entries, u.th) : 0, inn = d.pend === 'in';
+    return '<div class="lnc" data-lnd="' + esc(String(d.cid || d.id)) + '" role="button" tabindex="0"><div class="fduel lnin' + (inn ? ' hot' : '') + '"><div class="fdtop"><span class="fdlive"><i></i>' + (inn ? 'Challenge' : 'Waiting') + '</span><span class="fdst">' + esc(DS[d.st][0]) + '</span></div>' +
+      '<div class="fdend"><span>Length</span><b>' + esc(durTxt(d)) + '</b></div>' +
+      '<div class="fdrow"><div class="fdside">' + frTank(tankOf(E), true, 84, 128) + '<b>You</b></div><div class="fdmid"><span class="fdvs">VS</span></div><div class="fdside">' + frTank(lt, false, 84, 128) + '<b>' + nm + '</b></div></div>' +
+      '<p class="fdlead">' + (inn ? nm + ' challenges you' : 'Waiting for ' + nm + ' to accept') + '</p>' +
+      '<div class="lnbt">' + (inn ? (CLOUD ? '<button type="button" class="go" data-da="' + d.cid + '">Accept</button><button type="button" data-dd="' + d.cid + '">Decline</button>' : '') : (CLOUD ? '<button type="button" data-dc="' + d.cid + '">Cancel</button>' : '')) + '</div></div></div>';
+  }
+  return '<div class="lnc" data-lnd="' + esc(String(d.cid || d.id)) + '" role="button" tabindex="0" aria-label="Open duel with ' + esc(frName(d.f)) + '">' + frDuelBig(d).replace('frTank(', 'frTank(') + '</div>';
+}
+function lnTankCard(c) {
+  var s = cxSt(c), lv = Math.min(1, s.tot / c.goal), ins = cxIn(c), rows = ins.map(function (m) { return {m: m, c: m.me ? cxMine(c) : m.c}; }).sort(function (a, b) { return b.c - a.c; }), top = Math.max(1, rows.length ? rows[0].c : 1);
+  return '<div class="lnc" data-lnt="' + c.id + '" role="button" tabindex="0" aria-label="Open ' + esc(c.name) + '"><div class="fduel lncr"><div class="fdtop"><span class="fdlive"><i></i>Crew tank</span><span class="fdst">' + esc(CXU[c.unit][0]) + '</span></div>' +
+    '<div class="fdend"><span>' + (c.dl ? 'Ends in' : 'Deadline') + '</span><b' + (c.dl ? ' data-end="' + c.dl + '">' + cdTxt(c.dl - Date.now()) : '>None') + '</b></div>' +
+    '<div class="lncrw"><div class="cxtk lntk">' + frTank(lv, true, 96, 150) + '<div class="cxtkl"><b>' + cxFmt(Math.min(s.tot, c.goal), c.unit) + '<em>/' + cxFmt(c.goal, c.unit) + '</em></b></div></div>' +
+    '<div class="lncri"><b class="lncn">' + esc(c.name) + '</b><small>' + ins.length + (ins.length === 1 ? ' person' : ' people') + '</small>' +
+    rows.slice(0, 4).map(function (x) { return '<div class="lncm">' + cxAv(x.m.n, 24) + '<span><b>' + esc(x.m.me ? 'You' : (x.m.dn || cxName(x.m.n))) + '</b><i><u style="width:' + Math.round(x.c / top * 100) + '%"></u></i></span><em>' + cxFmt(x.c, c.unit) + '</em></div>'; }).join('') +
+    (rows.length > 4 ? '<small>+' + (rows.length - 4) + ' more</small>' : '') + '</div></div>' +
+    '<div class="lncrb"><span>' + cxFmt(c.goal - s.tot, c.unit) + ' to go</span><span>You added ' + cxFmt(cxMine(c), c.unit) + '</span></div></div></div>';
+}
+function lnInvCard(x) {
+  return '<div class="lnc" data-lninv="' + x.id + '"><div class="fduel lnin hot"><div class="fdtop"><span class="fdlive"><i></i>Tank invite</span><span class="fdst">' + x.cnt + (x.cnt === 1 ? ' member' : ' members') + '</span></div>' +
+    '<div class="lninv">' + frTank(0.35, true, 96, 150) + '<b class="lncn">' + esc(x.name) + '</b><p>' + (x.from ? esc(cxName(x.from)) + ' invited you to fill this tank together.' : 'You are invited to fill this tank together.') + '</p></div>' +
+    '<div class="lnbt"><button type="button" class="go" data-cra="' + x.id + '">Join</button><button type="button" data-crd="' + x.id + '">Decline</button></div></div></div>';
+}
+function lnSection(act, pend) {
+  var tanks = cxLive(), inv = CREWS.inv || [], nd = act.length + pend.length, nt = tanks.length + inv.length, cards = [];
+  if (LNF !== 't') { pend.filter(function (d) { return d.pend === 'in'; }).forEach(function (d) { cards.push(lnDuelCard(d)); }); act.forEach(function (d) { cards.push(lnDuelCard(d)); }); pend.filter(function (d) { return d.pend !== 'in'; }).forEach(function (d) { cards.push(lnDuelCard(d)); }); }
+  if (LNF !== 'd') { inv.forEach(function (x) { cards.push(lnInvCard(x)); }); tanks.forEach(function (c) { cards.push(lnTankCard(c)); }); }
+  if (!cards.length) cards.push('<div class="lnc"><div class="fduel lnempty"><b class="lncn">Nothing live</b><p>' + (LNF === 't' ? 'Start a crew tank and fill it together.' : LNF === 'd' ? 'Challenge a friend to a duel.' : 'Start a duel or a crew tank. They show up here while they run.') + '</p></div></div>');
+  var dl = Math.max(0, 3 - act.length - pend.length), tl = Math.max(0, 3 - tanks.length), na = cxArch().length;
+  if (LNI >= cards.length) LNI = 0;
+  var chip = function (k, t, n) { return '<button type="button" data-lnf="' + k + '" aria-pressed="' + (LNF === k) + '">' + t + ' <span>' + n + '</span></button>'; };
+  return '<div class="fsec"><span>Live now</span><small>' + nd + (nd === 1 ? ' duel' : ' duels') + ' · ' + tanks.length + (tanks.length === 1 ? ' tank' : ' tanks') + '</small></div>' +
+    '<div class="lnf">' + chip('a', 'All', nd + nt) + chip('d', 'Duels', nd) + chip('t', 'Tanks', nt) + '</div>' +
+    '<div class="lnr" id="lnRow">' + cards.join('') + '</div>' +
+    (cards.length > 1 ? '<div class="lndots" id="lnDots">' + cards.map(function (x, i) { return '<i' + (i === LNI ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' : '') +
+    '<div class="lnadd"><button type="button" data-cmp="duCard"' + (dl ? '' : ' disabled') + '>+ Duel · ' + dl + ' left</button><button type="button" data-lnnew="1"' + (tl ? '' : ' disabled') + '>+ Tank · ' + tl + ' left</button></div>' +
+    (na ? '<button type="button" class="lnarch" data-lnarch="1"><span class="lnat">' + frTank(1, true, 22, 34) + '</span><span><b>Filled tanks</b><small>' + na + (na === 1 ? ' tank' : ' tanks') + ' in your archive</small></span><i aria-hidden="true">&#8250;</i></button>' : '');
+}
+$('frE').addEventListener('click', function (e) {
+  var t = e.target; if (!t || !t.closest) return;
+  var b;
+  if ((b = t.closest('[data-lnf]'))) { LNF = b.getAttribute('data-lnf'); LNI = 0; FRE_K = ''; frE(); return; }
+  if ((b = t.closest('[data-cra],[data-crd]'))) { cxRespond(b.getAttribute('data-cra') || b.getAttribute('data-crd'), !!b.getAttribute('data-cra')); return; }
+  if (t.closest('button')) { if ((b = t.closest('[data-lnnew]'))) lnOpenCrew('new'); else if ((b = t.closest('[data-lnarch]'))) lnOpenCrew('arch'); return; }
+  if ((b = t.closest('[data-lnt]'))) { lnOpenCrew(b.getAttribute('data-lnt')); return; }
+  if ((b = t.closest('[data-lnd]'))) { dvOpen(b.getAttribute('data-lnd')); return; }
+});
+$('frE').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('lnc')) { e.preventDefault(); e.target.click(); } });
+$('frE').addEventListener('scroll', function (e) {
+  if (e.target.id !== 'lnRow') return; var r = e.target, c = r.firstElementChild; if (!c) return;
+  var i = Math.round(r.scrollLeft / (c.offsetWidth + 10)); if (i === LNI) return; LNI = i;
+  var ds = $('lnDots'); if (ds) Array.prototype.forEach.call(ds.children, function (x, k) { x.className = k === i ? 'on' : ''; });
+}, true);
+(function () {
+  var o = frE; frE = function () {
+    var r = $('lnRow'), sl = r ? r.scrollLeft : 0, k0 = FRE_K; var res = o.apply(this, arguments);
+    if (FRE_K !== k0) { var r2 = $('lnRow'); if (r2) r2.scrollLeft = sl; }
+    return res;
+  };
+})();
+/* duel detail */
+var DV = '';
+function dvFind(id) { return (G.du || []).filter(function (d) { return String(d.cid || d.id) === String(id); })[0]; }
+function dvDate(t) { var d = new Date(t); return cxDate(t) + ', ' + hm(d); }
+function dvRender() {
+  var el = $('duView'), d = dvFind(DV); if (!el) return;
+  if (!d) { el.innerHTML = '<h2 class="cxh">Duel</h2><p class="cxnote">This duel is over.</p>'; return; }
+  var nm = esc(frName(d.f)), u = api.find(d.f), lt = u && !u.priv ? tankOf(u.entries, u.th) : 0, h;
+  if (d.pend) {
+    h = '<h2 class="cxh">You vs ' + nm + '</h2><div class="fduel"><div class="fdrow"><div class="fdside">' + frTank(tankOf(E), true, 96, 148) + '<b>You</b></div><div class="fdmid"><span class="fdvs">VS</span></div><div class="fdside">' + frTank(lt, false, 96, 148) + '<b>' + nm + '</b></div></div>' +
+      '<p class="fdlead">' + (d.pend === 'in' ? nm + ' challenges you' : 'Waiting for ' + nm + ' to accept') + '</p></div>' +
+      '<div class="dvkv"><span>What counts</span><b>' + esc(DS[d.st][0]) + '</b></div><div class="dvkv"><span>Length</span><b>' + esc(durTxt(d)) + '</b></div><div class="dvkv"><span>Starts</span><b>When they accept</b></div>' +
+      (CLOUD ? '<div class="lnbt">' + (d.pend === 'in' ? '<button type="button" class="go" data-da="' + d.cid + '">Accept</button><button type="button" data-dd="' + d.cid + '">Decline</button>' : '<button type="button" data-dc="' + d.cid + '">Cancel challenge</button>') + '</div>' : '');
+    el.innerHTML = h; return;
+  }
+  var v = frDuelVals(d), mine = E.filter(function (x) { return x.t >= d.a && x.t <= d.b; }), their = u && !u.priv ? (u.entries || []).filter(function (x) { return x.t >= d.a && x.t <= d.b; }) : [];
+  var tot = Math.max(1, d.b - d.a), pg = Math.max(0, Math.min(100, (Date.now() - d.a) / tot * 100));
+  h = '<h2 class="cxh">You vs ' + nm + '</h2>' + frDuelBig(d) +
+    '<div class="dvbar"><i style="width:' + pg.toFixed(1) + '%"></i></div><div class="dvbl"><span>Started ' + dvDate(d.a) + '</span><span>Ends ' + dvDate(d.b) + '</span></div>' +
+    '<div class="dvkv"><span>What counts</span><b>' + esc(DS[d.st][0]) + '</b></div>' +
+    '<div class="dvgrid"><div><small>You</small><b>' + dfmt(d.st, v.me) + '</b><span>' + mine.length + (mine.length === 1 ? ' session' : ' sessions') + ', ' + mine.filter(function (x) { return x.rel; }).length + ' released</span></div><div><small>' + nm + '</small><b>' + (u && !u.priv ? dfmt(d.st, v.th) : '?') + '</b><span>' + (u && !u.priv ? their.length + (their.length === 1 ? ' session' : ' sessions') + ', ' + their.filter(function (x) { return x.rel; }).length + ' released' : 'Stats are private') + '</span></div></div>' +
+    '<p class="cxnote c">Every session you log counts in all your duels and tanks at once. Win and you get an award with ' + nm + '’s name on it.</p>';
+  el.innerHTML = h;
+}
+function dvOpen(id) { DV = id; cmpOpen('duView'); dvRender(); }
+setInterval(function () { var el = $('duView'); if (!el || el.hidden || $('cmpOv').hidden) return; var b = el.querySelectorAll('[data-end]'); for (var i = 0; i < b.length; i++) b[i].textContent = cdTxt(+b[i].getAttribute('data-end') - Date.now()); }, 1000);
+$('duView').addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('[data-da],[data-dd],[data-dc]') : null; if (!b || !CLOUD) return;
+  var da = b.getAttribute('data-da'), dd = b.getAttribute('data-dd'), dc = b.getAttribute('data-dc'), done = function () { cmpClose(); return refreshSocial().then(render); };
+  if (da) sb.rpc('respond_duel', {duel_id: +da, accept: true}).then(done);
+  else if (dd) sb.rpc('respond_duel', {duel_id: +dd, accept: false}).then(done);
+  else if (dc) { MINEC[dc] = 1; sb.rpc('cancel_duel', {duel_id: +dc}).then(done); }
+});
 </script>
 </body>
 </html>
