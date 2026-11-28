@@ -113,11 +113,12 @@ def purge(css, stats):
         else: out.append(pre + '{' + body + '}')
     return ''.join(out)
 
-tot = {'rules': 0, 'sels': 0, 'media': 0}; before = after = 0
-for f in man['styles']:
-    css = open(S('styles', f)).read(); st = {'rules': 0, 'sels': 0, 'media': 0}
-    new = purge(css, st); before += len(css); after += len(new)
-    for k in tot: tot[k] += st[k]
-    print(f'{f}: -{st["rules"]} rules, -{st["sels"]} selectors, -{st["media"]} dead media blocks, {len(css)} -> {len(new)}')
-    if '--apply' in sys.argv: open(S('styles', f), 'w').write(new)
-print('total', tot, before, '->', after)
+if __name__ == '__main__':
+    tot = {'rules': 0, 'sels': 0, 'media': 0}; before = after = 0
+    for f in man['styles']:
+        css = open(S('styles', f)).read(); st = {'rules': 0, 'sels': 0, 'media': 0}
+        new = purge(css, st); before += len(css); after += len(new)
+        for k in tot: tot[k] += st[k]
+        print(f'{f}: -{st["rules"]} rules, -{st["sels"]} selectors, -{st["media"]} dead media blocks, {len(css)} -> {len(new)}')
+        if '--apply' in sys.argv: open(S('styles', f), 'w').write(new)
+    print('total', tot, before, '->', after)
