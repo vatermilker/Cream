@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Smoke tests for Creamer in demo mode (no Supabase needed).
+"""Smoke tests for Creamer in demo mode. The Supabase client is blocked, so tests never reach the real backend.
 
 Run: python3 tests/smoke.py            (builds first, serves the repo, runs every check)
 Env: VENDOR=/path   folder with three/ and @fontsource/ to serve CDN files offline (optional)
@@ -29,6 +29,8 @@ def serve():
 
 async def vendor_route(route):
     u = route.request.url
+    if '@supabase/supabase-js' in u or 'supabase.co' in u:
+        return await route.fulfill(body='', content_type='text/javascript')  # always demo mode, never touch the real backend
     if VENDOR and '/__vendor/' in u:
         p = os.path.join(VENDOR, u.split('/__vendor/', 1)[1])
         if os.path.exists(p): return await route.fulfill(path=p, content_type=mimetypes.guess_type(p)[0] or 'application/octet-stream')
