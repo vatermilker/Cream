@@ -12,7 +12,7 @@ from playwright.async_api import async_playwright
 FIXED = '2026-11-28T18:00:00+02:00'
 INIT = """
 (() => { let s = 42; Math.random = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
-  const st = () => { const e = document.createElement('style'); e.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}'; document.documentElement.appendChild(e); };
+  const st = () => { const e = document.createElement('style'); e.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}#toast,.toast{visibility:hidden!important}'; document.documentElement.appendChild(e); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', st); else st(); })();
 """
 SETUP2 = smoke.SETUP
