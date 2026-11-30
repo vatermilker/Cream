@@ -38,10 +38,26 @@ function hmLive() {
 }
 (function () {
   var hs = hmSync; hmSync = function () { var r = hs.apply(this, arguments); hmLive(); return r; };
-  var fe = frE; frE = function () { var r = fe.apply(this, arguments); hmLive(); return r; };
+  var fe = frE; frE = function () { var r = fe.apply(this, arguments); hmLive(); lvFinal(); return r; };
 })();
+/* the final hour: the clock gets big, counts seconds, and the pill says so */
+var FH = 3600000;
+function lvFinal() {
+  var now = Date.now();
+  document.querySelectorAll('#frE .lnc .fduel [data-end]').forEach(function (el) {
+    var ms = +el.getAttribute('data-end') - now, card = el.closest('.fduel'), fh = ms > 0 && ms < FH;
+    if (!card || card.classList.contains('fh') === fh) return;
+    card.classList.toggle('fh', fh);
+    var lab = el.parentNode.querySelector('span'), pill = card.querySelector('.fdlive'), go = el.getAttribute('data-togo');
+    if (lab) { if (!lab.hasAttribute('data-was')) lab.setAttribute('data-was', lab.textContent); lab.textContent = fh ? 'Final hour' + (go && +go > 0 ? ' · ' + go + ' to go' : '') : lab.getAttribute('data-was'); }
+    if (pill && pill.lastChild) { if (!pill.hasAttribute('data-was')) pill.setAttribute('data-was', pill.lastChild.textContent); pill.lastChild.textContent = fh ? 'Final hour' : pill.getAttribute('data-was'); }
+  });
+}
 setInterval(function () {
   var now = Date.now();
   document.querySelectorAll('#hmLive [data-end]').forEach(function (el) { el.textContent = cdTxt(+el.getAttribute('data-end') - now); });
+  lvFinal();
+}, 1000);
+setInterval(function () {
   document.querySelectorAll('#frE .fdtime[data-tb]').forEach(function (el) { var f = lvLeft(+el.getAttribute('data-ta'), +el.getAttribute('data-tb')); el.style.setProperty('--left', (f * 100).toFixed(1) + '%'); el.style.setProperty('--left-n', f.toFixed(3)); });
 }, 15000);

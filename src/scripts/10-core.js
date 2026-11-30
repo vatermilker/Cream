@@ -2874,7 +2874,7 @@ function durTxt(d) {
 }
 function cdTxt(ms) {
   var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, p = function (n) { return (n < 10 ? '0' : '') + n; };
-  return d ? d + 'D ' + h + 'H' : h ? h + 'H ' + m + 'M' : Math.max(1, m) + 'M';
+  return d ? d + 'D ' + h + 'H' : h ? h + 'H ' + m + 'M' : p(m) + ':' + p(x); // the final hour counts down in minutes and seconds
 }
 function agoS(t) { var m = Math.max(0, Math.floor((Date.now() - t) / 60000)); return m < 60 ? m + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : Math.floor(m / 1440) + 'd'; }
 function frTank(lv, me, w, h) {
