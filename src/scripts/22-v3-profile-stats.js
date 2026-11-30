@@ -23,7 +23,7 @@ function renderProfile() {
   var h = '<div class="v3 v3pf">' +
     '<div class="v3hero" style="padding:16px"><div class="pft">' + v3avL(dn || P.name, 68) + '<div style="min-width:0;flex:1"><div class="pfn v3big" style="font-size:' + (nm.length > 16 ? 26 : nm.length > 11 ? 30 : 36) + 'px">' + esc(nm.toUpperCase()) + '</div><div class="pfu">' + (dn ? '@' + esc(P.name) + ' · ' : '') + 'since ' + esc(joined) + '</div></div></div>' +
     (P.bio ? '<p class="pfb" style="margin-top:10px">' + esc(P.bio) + '</p>' : '') +
-    '<div class="pftop" style="margin-top:12px;align-items:center"><div class="pftags">' + (title ? '<span class="pftag r">' + esc(title) + '</span>' : '') + (es.og ? '<span class="pftag">Founder</span>' : '') + '<span class="pftag">' + (P.pub ? 'Friends see stats' : 'Stats private') + '</span></div>' +
+    '<div class="pftop" style="margin-top:12px;align-items:center"><div class="pftags">' + (title ? '<span class="pftag r">' + esc(title) + '</span>' : '') + (es.og ? '<span class="pftag">Founder</span>' : '') + '<span class="pftag">' + (({everyone: 'Everyone sees stats', friends: 'Friends see stats', me: 'Stats private'})[visOf()]) + '</span></div>' +
     '<div class="pfbtns"><button type="button" class="pfic" id="pfEdit" aria-label="Edit profile">' + v3i('edit', 20) + '</button><button type="button" class="pfic" id="pfSetV3" aria-label="Settings">' + v3i('gear', 20) + '</button></div></div></div>' +
     v3sinceBlock(E, 0, 'your', 150, 230) + '<p class="pffresh">Your stats and timer show up here after your first session.</p>' +
     '<button type="button" class="v3card pfsc" id="pfStatsOpen"><div class="v3sec" style="width:100%"><span class="v3k">Your stats</span><small style="font-weight:700">Open &#8250;</small></div>' +

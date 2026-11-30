@@ -199,9 +199,10 @@
 <section class="card b">
 <h2>Privacy</h2>
 <div class="lab"><span>Who can see my stats</span></div>
-<div class="seg" id="visSeg"><button type="button" data-v="0" aria-pressed="true">Only me</button><button type="button" data-v="1" aria-pressed="false">My friends</button></div>
-<div class="kv" style="margin-top:12px"><span>Findable by username</span><button type="button" id="tFind" role="switch" aria-checked="true">On</button></div>
-<p class="note">Private: friends see no stats. Findable off: nobody can add you by username.</p>
+<div class="seg seg3" id="visSeg"><button type="button" data-vis="everyone" aria-pressed="false">Everyone</button><button type="button" data-vis="friends" aria-pressed="true">Friends</button><button type="button" data-vis="me" aria-pressed="false">Only me</button></div>
+<p class="note" id="visNote"></p>
+<div class="kv" style="margin-top:12px"><span>Show me in Discover</span><button type="button" id="tFind" role="switch" aria-checked="false">Off</button></div>
+<p class="note">Discover is where people browse profiles. Anyone who knows your exact username can still add you.</p>
 </section>
 <section class="card">
 <h2>Preferences</h2>

@@ -14,3 +14,4 @@ Run in the Supabase SQL editor, in this order, on a fresh project:
 
 10. client_errors.sql
 11. friends_dueling.sql
+12. visibility.sql

@@ -21,8 +21,8 @@ function endSpan(a, b) { if (!a || !b || b <= a) return ''; var d = Math.round((
     (CREWS.list || []).forEach(function (c) {
       var key = 'c' + c.id + ':' + c.name; if (!(G.crdone || {})[key] || before[key]) return;
       if (c.done && Date.now() - c.done > 3 * 864e5) return;
-      var rows = cxIn(c).map(function (m) { return {n: m.me ? 'You' : (m.dn || cxName(m.n)), me: !!m.me, c: m.me ? cxMine(c) : m.c}; }).sort(function (a, b) { return (b.c - a.c) || (a.me ? -1 : b.me ? 1 : 0); });
-      endPush({id: 'c:' + key, k: 'c', name: c.name || 'Your crew', goal: c.goal, unit: c.unit, a: c.st || 0, b: Date.now(), rows: rows});
+      var rows = cxIn(c).filter(function (m) { return !m.hid; }).map(function (m) { return {n: m.me ? 'You' : (m.dn || cxName(m.n)), me: !!m.me, c: m.me ? cxMine(c) : m.c}; }).sort(function (a, b) { return (b.c - a.c) || (a.me ? -1 : b.me ? 1 : 0); });
+      endPush({id: 'c:' + key, k: 'c', name: c.name || 'Your crew', goal: c.goal, unit: c.unit, a: c.st || 0, b: Date.now(), rows: rows, priv: cxIn(c).filter(function (m) { return m.hid; }).length});
     });
     return r;
   };
@@ -90,8 +90,9 @@ function endTank(x) {
   var rest = rows.slice(3, 6).map(function (r, k) { return '<div class="endrest">' + v3av(r.me ? (P.name || 'Y') : r.n, 30) + '<span><b>' + esc(r.n) + '</b><small>' + cxFmt(r.c, x.unit) + ' ' + cxUnitTxt(x.unit, r.c) + ' · ' + (k + 4) + 'th</small></span></div>'; }).join('');
   return '<button type="button" class="endx" data-end-x aria-label="Close">' + v3i('x', 18) + '</button>' +
     '<div class="endk">' + esc(x.name) + ' · tank full</div><h2 class="endt sm">Filled together</h2>' +
-    '<p class="ends">' + cxFmt(x.goal, x.unit) + ' ' + cxUnitTxt(x.unit, x.goal) + (endSpan(x.a, x.b) ? ' in ' + endSpan(x.a, x.b) : '') + ' · ' + rows.length + (rows.length === 1 ? ' member' : ' members') + '</p>' +
+    '<p class="ends">' + cxFmt(x.goal, x.unit) + ' ' + cxUnitTxt(x.unit, x.goal) + (endSpan(x.a, x.b) ? ' in ' + endSpan(x.a, x.b) : '') + ' · ' + (rows.length + (x.priv || 0)) + (rows.length + (x.priv || 0) === 1 ? ' member' : ' members') + '</p>' +
     '<div class="endpods">' + pod + '</div>' + (rest ? '<div class="endrests">' + rest + (rows.length > 6 ? '<small>+' + (rows.length - 6) + ' more</small>' : '') + '</div>' : '') +
+    (x.priv ? '<p class="ends">+' + x.priv + ' who keep their stats private</p>' : '') +
     '<p class="ends">Everyone in the crew gets the award.</p><div class="endgrow"></div>' +
     '<button type="button" class="endbtn" data-end-claim>Claim crew award</button><button type="button" class="end2 wide" data-end-new>Start a new tank</button>';
 }

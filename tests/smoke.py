@@ -169,6 +169,18 @@ async def main():
         check(await pg.evaluate("$('endOv').querySelectorAll('.endpod').length === 3"), 'a full crew tank shows the podium')
         check(not errs, 'no page errors on end screens ' + '; '.join(errs)); await pg.close()
 
+        print('privacy levels')
+        pg, errs = await page(b)
+        await signup(pg)
+        await pg.evaluate("openSet(); SETOPEN='priv'; setSync()"); await pg.wait_for_timeout(300)
+        res = []
+        for v in ['everyone', 'me', 'friends']:
+            await pg.evaluate("v => document.querySelector('#visSeg [data-vis=' + v + ']').click()", v); await pg.wait_for_timeout(100)
+            res.append(await pg.evaluate("[P.vis, P.pub, document.querySelector('#visSeg [aria-pressed=true]').getAttribute('data-vis')]"))
+        check(res == [['everyone', True, 'everyone'], ['me', False, 'me'], ['friends', True, 'friends']], 'stats visibility has Everyone, Friends and Only me ' + str(res))
+        check(await pg.evaluate("P.discover === false && $('tFind').getAttribute('aria-checked') === 'false'"), 'Show me in Discover starts off')
+        check(not errs, 'no page errors in privacy settings ' + '; '.join(errs)); await pg.close()
+
         print('first visit')
         pg, errs = await page(b)
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.wait_for_timeout(3600)

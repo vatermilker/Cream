@@ -7,7 +7,7 @@ try {
   if (CFG.url && CFG.key) { if (window.supabase && window.supabase.createClient) { sb = window.supabase.createClient(CFG.url, CFG.key); CLOUD = true; } else CLOUDFAIL = true; }
 } catch (e) { CLOUDFAIL = true; }
 var uid = '', ACC = {};
-var DEF_P = {name: '', pub: true, discover: true, bio: ''}, DEF_S = {theme: 'dark', dRate: 5, dLen: 10, dRel: true, fx: true, pop: true, nt: true, tank: 24, snd: false, hap: true, tilt: false, wipe: true, h24: true, w: {k: 'load', s: '', p: ''}, tags: []};
+var DEF_P = {name: '', pub: true, vis: 'friends', discover: false, bio: ''}, DEF_S = {theme: 'dark', dRate: 5, dLen: 10, dRel: true, fx: true, pop: true, nt: true, tank: 24, snd: false, hap: true, tilt: false, wipe: true, h24: true, w: {k: 'load', s: '', p: ''}, tags: []};
 function newG() { return {dset: {}, fz: 0, fd: {}, st: {}, lg: null, du: [], lost: 0, pick: null, bonus: 0, spent: 0, claimed: {}, owned: {}, eq: {theme: 'strawberry', splash: 'default', title: 't_none', fx: 'none'}, boosts: []}; }
 var E = [], F = [], P = Object.assign({}, DEF_P), S = Object.assign({}, DEF_S), G = newG(), relV = true, histAll = false, tTimer, selTags = [], entFilter = '', entSort = 'new', entMax = 50, delArm = '', delT;
 function ukey(n, u) { return 'creamer:u:' + (u || uid) + ':' + n; }
@@ -554,17 +554,22 @@ function liveName(n, msgId, btnId) {
     });
   }, 350);
 }
+/* who can see my stats: everyone, friends or me. P.pub stays as "not me" for older code */
+var VIS = ['everyone', 'friends', 'me'], VIS_OK = false;
+function visOf() { return VIS.indexOf(P.vis) >= 0 ? P.vis : P.pub === false ? 'me' : 'friends'; }
+function visSet(v) { P.vis = v; P.pub = v !== 'me'; }
 async function cloudLoad(user) {
   if (loadingUser) return;
   loadingUser = true;
   try {
-    var pr = await sb.from('profiles').select('username,bio,is_public,discoverable,settings,game').eq('id', user.id).single();
+    var pr = await sb.from('profiles').select('username,bio,is_public,visibility,discoverable,settings,game').eq('id', user.id).single();
+    VIS_OK = !pr.error; if (pr.error) pr = await sb.from('profiles').select('username,bio,is_public,discoverable,settings,game').eq('id', user.id).single();
     if (pr.error || !pr.data) { amsg('Could not load your profile. Try again.'); showAuth('in'); amsg('Could not load your profile. Try again.'); return; }
     var rows = await fetchAll(function (a, b) { return sb.from('entries').select('id,ended_at,from_t,to_t,dur,rate,released,tags').eq('user_id', user.id).order('ended_at').order('id').range(a, b); });
     uid = user.id; CUSER = user; try { localStorage.setItem('creamer:had', '1'); } catch (e) {}
     E = rows.map(mapEntry); synced = {}; E.forEach(function (x) { synced[x.id] = true; });
     var d = pr.data;
-    P = Object.assign({}, DEF_P, {name: d.username, pub: !!d.is_public, discover: d.discoverable !== false, bio: d.bio || ''});
+    P = Object.assign({}, DEF_P, {name: d.username, pub: !!d.is_public, vis: VIS.indexOf(d.visibility) >= 0 ? d.visibility : d.is_public ? 'friends' : 'me', discover: d.discoverable === true, bio: d.bio || ''});
     S = Object.assign({}, DEF_S, d.settings || {}); if (!S.sndOpt) { S.snd = false; S.sndOpt = 1; }
     P.dname = S.dname || ''; P.pin = S.pin || [];
     try { var ld = JSON.parse(localStorage.getItem('creamer:pf:' + user.id) || 'null'); if (ld && ld.t > (S.pfT || 0)) { P.dname = ld.dname || ''; P.pin = ld.pin || []; if (typeof ld.bio === 'string') P.bio = ld.bio; } } catch (e) {}
@@ -657,7 +662,8 @@ function queueProf() { if (!CLOUD || !uid) return; clearTimeout(profT); profT = 
 async function pushProf() {
   profT = 0; if (!CLOUD || !uid) return;
   var g = Object.assign({}, G); delete g.du;
-  var row = {bio: P.bio || '', is_public: !!P.pub, discoverable: P.discover !== false, settings: S, game: g};
+  var row = {bio: P.bio || '', is_public: visOf() !== 'me', discoverable: P.discover === true, settings: S, game: g};
+  if (VIS_OK) row.visibility = visOf();
   if (!PROF_NOCOL) { row.display_name = P.dname || null; row.tank_hrs = tankHrs(); try { row.pins = pinDesc(); } catch (e) { row.pins = []; } }
   var r = await sb.from('profiles').update(row).eq('id', uid);
   if (r.error && !PROF_NOCOL) { console.warn('profile save with name failed', r.error); delete row.display_name; delete row.pins; delete row.tank_hrs; var r2 = await sb.from('profiles').update(row).eq('id', uid); if (!r2.error) PROF_NOCOL = true; r = r2; }
@@ -1415,10 +1421,10 @@ function renderSettings() {
   $('dWhere').textContent = CLOUD ? 'Your data is stored in your account, so it is the same on every device you log in from.' : 'Everything is stored in this browser only.';
   $('sName').textContent = P.name ? '@' + P.name : '–';
   $('sMail').textContent = CLOUD ? (CUSER ? CUSER.email : '–') : (uid && ACC[uid] ? ACC[uid].email : '–');
-  renderWord(); renderTagList(); segSet('visSeg', P.pub); segSet('dRel', S.dRel); segSet('fmtSeg', S.h24 !== false);
+  renderWord(); renderTagList(); Array.prototype.forEach.call($('visSeg').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-vis') === visOf() ? 'true' : 'false'); }); $('visNote').textContent = {everyone: 'Anyone on Creamer can see your stats and loads.', friends: 'Only your friends see your stats and loads.', me: 'Nobody else sees your stats or loads. Duels need Friends or Everyone.'}[visOf()]; segSet('dRel', S.dRel); segSet('fmtSeg', S.h24 !== false);
   if (document.activeElement !== $('bio')) $('bio').value = P.bio || '';
   $('dRate').value = S.dRate; $('dRateV').textContent = S.dRate; $('dLen').value = S.dLen; $('dLenV').textContent = S.dLen + ' min';
-  [['tFx', S.fx], ['tSnd', S.snd === true], ['tHap', S.hap !== false], ['tNot', S.nt !== false], ['tPop', S.pop], ['tFind', P.discover !== false]].forEach(function (q) { var b = $(q[0]); b.setAttribute('aria-checked', q[1] ? 'true' : 'false'); b.textContent = q[1] ? 'On' : 'Off'; });
+  [['tFx', S.fx], ['tSnd', S.snd === true], ['tHap', S.hap !== false], ['tNot', S.nt !== false], ['tPop', S.pop], ['tFind', P.discover === true]].forEach(function (q) { var b = $(q[0]); b.setAttribute('aria-checked', q[1] ? 'true' : 'false'); b.textContent = q[1] ? 'On' : 'Off'; });
   try { setSync(); } catch (e) {}
   try { rngSync(); } catch (e) {}
 }
@@ -1621,7 +1627,7 @@ function twoStep(id, idle, ask, fn) {
   });
 }
 function wipeUser(id) { try { var pre = ukey('', id); Object.keys(localStorage).forEach(function (k) { if (k.indexOf(pre) === 0) localStorage.removeItem(k); }); } catch (e) {} }
-segClick('visSeg', function (on) { P.pub = on; saveP(); renderSettings(); renderProfile(); });
+$('visSeg').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-vis]') : null; if (!b) return; visSet(b.getAttribute('data-vis')); saveP(); renderSettings(); renderProfile(); FRE_K = ''; });
 segClick('dRel', function (on) { S.dRel = on; saveS(); renderSettings(); });
 segClick('fmtSeg', function (on) { S.h24 = on; saveS(); render(); });
 $('dRate').addEventListener('input', function () { S.dRate = +$('dRate').value; $('dRateV').textContent = S.dRate; saveS(); });
@@ -1637,7 +1643,7 @@ $('tHap').addEventListener('click', function () { S.hap = S.hap === false; saveS
 $('tFx').addEventListener('click', function () { S.fx = !S.fx; saveS(); renderSettings(); });
 $('tNot').addEventListener('click', function () { S.nt = S.nt === false; saveS(); if (S.nt === false) clearN(); renderSettings(); });
 $('tPop').addEventListener('click', function () { S.pop = !S.pop; saveS(); renderSettings(); });
-$('tFind').addEventListener('click', function () { P.discover = P.discover === false; saveP(); renderSettings(); });
+$('tFind').addEventListener('click', function () { P.discover = P.discover !== true; saveP(); renderSettings(); });
 $('bio').addEventListener('input', function () { P.bio = $('bio').value.slice(0, 80); saveP(); renderProfile(); });
 $('nn').addEventListener('input', function () { var n = clean($('nn').value); $('nn').value = n; if (CLOUD) { liveName(n, 'nMsg', 'nGo'); return; } var r = checkName(n); $('nMsg').textContent = r.msg; $('nGo').disabled = !r.ok; });
 $('nameForm').addEventListener('submit', function (e) {
@@ -2838,7 +2844,7 @@ $('tankN').addEventListener('change', tankCSave); $('tankU').addEventListener('c
 $('onbPub').addEventListener('click', function () { if (!ONB) return; ONB.pub = !ONB.pub; onbShow(); });
 $('onbBack').addEventListener('click', function () { if (ONB && ONB.i) { ONB.i--; onbShow(); } });
 $('onbSkip').addEventListener('click', function () { if (!ONB) return; if (ONB.i >= 4) { onbPubSave(); onbClose(); return; } ONB.i++; onbShow(); });
-function onbPubSave() { if (ONB && P.pub !== ONB.pub) { P.pub = ONB.pub; saveP(); } }
+function onbPubSave() { if (ONB && P.pub !== ONB.pub) { visSet(ONB.pub ? 'friends' : 'me'); saveP(); } }
 $('onbNext').addEventListener('click', function () {
   if (!ONB) return;
   if (ONB.i === 0) { P.dname = cleanName($('onbName').value); S.dname = P.dname; S.pfT = Date.now(); try { localStorage.setItem('creamer:pf:' + uid, JSON.stringify({t: S.pfT, dname: P.dname, pin: P.pin || [], bio: P.bio || ''})); } catch (e) {} saveP(); saveS(); }
@@ -3181,7 +3187,10 @@ function cxUnitTxt(unit, v) { var u = CXU[unit] || CXU.n; return v === 1 ? u[2] 
 function cxEnd(c) { var e = 0; if (c.dl) e = c.dl; if (c.done && (!e || c.done < e)) e = c.done; return e; }
 function cxMine(c) { var me = (c.members || []).filter(function (m) { return m.me; })[0]; return cxCount(E, c.unit, Math.max(c.st || 0, me ? me.j || 0 : 0), cxEnd(c)); }
 function cxIn(c) { return (c.members || []).filter(function (m) { return m.st === 'in'; }); }
-function cxTot(c) { return cxIn(c).reduce(function (s, m) { return s + (m.me ? cxMine(c) : m.c); }, 0); }
+function cxTot(c) {
+  if (c.tot != null) return Math.max(0, c.tot - (c.myS || 0)) + cxMine(c); // the server total includes members whose own numbers are hidden
+  return cxIn(c).reduce(function (s, m) { return s + (m.me ? cxMine(c) : m.c); }, 0);
+}
 function cxSt(c) { var tot = cxTot(c), full = tot >= c.goal, over = !full && !!c.dl && Date.now() > c.dl; return {tot: tot, full: full || !!c.filled, over: over || (!!c.done && !c.filled && tot < c.goal), live: !full && !over && !c.done && !c.filled}; }
 function cxLive() { return CREWS.list.filter(function (c) { return cxSt(c).live; }); }
 function cxArch() { return CREWS.list.filter(function (c) { return !cxSt(c).live; }).sort(function (a, b) { return (b.done || b.dl || b.st) - (a.done || a.dl || a.st); }); }
@@ -3201,7 +3210,7 @@ crewLoad = async function () {
     CREWS = {ok: true, inv: [], list: cxDemoAll().map(function (d) {
       return {id: d.id, name: d.name, desc: d.desc || '', unit: d.unit, goal: d.goal, dl: d.dl || 0, st: d.st, done: d.done || 0, filled: !!d.filled, mine: true,
         members: [{n: P.name || 'you', me: true, st: 'in', c: 0, j: d.st}].concat((d.members || []).filter(function (n) { return api.find(n); }).map(function (n) {
-          var u = api.find(n); return {n: n, me: false, st: 'in', j: d.st, c: u && !u.priv ? cxCount(u.entries, d.unit, d.st, cxEnd({dl: d.dl, done: d.done})) : 0};
+          var u = api.find(n); return {n: n, me: false, st: 'in', j: d.st, hid: !!(u && u.priv), c: u && !u.priv ? cxCount(u.entries, d.unit, d.st, cxEnd({dl: d.dl, done: d.done})) : 0};
         }))};
     })};
     cxSync(); return;
@@ -3213,9 +3222,10 @@ crewLoad = async function () {
     var by = {}, order = [];
     (r.data || []).forEach(function (x) {
       var c = by[x.crew_id];
-      if (!c) { c = by[x.crew_id] = {id: x.crew_id, name: x.name, desc: x.descr || '', unit: x.unit || 'n', goal: x.goal, dl: x.deadline ? new Date(x.deadline).getTime() : 0, st: new Date(x.started_at).getTime(), done: x.done_at ? new Date(x.done_at).getTime() : 0, filled: !!x.filled, mine: x.owner_me, members: []}; order.push(c); }
+      if (!c) { c = by[x.crew_id] = {id: x.crew_id, name: x.name, desc: x.descr || '', unit: x.unit || 'n', goal: x.goal, dl: x.deadline ? new Date(x.deadline).getTime() : 0, st: new Date(x.started_at).getTime(), done: x.done_at ? new Date(x.done_at).getTime() : 0, filled: !!x.filled, mine: x.owner_me, members: [], tot: typeof x.total === 'number' ? x.total : null, myS: 0}; order.push(c); }
+      if (x.is_me && x.status === 'in') c.myS = x.cnt || 0;
       if (x.display_name) { try { DNC[x.username] = x.display_name; } catch (e) {} }
-      c.members.push({n: x.username, dn: x.display_name || '', me: x.is_me, st: x.status, c: x.cnt, j: x.joined_at ? new Date(x.joined_at).getTime() : c.st});
+      c.members.push({n: x.username, dn: x.display_name || '', me: x.is_me, st: x.status, c: x.cnt == null ? 0 : x.cnt, hid: x.cnt == null, j: x.joined_at ? new Date(x.joined_at).getTime() : c.st});
     });
     CREWS = {ok: true, inv: (iv.data || []).map(function (x) { return {id: x.crew_id, name: x.name, from: x.from_name, cnt: x.members}; }), list: order};
   } catch (e) { CREWS = {ok: false, inv: [], list: []}; }
@@ -3295,7 +3305,7 @@ function cxPage(c) {
       var m = x.m, nm = m.me ? 'You' : (m.dn || cxName(m.n)), kick = c.mine && !m.me && s.live ? '<button type="button" class="cxkick" data-cxkick="' + esc(m.n) + '" aria-label="Remove ' + esc(nm) + '">' + (CX.kick === m.n ? 'Remove?' : '&#215;') + '</button>' : '';
       if (x.c < 0) return '<div class="cxr inv"><span class="cxrk"></span>' + cxAv(m.n, 34) + '<span class="cxrn"><b>' + esc(nm) + '</b><small>Invited, not joined yet</small></span>' + kick + '</div>';
       r++;
-      return '<div class="cxr' + (m.me ? ' me' : '') + '"><span class="cxrk">' + r + '</span>' + cxAv(m.n, 34) + '<span class="cxrn"><b>' + esc(nm) + '</b><span class="cxbar"><i style="width:' + Math.round(x.c / top * 100) + '%"></i></span></span><span class="cxrc"><b>' + cxFmt(x.c, u) + '</b><small>' + (s.tot ? Math.round(x.c / s.tot * 100) : 0) + '%</small></span>' + kick + '</div>';
+      return '<div class="cxr' + (m.me ? ' me' : '') + '"><span class="cxrk">' + r + '</span>' + cxAv(m.n, 34) + '<span class="cxrn"><b>' + esc(nm) + '</b>' + (m.hid ? '<small>Keeps their stats private</small>' : '<span class="cxbar"><i style="width:' + Math.round(x.c / top * 100) + '%"></i></span>') + '</span><span class="cxrc">' + (m.hid ? '<b>&#8212;</b>' : '<b>' + cxFmt(x.c, u) + '</b><small>' + (s.tot ? Math.round(x.c / s.tot * 100) : 0) + '%</small>') + '</span>' + kick + '</div>';
     }).join('') + '</div>';
   if (s.live) {
     if (c.mine && ms.length < 30) {

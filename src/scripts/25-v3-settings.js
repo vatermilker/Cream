@@ -31,7 +31,7 @@ V3.ic.lock = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7
   });
 })();
 function setSum(g) {
-  if (g === 'priv') return (P.pub ? 'Friends see your stats' : 'Only you see your stats') + ' · ' + (P.discover !== false ? 'findable' : 'hidden') + ' · ' + ($('pinOff') && !$('pinOff').hidden ? 'PIN on' : 'no PIN');
+  if (g === 'priv') return ({everyone: 'Everyone sees your stats', friends: 'Friends see your stats', me: 'Only you see your stats'})[visOf()] + ' · ' + (P.discover === true ? 'in Discover' : 'not in Discover') + ' · ' + ($('pinOff') && !$('pinOff').hidden ? 'PIN on' : 'no PIN');
   if (g === 'log') { var w = ($('wS') && $('wS').value) || 'load', th = tankHrs(); return w.charAt(0).toUpperCase() + w.slice(1) + ' · ' + (th % 24 === 0 ? th / 24 + (th === 24 ? ' day' : ' days') : th + (th === 1 ? ' hour' : ' hours')) + ' recharge · ' + (S.dRate || 5) + ', ' + (S.dLen || 10) + ' min'; }
   if (g === 'feel') return 'Sounds ' + (S.snd === true ? 'on' : 'off') + ' · vibration ' + (S.hap !== false ? 'on' : 'off') + ' · alerts ' + (S.nt !== false ? 'on' : 'off');
   if (g === 'help') return 'Questions, your data, log out';
