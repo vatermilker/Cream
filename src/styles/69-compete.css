@@ -1,0 +1,41 @@
+/* ===================== duel and crew tank pages (the compete overlay) =====================
+   Phone: a full-screen page with a fixed close button. Desktop: a wide panel, the tank or scoreboard on the left,
+   the details on the right. The scroll happens inside, so the rounded corners stay clean. */
+html[data-theme] #cmpOv{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:#07070a!important;overflow:hidden!important}
+html[data-theme] #cmpOv>.card{position:relative;display:flex!important;flex-direction:column;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;box-shadow:none!important;background:radial-gradient(100% 34% at 50% 0%,rgba(225,29,72,.26),transparent 72%),linear-gradient(180deg,#0e0e12,#07070a 40%)!important}
+html[data-theme] #cmpOv .cmphd{position:absolute;top:0;right:0;z-index:3;margin:0!important;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0 0!important}
+html[data-theme] #cmpOv #cmpX{width:44px!important;height:44px!important;min-height:0!important;padding:0!important;border-radius:14px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.22)!important;background:linear-gradient(180deg,#22222a,#121217)!important;color:#f4f4f7!important;font:400 24px/1 "Barlow Condensed",sans-serif!important;box-shadow:0 8px 20px rgba(0,0,0,.5)!important}
+html[data-theme] #cmpOv #cmpBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(32px + env(safe-area-inset-bottom,0px));scrollbar-width:thin;scrollbar-color:#34343f transparent}
+#cmpOv #cmpBody::-webkit-scrollbar{width:8px}
+#cmpOv #cmpBody::-webkit-scrollbar-track{background:transparent}
+#cmpOv #cmpBody::-webkit-scrollbar-thumb{background:#34343f;border-radius:4px}
+#cmpOv #cmpBody>section{max-width:560px;margin:0 auto!important}
+#cmpOv .cxh{padding-right:56px}
+#cmpOv .cxpg,#cmpOv .dvpg{display:flex;flex-direction:column;gap:14px}
+#cmpOv .cxpl,#cmpOv .cxpr,#cmpOv .dvpl,#cmpOv .dvpr{display:flex;flex-direction:column;gap:14px;min-width:0}
+#cmpOv .cxtop{text-align:center}
+#cmpOv .cxbig{display:flex;flex-direction:column;align-items:center}
+/* duel: sessions in this duel */
+#cmpOv .dvlog{border-radius:20px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#18181f,#0f0f14);border:1px solid #2a2a33;border-top-color:rgba(255,255,255,.16)}
+#cmpOv .dvlh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+#cmpOv .dvlh .cxk{font:700 11px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9a9aa8}
+#cmpOv .dvlh small{font:600 14px "Barlow Condensed",sans-serif;color:#8e8e9c}
+#cmpOv .dvlr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid rgba(255,255,255,.06)}
+#cmpOv .dvlr b{font:700 16px "Barlow Condensed",sans-serif;color:#9a9aa8;min-width:64px}
+#cmpOv .dvlr.me b{color:#fff}
+#cmpOv .dvlr span{font:600 14px "Barlow Condensed",sans-serif;color:#8e8e9c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cmpOv .dvlr em{font:400 24px/1 "Bebas Neue",sans-serif;font-style:normal;color:#fff}
+#cmpOv .dvlr em small{font-size:14px;color:#7d7d8a}
+@media (min-width:960px){
+  html[data-theme] #cmpOv{padding:4vh 0!important;align-items:center!important;justify-content:center!important;background:rgba(0,0,0,.66)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  html[data-theme] #cmpOv>.card{width:min(640px,calc(100vw - 340px))!important;height:auto!important;max-height:min(880px,92vh)!important;margin-left:clamp(0px,calc((100vw - 1040px) / 2 - 120px),140px)!important;border-radius:28px!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 40px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(225,29,72,.18)!important}
+  html[data-theme] #cmpOv .cmphd{padding:18px 18px 0 0!important}
+  html[data-theme] #cmpOv #cmpBody{padding:28px 32px 36px}
+  #cmpOv #cmpBody>section{max-width:none}
+  html[data-theme] #cmpOv>.card:has(#duView:not([hidden])),html[data-theme] #cmpOv>.card:has(#crewCard:not([hidden]) .cxpg){width:min(1040px,calc(100vw - 340px))!important}
+  #cmpOv .cxpg,#cmpOv .dvpg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:36px;align-items:start}
+  #cmpOv .cxpl,#cmpOv .dvpl{position:sticky;top:0}
+  #cmpOv .dvpl .cxh{margin-top:4px}
+  #cmpOv .cxpr{padding-top:56px}
+  #cmpOv .dvpr{padding-top:64px}
+}

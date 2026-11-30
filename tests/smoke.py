@@ -230,6 +230,18 @@ async def main():
         check(await pg.evaluate("!!document.querySelector('#glShB .glpp') && !!document.querySelector('#glShB .gladd')"), 'a public profile opens with an Add button')
         check(not errs, 'no page errors on the Global tab ' + '; '.join(errs)); await pg.close()
 
+        # compete pages: full page on phone, two columns on desktop, nothing clipped
+        for W, H in [(390, 844), (1440, 900)]:
+            cp, ce = await page(b, W, H); await signup(cp)
+            await cp.evaluate("goTab('friends'); lnOpenCrew(CREWS.list[0].id)"); await cp.wait_for_timeout(500)
+            r = await cp.evaluate("(()=>{var c=document.querySelector('#cmpOv>.card').getBoundingClientRect(),t=document.querySelector('#crewCard .cxbig').getBoundingClientRect();return [c.top,t.top,getComputedStyle(document.querySelector('#crewCard .cxpg')).display]})()")
+            check(r[1] >= r[0], f'tank page is not clipped at the top ({W}px) {r}')
+            check(r[2] == ('grid' if W > 900 else 'flex'), f'tank page uses the right layout ({W}px) {r}')
+            await cp.evaluate("cmpClose()"); await cp.wait_for_timeout(400)
+            await cp.evaluate("var d=G.du.find(x=>!x.done&&!x.pend); dvOpen(String(d.cid||d.id))"); await cp.wait_for_timeout(500)
+            t = await cp.evaluate("document.getElementById('duView').innerText")
+            check('is over' not in t and 'VS' in t.upper(), f'duel page renders ({W}px)')
+            check(not ce, f'no page errors on the compete pages ({W}px) ' + '; '.join(ce)); await cp.close()
         print('first visit')
         pg, errs = await page(b)
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.wait_for_timeout(3600)
