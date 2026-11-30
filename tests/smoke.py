@@ -151,6 +151,7 @@ async def main():
         check(await pg.evaluate("document.documentElement.classList.contains('haslive')"), 'Friends tab gets a live dot')
         await pg.evaluate("goTab('friends')"); await pg.wait_for_timeout(400)
         check(await pg.evaluate("document.querySelectorAll('#frE .lnc .fdtime').length > 0"), 'live cards carry a time bar')
+        check(await pg.evaluate("[...document.querySelectorAll('#frE .flr')].filter(r=>r.querySelector('.ftag.duel')).map(r=>r.textContent).join('|').includes('dusk_wren')"), 'friends in a duel with someone else show the red In a duel pill')
         await pg.evaluate("goTab('home'); document.querySelector('#hmLive [data-lvd]').click()"); await pg.wait_for_timeout(500)
         check(await pg.evaluate("!$('cmpOv').hidden && !$('duView').hidden"), 'tapping a live duel on Home opens it')
         check(not errs, 'no page errors with live items ' + '; '.join(errs)); await pg.close()

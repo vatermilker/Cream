@@ -1,6 +1,6 @@
 /* ===================== live duels and crew tanks: a card on Home, a dot on Friends, a time bar on each live card ===================== */
 function lvLeft(a, b) { var n = Date.now(); return b > a ? Math.max(0, Math.min(1, (b - n) / (b - a))) : 1; }
-function lvBar(a, b) { return '<i class="fdtime"' + (b ? ' data-ta="' + a + '" data-tb="' + b + '"' : '') + ' style="--left:' + (b ? (lvLeft(a, b) * 100).toFixed(1) : 100) + '%"></i>'; }
+function lvBar(a, b) { return '<i class="fdtime"' + (b ? ' data-ta="' + a + '" data-tb="' + b + '"' : '') + ' style="--left:' + (b ? (lvLeft(a, b) * 100).toFixed(1) : 100) + '%;--left-n:' + (b ? lvLeft(a, b).toFixed(3) : 1) + '"></i>'; }
 function lvItems() {
   if (!uid || !G) return [];
   var out = [];
@@ -43,5 +43,5 @@ function hmLive() {
 setInterval(function () {
   var now = Date.now();
   document.querySelectorAll('#hmLive [data-end]').forEach(function (el) { el.textContent = cdTxt(+el.getAttribute('data-end') - now); });
-  document.querySelectorAll('#frE .fdtime[data-tb]').forEach(function (el) { el.style.setProperty('--left', (lvLeft(+el.getAttribute('data-ta'), +el.getAttribute('data-tb')) * 100).toFixed(1) + '%'); });
+  document.querySelectorAll('#frE .fdtime[data-tb]').forEach(function (el) { var f = lvLeft(+el.getAttribute('data-ta'), +el.getAttribute('data-tb')); el.style.setProperty('--left', (f * 100).toFixed(1) + '%'); el.style.setProperty('--left-n', f.toFixed(3)); });
 }, 15000);

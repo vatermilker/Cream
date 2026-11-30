@@ -20,6 +20,7 @@ function saveS() { if (CLOUD) queueProf(); else wr('settings', S); }
 function loadAcc() { try { ACC = JSON.parse(localStorage.getItem('creamer:accounts') || '{}'); } catch (e) { ACC = {}; } }
 var GUEST = false, CLOUD_REAL = CLOUD, JOINB = 100;
 function saveAcc() { try { var c = Object.assign({}, ACC); delete c.guest; localStorage.setItem('creamer:accounts', JSON.stringify(c)); } catch (e) {} }
+var DUELING = {}, DUELING_DEMO = {dusk_wren: 1}; // friends in a live duel with anyone
 var SEED = {soft_harbor: {n: 34, d: 60, bio: 'Night shifts and slow mornings.'}, quiet_fox: {n: 18, d: 60, bio: 'Keeping it simple.'}, dusk_wren: {n: 52, d: 75, bio: 'Here for the badges.'}}, DEMO = {}, openF = '';
 function rng(a) { return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 /* Made-up sessions for the three sample users. Real friends come from the backend later. */
@@ -593,6 +594,7 @@ async function refreshSocial() {
       er.forEach(function (r) { var n = byId[r.user_id]; if (n) nf[n].entries.push(mapEntry(r)); });
     }
     var dr = await sb.rpc('my_duels'); if (dr.error) throw dr.error;
+    var dg = await sb.rpc('friends_dueling'); DUELING = {}; if (!dg.error) (dg.data || []).forEach(function (r) { DUELING[r.username] = 1; });
     FR = nf; F = Object.keys(nf).sort(); DNC = {}; buildDuels(dr.data || []);
     SOCIAL_OK = true; soErr = 0;
     await crewLoad();
@@ -2920,7 +2922,7 @@ function frLB(list) {
     var sub = r.priv ? 'Keeps stats private' : (r.l ? 'Last one ' + sinceLabel(r.l.t, false).split(' ').slice(0, 2).join(' ') + ' ago' : 'No ' + w[1] + ' yet') + ' · ' + (FRSEG === 'a' ? r.all + ' total' : r.wk + ' this week');
     var nm = r.me ? 'You' : esc(frName(r.n)), un = r.me ? (P.dname ? esc(cleanName(P.dname)) : '') : ((nickOf(r.n) || dispOf(r.n)) ? '@' + esc(r.n) : '');
     var tk = r.priv ? '<span class="fqtk lock" style="width:40px;height:64px;border-radius:13px" aria-label="Private"></span>' : frTank(r.lv, r.me, 40, 64);
-    var tag = !r.me && inDuel[r.n] ? '<span class="ftag">In a duel</span>' : r.lv >= 1 && !r.priv ? '<span class="ftag w">Full tank</span>' : '';
+    var tag = !r.me && (inDuel[r.n] || (CLOUD ? DUELING : DUELING_DEMO)[r.n]) ? '<span class="ftag duel"><i></i>In a duel</span>' : r.lv >= 1 && !r.priv ? '<span class="ftag w">Full tank</span>' : '';
     var nb = !r.me && !r.priv && canNudge(r.n) ? '<button type="button" class="fnb" data-nudge="' + esc(r.n) + '">Nudge</button>' : '';
     return '<div class="flr' + (r.me ? ' me' : '') + '"' + (r.me ? '' : ' data-open="' + esc(r.n) + '" role="button" tabindex="0"') + '><span class="flk">' + (r.priv ? '' : rk) + '</span>' + tk + '<span class="flt"><b>' + nm + (un ? ' <small>' + un + '</small>' : '') + '</b><small>' + esc(sub) + '</small>' + tag + '</span>' + nb + '</div>';
   }).join('') + '</div>';
@@ -2929,7 +2931,7 @@ function frE() {
   var box = $('frE'); if (!box || !uid || !G) return;
   var list = friendSort(), du = (G.du || []).filter(function (d) { return !d.done; }), act = du.filter(function (d) { return !d.pend; }), pend = du.filter(function (d) { return d.pend; });
   var key = [FRSEG, F.join(','), JSON.stringify(du.map(function (d) { var v = d.pend ? 0 : frDuelVals(d); return [d.cid || d.id, d.pend, v.me, v.th, Math.floor((v.lm || 0) * 50), Math.floor((v.lt || 0) * 50)]; })), list.map(function (f) { var u = f.u; return f.n + (u && !u.priv ? (u.entries || []).length + ':' + Math.floor(tankOf(u.entries, u.th) * 30) : 'p'); }).join(','), E.length, Math.floor(tankOf(E) * 30), $('ctCr').textContent, $('ctCrS').textContent, P.dname || ''].join('|');
-  key += '|' + lnKey(); if (key === FRE_K) return; FRE_K = key;
+  key += '|' + lnKey() + '|' + Object.keys(DUELING).join(','); if (key === FRE_K) return; FRE_K = key;
   if (!list.length) { box.innerHTML = ''; return; }
   var h = frStories(list);
   h += lnSection(act, pend);
