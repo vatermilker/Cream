@@ -3321,9 +3321,9 @@ function cxPage(c) {
   var ins = cxIn(c), rows = ms.map(function (m) { return {m: m, c: m.st === 'in' ? (m.me ? cxMine(c) : m.c) : -1}; }).sort(function (a, b) { return b.c - a.c; });
   var top = Math.max(1, rows.length ? rows[0].c : 1), r = 0;
   var h = (CX.from ? '<button type="button" class="cxback" data-cxsel="' + CX.from + '">&#8249; ' + (CX.from === 'arch' ? 'Filled tanks' : 'Back') + '</button>' : '') +
-    '<div class="cxtop"><h2 class="cxh">' + esc(c.name) + '</h2>' + (c.desc ? '<p class="cxd">' + esc(c.desc) + '</p>' : '') + '</div>' +
+    '<div class="cxpg"><div class="cxpl"><div class="cxtop"><h2 class="cxh">' + esc(c.name) + '</h2>' + (c.desc ? '<p class="cxd">' + esc(c.desc) + '</p>' : '') + '</div>' +
     '<div class="cxbig">' + cxTank(lv, 170, 250, cxFmt(Math.min(s.tot, g), u) + '<em>/' + cxFmt(g, u) + '</em>', ul) + '<div class="cxln' + (s.full ? ' ok' : '') + '">' + line + '</div><div class="cxsub">' + sub + '</div></div>' +
-    '<div class="cxaw"><span class="cxmed"><i></i></span><span><b>' + esc(c.name) + '</b> tank award for all ' + ins.length + (s.full ? '. Unlocked.' : s.over ? '. Missed this time.' : ' when it is full') + '</span></div>' +
+    '<div class="cxaw"><span class="cxmed"><i></i></span><span><b>' + esc(c.name) + '</b> tank award for all ' + ins.length + (s.full ? '. Unlocked.' : s.over ? '. Missed this time.' : ' when it is full') + '</span></div></div><div class="cxpr">' +
     '<div class="cxlist"><div class="cxlh"><span class="cxk">Contributions</span><small>' + ins.length + ' of 30 in</small></div>' +
     rows.map(function (x) {
       var m = x.m, nm = m.me ? 'You' : (m.dn || cxName(m.n)), kick = c.mine && !m.me && s.live ? '<button type="button" class="cxkick" data-cxkick="' + esc(m.n) + '" aria-label="Remove ' + esc(nm) + '">' + (CX.kick === m.n ? 'Remove?' : '&#215;') + '</button>' : '';
@@ -3338,7 +3338,7 @@ function cxPage(c) {
     } else if (!c.mine) h += '<p class="cxnote c">Only the person who started the tank can add or remove members.</p>';
     h += '<button type="button" class="cxleave" id="cxLeave">Leave this tank</button>';
   } else h += '<button type="button" class="cxleave" id="cxLeave">Remove from my archive</button>';
-  return h;
+  return h + '</div></div>';
 }
 function cxArchHtml() {
   var a = cxArch();
@@ -3548,11 +3548,15 @@ function dvRender() {
   }
   var v = frDuelVals(d), mine = E.filter(function (x) { return x.t >= d.a && x.t <= d.b; }), their = u && !u.priv ? (u.entries || []).filter(function (x) { return x.t >= d.a && x.t <= d.b; }) : [];
   var tot = Math.max(1, d.b - d.a), pg = Math.max(0, Math.min(100, (Date.now() - d.a) / tot * 100));
-  h = '<h2 class="cxh">You vs ' + nm + '</h2>' + frDuelBig(d) +
+  var log = mine.map(function (x) { return {x: x, me: true}; }).concat(their.map(function (x) { return {x: x, me: false}; })).sort(function (a, b) { return b.x.t - a.x.t; }).slice(0, 12);
+  h = '<div class="dvpg"><div class="dvpl"><h2 class="cxh">You vs ' + nm + '</h2>' + frDuelBig(d) + '</div><div class="dvpr">' +
     '<div class="dvbar"><i style="width:' + pg.toFixed(1) + '%"></i></div><div class="dvbl"><span>Started ' + dvDate(d.a) + '</span><span>Ends ' + dvDate(d.b) + '</span></div>' +
     '<div class="dvkv"><span>What counts</span><b>' + esc(DS[d.st][0]) + '</b></div>' +
     '<div class="dvgrid"><div><small>You</small><b>' + dfmt(d.st, v.me) + '</b><span>' + mine.length + (mine.length === 1 ? ' session' : ' sessions') + ', ' + mine.filter(function (x) { return x.rel; }).length + ' released</span></div><div><small>' + nm + '</small><b>' + (u && !u.priv ? dfmt(d.st, v.th) : '?') + '</b><span>' + (u && !u.priv ? their.length + (their.length === 1 ? ' session' : ' sessions') + ', ' + their.filter(function (x) { return x.rel; }).length + ' released' : 'Stats are private') + '</span></div></div>' +
-    '<p class="cxnote c">Every session you log counts in all your duels and tanks at once. Win and you get an award with ' + nm + '’s name on it.</p>';
+    (log.length ? '<div class="dvlog"><div class="dvlh"><span class="cxk">Sessions in this duel</span><small>' + (mine.length + their.length) + '</small></div>' + log.map(function (r) {
+      return '<div class="dvlr' + (r.me ? ' me' : '') + '"><b>' + (r.me ? 'You' : nm) + '</b><span>' + cxDate(r.x.t) + ', ' + hm(new Date(r.x.t)) + ' · ' + fmtMin(r.x.dur) + (r.x.rel ? '' : ' · not released') + '</span><em>' + (r.x.rate != null ? r.x.rate + '<small>/10</small>' : '') + '</em></div>';
+    }).join('') + '</div>' : '') +
+    '<p class="cxnote c">Every session you log counts in all your duels and tanks at once. Win and you get an award with ' + nm + '’s name on it.</p></div></div>';
   el.innerHTML = h;
 }
 function dvOpen(id) { DV = id; cmpOpen('duView'); dvRender(); }
