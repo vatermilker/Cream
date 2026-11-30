@@ -15,7 +15,8 @@
   "60-calm.css",
   "65-live.css",
   "66-endings.css",
-  "67-friend.css"
+  "67-friend.css",
+  "68-global.css"
  ],
  "scripts": [
   "05-errors.js",
@@ -36,6 +37,7 @@
   "40-events.js",
   "45-live.js",
   "46-endings.js",
+  "48-global.js",
   "50-desktop.js",
   "99-start.js"
  ]

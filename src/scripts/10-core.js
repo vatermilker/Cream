@@ -1729,7 +1729,7 @@ $('enTags').addEventListener('click', function (e) {
 $('enSort').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button') : null; if (b) { entSort = b.getAttribute('data-s'); renderEntries(); } });
 $('enMore').addEventListener('click', function () { entMax += 50; renderEntries(); });
 $('enBack').addEventListener('click', function () { tab('home'); });
-var TABS = ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'];
+var TABS = ['home', 'entries', 'stats', 'friends', 'global', 'rewards', 'profile'];
 function savedTab() {
   var v = 'home'; try { v = localStorage.getItem('creamer:tab') || 'home'; rwSub = localStorage.getItem('creamer:rw') === 'shop' ? 'shop' : 'rw'; } catch (e) {}
   renderRewards();
@@ -1765,6 +1765,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$
 $('tHome').addEventListener('click', function () { tabW('home'); });
 $('tStats').addEventListener('click', function () { tabW('stats'); });
 $('tRewards').addEventListener('click', function () { tabW('rewards'); });
+$('tGlobal').addEventListener('click', function () { tabW('global'); });
 $('tProfile').addEventListener('click', function () { tabW('profile'); });
 $('tFriends').addEventListener('click', function () { if (!$('friendsView').hidden) { openF = ''; renderFriendView(); } tabW('friends'); if (CLOUD && uid) refreshSocial().then(render); });
 setInterval(tick, 15000);
@@ -1892,7 +1893,7 @@ function rainDrops() {
   }
 }
 function tabW(v) {
-  var cur = ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'].filter(function (k) { return !$(k + 'View').hidden; })[0];
+  var cur = ['home', 'entries', 'stats', 'friends', 'global', 'rewards', 'profile'].filter(function (k) { return !$(k + 'View').hidden; })[0];
   tab(v);
 }
 (function () {
