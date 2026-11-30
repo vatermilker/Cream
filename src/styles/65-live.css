@@ -1,0 +1,44 @@
+/* ===================== live duels and crew tanks ===================== */
+
+/* scoreboard cards: black glass with a red light bar along the top and a time bar along the bottom */
+#duView .fduel,#frE .lnc>.fduel:not(.lnempty){position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#0e0e12,#060608)!important;border:1px solid #2a2a33!important}
+#duView .fduel::before,#frE .lnc>.fduel:not(.lnempty)::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#ff2d55 20%,#fff 50%,#ff2d55 80%,transparent);box-shadow:0 0 24px 6px rgba(255,45,85,.55);pointer-events:none}
+#frE .lnc>.fduel:not(.lnempty)::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06);pointer-events:none}
+#frE .fduel .fdtime{position:absolute;z-index:2;left:0;bottom:0;height:3px;width:var(--left,100%);background:linear-gradient(90deg,transparent,#ff2d55 20%,#fff 50%,#ff2d55 80%,transparent);box-shadow:0 0 24px 6px rgba(255,45,85,.55);transition:width 1s;pointer-events:none}
+#duView .fduel .fdlive,#frE .fduel .fdlive{background:#e11d48!important;color:#fff!important;padding:4px 10px 4px 8px;border-radius:999px;letter-spacing:.12em!important;font-weight:800;box-shadow:0 0 18px rgba(225,29,72,.6)}
+#duView .fduel .fdlive i,#frE .fduel .fdlive i{background:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.25)!important;animation:lvpulse 1.6s ease-in-out infinite}
+@keyframes lvpulse{50%{opacity:.35}}
+#duView .fduel .fdend b,#frE .fduel .fdend b{color:#fff;text-shadow:0 0 14px rgba(255,45,85,.6)}
+#duView .fduel .fdsc,#frE .fduel .fdsc{font-size:76px!important;color:#fff;text-shadow:0 0 26px rgba(255,45,85,.75),0 0 2px #fff}
+#duView .fduel .fdside.lead,#frE .fduel .fdside.lead{background:radial-gradient(60% 55% at 50% 45%,rgba(255,45,85,.38),transparent 72%)}
+#duView .fduel .fdlead,#frE .fduel .fdlead{display:table;margin:6px auto 22px!important;padding:6px 14px;border-radius:999px;background:rgba(255,45,85,.14);border:1px solid rgba(255,45,85,.6);color:#fff!important;font-weight:700}
+#frE .fduel.lncr .cxtkl b{text-shadow:0 0 18px rgba(255,45,85,.7)}
+#frE .fduel.lncr .tci{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){#duView .fduel .fdlive i,#frE .fduel .fdlive i{animation:none}}
+
+/* Home: what is live right now */
+#hmA .lvhome{width:100%;box-sizing:border-box;border-radius:20px;overflow:hidden;isolation:isolate;border:1px solid rgba(255,45,85,.45);background:radial-gradient(120% 90% at 0% 0%,rgba(225,29,72,.28),transparent 60%),linear-gradient(180deg,#17171d,#0b0b0e);box-shadow:0 0 36px -10px rgba(225,29,72,.6)}
+#hmA .lvhome[hidden]{display:none!important}
+#hmA .lvhd{display:flex;align-items:center;gap:8px;padding:12px 16px 6px;font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+#hmA .lvhd i{width:8px;height:8px;border-radius:50%;background:#ff2d55;box-shadow:0 0 0 4px rgba(255,45,85,.25),0 0 12px #ff2d55;animation:lvpulse 1.6s ease-in-out infinite}
+#hmA .lvhd small{margin-left:auto;font-weight:600;letter-spacing:0;text-transform:none;color:#9a9aa8;font-size:13px}
+html[data-theme] #hmA .lvr{display:flex!important;align-items:center;gap:12px;width:100%;height:auto!important;margin:0!important;padding:10px 16px!important;border:0!important;border-top:1px solid rgba(255,255,255,.06)!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left;color:#fff;cursor:pointer;font:inherit;text-transform:none!important;letter-spacing:0!important}
+#hmA .lvr:active{background:rgba(255,255,255,.04)!important}
+#hmA .lvtk{flex:none;display:flex;gap:4px}
+#hmA .lvtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left!important;align-items:flex-start}
+#hmA .lvtx b{font:700 17px/1.2 "Barlow Condensed",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hmA .lvtx small{font:600 14px/1.25 "Barlow Condensed",sans-serif;color:#9a9aa8}
+#hmA .lvsc{flex:none;font:400 30px/1 "Bebas Neue",sans-serif;color:#fff;text-shadow:0 0 14px rgba(255,45,85,.6)}
+#hmA .lvch{flex:none;color:#7d7d8a;font-size:22px;line-height:1}
+@media (prefers-reduced-motion:reduce){#hmA .lvhd i{animation:none}}
+
+/* a dot on the Friends tab while something is live */
+nav.tabs.v3dock #tFriends{position:relative}
+html.haslive nav.tabs.v3dock #tFriends:not([aria-pressed="true"])::after{content:"";position:absolute;top:10px;left:50%;margin-left:6px;width:9px;height:9px;border-radius:50%;background:#ff2d55;box-shadow:0 0 0 3px #120a0d,0 0 10px #ff2d55;pointer-events:none}
+html.dsk.haslive nav.tabs.v3dock #tFriends:not([aria-pressed="true"])::after{left:30px;top:8px;margin-left:0}
+@media (min-width:960px){
+  html[data-theme] #hmA>#hmLive{grid-column:2;grid-row:4;margin:0}
+  html[data-theme] #hmA>#hmLive:not([hidden])~#dchCard{grid-row:5}
+  html[data-theme] #hmA>#hmLive:not([hidden])~#rxHome{grid-row:6}
+  html[data-theme] #hmA>#hmLive:not([hidden])~.hmlast{grid-row:7}
+}

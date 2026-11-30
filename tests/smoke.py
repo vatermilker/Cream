@@ -144,6 +144,17 @@ async def main():
         check(await pg.evaluate("$('auth').scrollTop>300"), '"What it is" works for a returning visitor')
         check(not errs, 'no page errors for a returning visitor ' + '; '.join(errs)); await pg.close()
 
+        print('live duels and tanks')
+        pg, errs = await page(b)
+        await signup(pg)
+        check(await pg.evaluate("!$('hmLive').hidden && $('hmLive').querySelectorAll('.lvr').length === lvItems().length && lvItems().length > 0"), 'Home shows a live card with one row per running duel or tank')
+        check(await pg.evaluate("document.documentElement.classList.contains('haslive')"), 'Friends tab gets a live dot')
+        await pg.evaluate("goTab('friends')"); await pg.wait_for_timeout(400)
+        check(await pg.evaluate("document.querySelectorAll('#frE .lnc .fdtime').length > 0"), 'live cards carry a time bar')
+        await pg.evaluate("goTab('home'); document.querySelector('#hmLive [data-lvd]').click()"); await pg.wait_for_timeout(500)
+        check(await pg.evaluate("!$('cmpOv').hidden && !$('duView').hidden"), 'tapping a live duel on Home opens it')
+        check(not errs, 'no page errors with live items ' + '; '.join(errs)); await pg.close()
+
         print('first visit')
         pg, errs = await page(b)
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.wait_for_timeout(3600)
