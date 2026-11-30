@@ -14,7 +14,8 @@
   "50-desktop.css",
   "60-calm.css",
   "65-live.css",
-  "66-endings.css"
+  "66-endings.css",
+  "67-friend.css"
  ],
  "scripts": [
   "05-errors.js",

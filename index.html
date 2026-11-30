@@ -2752,6 +2752,117 @@ html.endopen,html.endopen body{overflow:hidden}
 .endov .endrests>small{padding:8px 16px;color:#7d7d8a;font:600 14px "Barlow Condensed",sans-serif;text-align:left}
 @media (min-width:960px){.endov{padding-top:72px}}
 @media (prefers-reduced-motion:reduce){.endov,.endov .endaw{animation:none;transition:none}}
+/* ===================== friend page (F1) ===================== */
+#fDetail .fwho,#fDetail .fnick{display:none!important}
+#fDetail .fhead{display:flex;justify-content:space-between;align-items:center}
+html[data-theme] #fDetail .fhead button{width:44px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:14px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.2)!important;background:linear-gradient(180deg,#22222a,#121217)!important;color:#f4f4f7!important;font:700 0/1 "Barlow Condensed",sans-serif!important;display:grid;place-items:center;box-shadow:none!important}
+html[data-theme] #fDetail #fBack::before{content:"\2039";font:400 30px/1 "Barlow Condensed",sans-serif;margin-top:-3px}
+html[data-theme] #fDetail #fMore::before{content:"\2026";font:700 22px/1 "Barlow Condensed",sans-serif;margin-top:-8px}
+#fDetail{position:relative}
+#fDetail::before{content:"";position:absolute;left:-16px;right:-16px;top:-90px;height:420px;z-index:-1;pointer-events:none;background:radial-gradient(70% 60% at 50% 20%,rgba(225,29,72,.3),transparent 75%)}
+.fp1{gap:12px!important}
+.fp1 .fphero{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-30px}
+.fp1 .fphero .v3av{box-shadow:0 0 0 2px #d7dade,0 12px 30px rgba(0,0,0,.6)}
+.fp1 .fpnm{margin-top:12px;font:400 40px/.95 "Bebas Neue",sans-serif;letter-spacing:.01em;color:#fff;overflow-wrap:anywhere}
+.fp1 .fpsub{margin-top:4px;font:600 15px "Barlow Condensed",sans-serif;color:#9a9aa8}
+.fp1 .fpbio{position:relative;padding:18px 22px 18px 26px;border-radius:20px;background:linear-gradient(135deg,rgba(225,29,72,.18),rgba(255,255,255,.03));border:1px solid rgba(255,107,136,.35)}
+.fp1 .fpbio span{position:absolute;left:10px;top:-14px;font:400 64px/1 "Bebas Neue",sans-serif;color:#ff3d64}
+.fp1 .fpbio p{margin:0;font:italic 600 23px/1.25 "Barlow Condensed",sans-serif;color:#fff;overflow-wrap:anywhere}
+.fp1 .fppriv{display:flex;align-items:center;gap:12px;padding:16px 18px;color:#b9b9c7;font:600 16px "Barlow Condensed",sans-serif}
+.fp1 .fppriv svg{width:20px;height:20px;fill:none;stroke:#b9bdc5;stroke-width:1.8;flex:none}
+.fp1 .fptank{display:flex;align-items:center;gap:18px;padding:4px 2px}
+.fp1 .fptk{cursor:pointer;flex:none}
+.fp1 .fptx{flex:1;min-width:0;text-align:left}
+.fp1 .fptx .v3big{font-size:44px;line-height:1;margin-top:4px}
+.fp1 .fptx small{display:block;margin-top:4px;font:600 15px "Barlow Condensed",sans-serif;color:#9a9aa8}
+.fp1 .fpact{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;gap:8px}
+html[data-theme] .fp1 .fpb{height:54px!important;min-height:0!important;margin:0!important;padding:0 10px!important;border-radius:16px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.22)!important;background:linear-gradient(180deg,#22222a,#121217)!important;color:#f4f4f7!important;font:400 22px/1 "Bebas Neue",sans-serif!important;letter-spacing:.04em!important;text-transform:none!important;box-shadow:none!important;white-space:nowrap}
+html[data-theme] .fp1 .fpb.red{border:0!important;background:linear-gradient(180deg,#ff3d64,#c8102e)!important;color:#fff!important;box-shadow:0 12px 30px rgba(225,29,72,.45),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html[data-theme] .fp1 .fpb.ic{display:grid!important;place-items:center;padding:0!important}
+.fp1 .fpb.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9}
+html[data-theme] .fp1 .fpb:disabled{opacity:.4}
+html[data-theme] .fp1 .fpb.done{color:#ff6b88!important}
+.fp1 .fpsec{margin-top:10px!important;display:flex;align-items:center;justify-content:space-between}
+.fp1 .fpseg{display:flex;gap:6px}
+html[data-theme] .fp1 .fpseg button{height:30px!important;min-height:0!important;margin:0!important;padding:0 12px!important;border-radius:999px!important;border:1px solid #34343f!important;background:transparent!important;color:#c9c9d4!important;font:700 14px "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important}
+html[data-theme] .fp1 .fpseg button[aria-pressed="true"]{border-color:rgba(255,255,255,.7)!important;background:rgba(255,255,255,.08)!important;color:#fff!important}
+.fp1 .fploads{display:flex;flex-direction:column;gap:6px}
+.fp1 .fpday{margin:8px 4px 0;font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8e8e9c}
+.fp1 .fpnone{padding:16px 18px;color:#9a9aa8;font:600 15px "Barlow Condensed",sans-serif}
+html[data-theme] .fp1 .fpall{height:auto!important;min-height:0!important;margin:4px 0 0!important;padding:12px!important;background:none!important;border:0!important;box-shadow:none!important;color:#d7d7e0!important;font:700 15px "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important;text-decoration:underline;text-underline-offset:4px}
+/* live cards */
+.fp1 .fplive{display:flex;flex-direction:column;gap:10px}
+.fp1 .fplc{position:relative;overflow:hidden;isolation:isolate;-webkit-clip-path:inset(0 round 20px);clip-path:inset(0 round 20px);padding:14px 16px 16px;border-radius:20px;background:linear-gradient(180deg,#0e0e12,#060608);border:1px solid #2a2a33}
+.fp1 .fplc::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,#ff2d55 20%,#fff 50%,#ff2d55 80%,transparent);box-shadow:0 6px 22px 2px rgba(255,45,85,.5)}
+.fp1 .fplc[data-fpl]{cursor:pointer}
+.fp1 .fplt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fp1 .fplt small{font:600 14px "Barlow Condensed",sans-serif;color:#9a9aa8;text-align:right}
+.fp1 .fplp{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:999px;background:#e11d48;color:#fff;font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 16px rgba(225,29,72,.55);flex:none}
+.fp1 .fplp i{width:6px;height:6px;border-radius:50%;background:#fff;animation:lvpulse 1.6s ease-in-out infinite}
+.fp1 .fpld{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px}
+.fp1 .fpld b{font:700 17px "Barlow Condensed",sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fp1 .fpld b:last-child{text-align:right}
+.fp1 .fpld em{font-style:normal;color:#7d7d8a}
+.fp1 .fpld .v3big{font-size:40px;line-height:1;text-shadow:0 0 18px rgba(255,45,85,.6)}
+.fp1 .fpld .v3big i{font-style:normal;color:#7d7d8a;margin:0 6px}
+.fp1 .fplk{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px}
+.fp1 .fplk b{font:400 24px/1 "Bebas Neue",sans-serif;color:#fff}
+.fp1 .fplk .v3big{font-size:30px;line-height:1}
+.fp1 .fplk em{font-style:normal;color:#7d7d8a;font-size:.6em}
+.fp1 .fplb{height:6px;margin-top:10px;border-radius:3px;background:#1f1f27;overflow:hidden}
+.fp1 .fplb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8a8f98,#f4f4f7)}
+.fp1 .fplm{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fp1 .fplm span{padding:4px 10px;border-radius:999px;border:1px solid #2f2f3a;font:600 14px "Barlow Condensed",sans-serif;color:#c9c9d4}
+.fp1 .fplm span b{color:#fff}
+.fp1 .fplm span.t{border-color:rgba(255,107,136,.5)}
+.fp1 .fplm span.pv{color:#7d7d8a;border-style:dashed}
+/* you vs them, rewards */
+.fp1 .fph2h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.fp1 .fph2hs{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.fp1 .fph2hs .v3big{font-size:34px;line-height:1}
+.fp1 .fph2hs .v3big i{font-style:normal;color:#6b6b78;margin:0 4px}
+.fp1 .fph2hs small{font:600 14px "Barlow Condensed",sans-serif;color:#8e8e9c}
+.fp1 .fph2h .h2hr{margin:0!important}
+html[data-theme] .fp1 .fprw{background:linear-gradient(180deg,#18181f,#0f0f14)!important;border:1px solid #2a2a33!important;border-top-color:rgba(255,255,255,.18)!important;border-radius:20px!important;display:flex!important;align-items:center;gap:14px;width:100%;height:auto!important;min-height:0!important;margin:0!important;padding:16px 18px!important;text-align:left;color:#f4f4f7!important;cursor:pointer;text-transform:none!important;letter-spacing:0!important}
+.fp1 .fprw>svg:first-child{width:22px;height:22px;fill:none;stroke:#f4f4f7;stroke-width:1.8;flex:none}
+.fp1 .fprw span{flex:1;display:flex;flex-direction:column;gap:2px}
+.fp1 .fprw b{font:400 24px/1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+.fp1 .fprw small{font:600 14px "Barlow Condensed",sans-serif;color:#8e8e9c}
+.fp1 .fprw>svg:last-child{width:18px;height:18px;fill:none;stroke:#7d7d8a;stroke-width:2}
+
+/* ===================== the sheet (F4, invite to a tank, rewards) ===================== */
+.fpsh{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:flex-end;justify-content:center}
+.fpsh[hidden]{display:none!important}
+html.fpshopen,html.fpshopen body{overflow:hidden}
+.fpshbg{position:absolute;inset:0;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fpfade .2s ease-out}
+.fpshc{position:relative;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;box-sizing:border-box;padding:10px 16px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:radial-gradient(100% 30% at 50% 0%,rgba(225,29,72,.18),transparent 70%),linear-gradient(180deg,#16161c,#0b0b0e);border-top:1px solid rgba(255,255,255,.18);color:#f4f4f7;font-family:"Barlow Condensed",sans-serif;animation:fpup .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes fpup{from{transform:translateY(40px);opacity:0}}
+@keyframes fpfade{from{opacity:0}}
+.fpshg{width:44px;height:5px;border-radius:3px;background:#3a3a46;margin:0 auto 14px}
+.fpshh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fpshh span{display:flex;flex-direction:column}
+.fpshh b{font:400 26px/1 "Bebas Neue",sans-serif}
+.fpshh small{font:600 15px "Barlow Condensed",sans-serif;color:#9a9aa8}
+.fpshk{margin:6px 2px 10px;font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9a9aa8}
+.fpshk.sm{margin-top:18px}
+.fpgrp{border-radius:20px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#18181f,#0f0f14);border:1px solid #2a2a33;border-top-color:rgba(255,255,255,.16);margin-bottom:10px}
+html[data-theme] .fpsh .fpr{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%;height:auto!important;min-height:0!important;margin:0!important;padding:16px 16px!important;border:0!important;border-top:1px solid rgba(255,255,255,.06)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#f4f4f7!important;text-align:left;text-transform:none!important;letter-spacing:0!important;cursor:pointer}
+.fpsh .fpgrp>:first-child{border-top:0!important}
+.fpsh .fpr b{font:700 17px "Barlow Condensed",sans-serif}
+.fpsh .fpr small{font:600 14px "Barlow Condensed",sans-serif;color:#7d7d8a;text-align:right;max-width:48%}
+html[data-theme] .fpsh .fpgrp.dn .fpr{color:#ff6b88!important}
+html[data-theme] .fpsh .fpr.sure{background:rgba(225,29,72,.16)!important}
+.fpsh .fpnick{display:flex;gap:8px;padding:10px}
+html[data-theme] .fpsh .fpnick input{flex:1;min-width:0;height:46px!important;margin:0!important;padding:0 14px!important;border-radius:14px!important;border:1px solid #34343f!important;background:#0b0b0e!important;color:#fff!important;font:600 17px "Barlow Condensed",sans-serif!important}
+html[data-theme] .fpsh .fpnick button{height:46px!important;min-height:0!important;margin:0!important;padding:0 18px!important;border-radius:14px!important;border:0!important;background:linear-gradient(180deg,#f4f4f7,#b9bdc5)!important;color:#0b0b0e!important;font:400 20px "Bebas Neue",sans-serif!important;box-shadow:none!important}
+.fpsh .fprep{display:flex;flex-direction:column;gap:6px;padding:12px}
+.fpsh .fprep small{font:600 14px "Barlow Condensed",sans-serif;color:#9a9aa8;margin:0 4px 4px}
+html[data-theme] .fpsh .fprep button{height:46px!important;min-height:0!important;margin:0!important;border-radius:14px!important;border:1px solid rgba(255,107,136,.35)!important;background:rgba(225,29,72,.08)!important;color:#fff!important;font:700 16px "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important}
+html[data-theme] .fpsh .fpcancel{width:100%;height:52px!important;min-height:0!important;margin:4px 0 0!important;border-radius:16px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.22)!important;background:linear-gradient(180deg,#22222a,#121217)!important;color:#f4f4f7!important;font:400 22px "Bebas Neue",sans-serif!important;letter-spacing:.04em!important;box-shadow:none!important}
+.fpsh .fpawg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.fpsh .fpawn{margin:10px 4px;font:600 15px "Barlow Condensed",sans-serif;color:#b9b9c7}
+@media (min-width:960px){.fpsh{align-items:center}.fpshc{border-radius:28px;border:1px solid rgba(255,255,255,.14)}}
+@media (prefers-reduced-motion:reduce){.fpshc,.fpshbg{animation:none}.fp1 .fplp i{animation:none}}
 </style>
 </head>
 <body>
@@ -3588,7 +3699,7 @@ $('addForm').addEventListener('submit', function (e) {
   F.push(n); saveF(); $('fq').value = ''; fmsg('Added @' + n + '.'); render();
 });
 $('fBack').addEventListener('click', function () { openF = ''; fMoreOn = false; fAllOn = false; renderFriendView(); });
-$('fMore').addEventListener('click', function () { fMoreOn = !fMoreOn; renderFriendView(); });
+$('fMore').addEventListener('click', function () { fpSheet('menu'); });
 $('fBody').addEventListener('click', function (e) {
   if (e.target.id === 'fMute') { S.muteN = S.muteN || {}; if (S.muteN[openF]) delete S.muteN[openF]; else S.muteN[openF] = 1; saveS(); renderFriendView(); toast(S.muteN[openF] ? 'Nudges from them are muted.' : 'Nudges from them are back on.'); return; }
   if (e.target.id === 'fAll') { fAllOn = !fAllOn; renderFriendView(); return; }
@@ -7095,38 +7206,120 @@ $('statsView').addEventListener('click', function (e) {
   STP = v; v3Stats();
 });
 
-/* ===================== v3 friend page (V) ===================== */
+/* ===================== friend page (F1) and its manage sheet (F4) =====================
+   Hero with a quoted bio, their tank, Duel / Invite to tank / Nudge, what they have live (each person shown only as their
+   own setting allows), their loads by week, month or all, you vs them, and their rewards. The ··· button opens the sheet. */
+var FPR = 'w', FINFO = {}, FLIVE = {}, FPAT = {}, FPM = {rm: false, bl: false, rep: false, nick: false};
+function fpId(n) { return FR[n] && FR[n].id; }
+function fpLoad(n) {
+  if (!n || (FPAT[n] && Date.now() - FPAT[n] < 60000)) return;
+  FPAT[n] = Date.now();
+  if (!CLOUD) { fpDemo(n); return; }
+  var id = fpId(n); if (!id) return;
+  Promise.all([sb.rpc('friend_info', {other: id}), sb.rpc('friend_live', {other: id})]).then(function (r) {
+    var i = r[0].data && r[0].data[0];
+    FINFO[n] = i ? {friends: i.friends, since: i.since ? Date.parse(i.since) : 0, joined: i.joined ? Date.parse(i.joined) : 0, hid: !!i.hidden_by_me, dw: i.duel_wins, ft: i.full_tanks} : {err: !!r[0].error};
+    FLIVE[n] = r[1].error ? [] : fpGroup(r[1].data || []);
+    if (openF === n) renderFriendView();
+  }, function () {});
+}
+/* rows from friend_live -> one item per duel or tank */
+function fpGroup(rows) {
+  var by = {}, out = [];
+  rows.forEach(function (x) {
+    var k = x.kind + ':' + x.item_id, it = by[k];
+    if (!it) { it = by[k] = {kind: x.kind, id: x.item_id, title: x.title || '', st: x.stat, unit: x.unit, goal: x.goal, total: x.total, a: x.starts_at ? Date.parse(x.starts_at) : 0, b: x.ends_at ? Date.parse(x.ends_at) : 0, ppl: [], priv: 0, me: false}; out.push(it); }
+    if (x.is_me) it.me = true;
+    if (x.username == null) { it.priv++; return; }
+    it.ppl.push({n: x.username, dn: x.display_name || '', them: !!x.is_them, me: !!x.is_me, v: x.val == null ? null : +x.val});
+  });
+  return out;
+}
+/* demo: build the same from what this browser knows */
+function fpDemo(n) {
+  var u = api.find(n), out = [];
+  FINFO[n] = {friends: 2 + n.length % 4, since: Date.now() - (9 + n.length) * 864e5, joined: Date.now() - 60 * 864e5, hid: !!(S.hideFrom || {})[n], dw: 0, ft: 0};
+  (G.du || []).forEach(function (d) {
+    if (d.f !== n || d.done || d.pend) return;
+    out.push({kind: 'duel', id: d.id, st: d.st, a: d.a, b: d.b, me: true, priv: 0, ppl: [{n: P.name || 'you', me: true, v: dval(d.st, E, d.a, d.b)}, {n: n, them: true, v: u && !u.priv ? dval(d.st, u.entries, d.a, d.b) : null}]});
+  });
+  if (DUELING_DEMO[n] && u && !u.priv) { var a = Date.now() - 864e5, b = Date.now() + 2 * 864e5; out.push({kind: 'duel', id: 'demo-' + n, st: 'l', a: a, b: b, me: false, priv: 1, ppl: [{n: n, them: true, v: dval('l', u.entries, a, b)}]}); }
+  (CREWS.list || []).forEach(function (c) {
+    var ins = cxIn(c); if (!cxSt(c).live || !ins.some(function (m) { return m.n === n; })) return;
+    var it = {kind: 'tank', id: c.id, title: c.name, unit: c.unit, goal: c.goal, total: cxTot(c), a: c.st, b: c.dl, me: true, priv: 0, ppl: []};
+    ins.forEach(function (m) { if (m.hid) it.priv++; else it.ppl.push({n: m.me ? P.name || 'you' : m.n, dn: m.dn || '', them: m.n === n, me: !!m.me, v: m.me ? cxMine(c) : m.c}); });
+    out.push(it);
+  });
+  FLIVE[n] = out;
+}
+function fpWho(p) { return p.me ? 'You' : p.dn || (typeof frName === 'function' && F.indexOf(p.n) >= 0 ? frName(p.n) : p.n); }
+function fpLive(n) {
+  var L = FLIVE[n] || []; if (!L.length) return '';
+  return '<div class="v3sec fpsec"><span class="v3k">Live now</span><small>' + L.length + (L.length === 1 ? ' running' : ' running') + '</small></div><div class="fplive">' + L.map(function (it) {
+    var left = it.b ? '<span data-end="' + it.b + '">' + cdTxt(it.b - Date.now()) + '</span> left' : 'no deadline', open = it.me ? ' data-fpl="' + it.kind + ':' + esc(String(it.id)) + '" role="button" tabindex="0"' : '';
+    if (it.kind === 'duel') {
+      var a = it.ppl.filter(function (p) { return p.them; })[0], b = it.ppl.filter(function (p) { return !p.them; })[0], f = function (p) { return p && p.v != null ? dfmt(it.st, p.v) : '–'; };
+      return '<div class="fplc"' + open + '><div class="fplt"><span class="fplp"><i></i>Live duel</span><small>' + esc(DS[it.st] ? DS[it.st][0] : '') + ' · ' + left + '</small></div>' +
+        '<div class="fpld"><b>' + esc(a ? fpWho(a) : 'Private') + '</b><span class="v3big">' + f(a) + '<i>:</i>' + f(b) + '</span><b>' + (b ? esc(fpWho(b)) : '<em>Private</em>') + '</b></div></div>';
+    }
+    var lv = Math.min(1, (it.total || 0) / Math.max(1, it.goal || 1)), ppl = it.ppl.slice().sort(function (x, y) { return (y.v || 0) - (x.v || 0); });
+    return '<div class="fplc"' + open + '><div class="fplt"><span class="fplp"><i></i>Crew tank</span><small>' + esc(CXU[it.unit] ? CXU[it.unit][0] : '') + ' · ' + left + '</small></div>' +
+      '<div class="fplk"><b>' + esc(it.title) + '</b><span class="v3big">' + cxFmt(Math.min(it.total || 0, it.goal), it.unit) + '<em>/' + cxFmt(it.goal, it.unit) + '</em></span></div>' +
+      '<div class="fplb"><i style="width:' + Math.round(lv * 100) + '%"></i></div>' +
+      '<div class="fplm">' + ppl.map(function (p) { return '<span' + (p.them ? ' class="t"' : '') + '>' + esc(fpWho(p)) + ' <b>' + (p.v == null ? '–' : cxFmt(p.v, it.unit)) + '</b></span>'; }).join('') + (it.priv ? '<span class="pv">+' + it.priv + ' private</span>' : '') + '</div></div>';
+  }).join('') + '</div>';
+}
+function fpLoads(n, es) {
+  var now = Date.now(), cut = FPR === 'w' ? now - 7 * 864e5 : FPR === 'm' ? now - 30 * 864e5 : 0, w = lwForms();
+  var list = es.filter(function (x) { return x.t >= cut; }).sort(function (a, b) { return b.t - a.t; }), lim = 40, h = '';
+  h += '<div class="v3sec fpsec"><span class="v3k">Their loads</span><span class="fpseg" role="tablist">' + [['w', 'Week'], ['m', 'Month'], ['a', 'All']].map(function (s) { return '<button type="button" data-fpr="' + s[0] + '" aria-pressed="' + (FPR === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</span></div>';
+  if (!list.length) return h + '<div class="v3card fpnone">' + (FPR === 'a' ? 'Nothing logged yet.' : 'Nothing in the last ' + (FPR === 'w' ? '7' : '30') + ' days.') + '</div>';
+  var day = '', open = false;
+  h += '<div class="fploads">';
+  list.slice(0, lim).forEach(function (x) {
+    var d = hxDay(x.t);
+    if (d !== day) { if (open) h += '</div>'; day = d; h += '<div class="fpday">' + esc(d) + '</div><div class="v3card hxl2">'; open = true; }
+    h += hxRow(x, w);
+  });
+  if (open) h += '</div>';
+  h += '</div>';
+  if (list.length > lim) h += '<button type="button" class="fpall" data-fv="hist">See all ' + list.length + ' in their history</button>';
+  return h;
+}
 function v3friendHtml(u) {
-  var n = openF, es = u.entries || [], c = ctxOf(es), dn = nickOf(n) || dispOf(n) || '', since = new Date((FR[n] && FR[n].since) || 0);
-  var h = '<div class="v3 v3pf">';
-  if (fMoreOn) {
-    h += '<div class="v3card pfmenu"><button type="button" data-fv="nick">Set a nickname</button><button type="button" data-fv="tank">Add to a tank</button><button type="button" id="fMute">' + (S.muteN && S.muteN[n] ? 'Unmute their nudges' : 'Mute their nudges') + '</button><button type="button" class="dn" data-fv="rm">' + (FV.rm ? 'Tap again to remove' : 'Remove friend') + '</button></div>';
-  }
-  h += '<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">' + v3av(n, 66) +
-    '<div class="v3big" style="font-size:36px;margin-top:4px">' + esc((dn || n).toUpperCase()) + '</div><div class="pfu">@' + esc(n) + (u.bio ? ' · ' + esc(u.bio) : '') + '</div></div>';
-  if (u.priv) {
-    h += '<div class="v3card" style="padding:18px;text-align:center;color:#b9b9c7">' + esc(fn(n)) + ' keeps their stats private.</div>';
-  } else {
-    h += v3sinceBlock(es, u.th, 'their', 170, 250, true);
+  var n = openF; fpLoad(n);
+  var es = u.entries || [], c = ctxOf(es), dn = nickOf(n) || dispOf(n) || '', inf = FINFO[n] || {};
+  var sub = '@' + esc(n) + (inf.friends != null ? ' · ' + inf.friends + (inf.friends === 1 ? ' friend' : ' friends') : '') + (inf.since ? ' · friends since ' + new Date(inf.since).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'}) : '');
+  var h = '<div class="v3 v3pf fp1"><div class="fphero">' + v3av(n, 96) + '<div class="fpnm">' + esc(dn || n) + '</div><div class="fpsub">' + sub + '</div></div>';
+  if (u.bio) h += '<div class="fpbio"><span aria-hidden="true">&#8220;</span><p>' + esc(u.bio) + '</p></div>';
+  if (u.priv) h += '<div class="v3card fppriv">' + v3i('locker', 20) + '<span>' + esc(fn(n)) + ' keeps their stats private.</span></div>';
+  else {
+    var l = es.slice().sort(function (a, b) { return b.t - a.t; })[0], lv = tankOf(es, u.th);
+    h += '<div class="fptank"><div class="fptk" data-fv="hist" role="button" tabindex="0" aria-label="Their history">' + frTank(lv, false, 108, 166) + '</div><div class="fptx"><div class="v3k">Since their last load</div><div class="v3big">' + (l ? v3since(l.t) : 'NONE YET') + '</div><small>' + (lv >= 1 ? 'Tank full' : 'Tank ' + Math.floor(lv * 100) + '%') + (l ? ' · last one ' + l.rate + '/10, ' + fmtMin(l.dur) : '') + '</small></div></div>';
   }
   var cn = canNudge(n), nudged = S.nudged && S.nudged[n] === socDK();
-  h += '<div class="pfact"><button type="button" class="v3btn red" data-fv="duel">CHALLENGE<small>start a duel</small></button>' +
-    '<button type="button" class="v3btn ' + (cn ? 'chrome' : 'ghost') + '"' + (cn ? ' data-nudge="' + esc(n) + '"' : ' disabled') + '>' + (nudged ? 'NUDGED' : 'NUDGE') + '<small>' + (nudged ? 'again tomorrow' : cn ? 'sends your message' : 'when their tank is full') + '</small></button></div>';
+  h += '<div class="pfact fpact"><button type="button" class="fpb red" data-fv="duel">Duel</button><button type="button" class="fpb" data-fv="tank">Invite to tank</button>' +
+    '<button type="button" class="fpb ic' + (nudged ? ' done' : '') + '"' + (cn ? ' data-nudge="' + esc(n) + '"' : ' disabled') + ' aria-label="' + (nudged ? 'Nudged today' : cn ? 'Nudge' : 'Nudge works when their tank is full') + '" title="' + (nudged ? 'Nudged today' : cn ? 'Nudge' : 'Nudge works when their tank is full') + '">' + v3i('bell', 20) + '</button></div>';
   if (!u.priv) h += '<div class="v3card pfn3"><div><div class="v3big">' + v3weekCount(es) + '</div><small>this week</small></div><div><div class="v3big">' + avgOf(c.sum, c.n) + '</div><small>avg rating</small></div><div><div class="v3big">' + curStreak(es) + '</div><small>day streak</small></div></div>';
+  h += fpLive(n);
+  if (!u.priv) h += fpLoads(n, es);
   var ds = (G.du || []).filter(function (d) { return d.f === n && d.done && d.res; }).sort(function (a, b) { return (a.b || a.cid || 0) - (b.b || b.cid || 0); });
-  var w = ds.filter(function (d) { return d.res === 'w'; }).length, l = ds.filter(function (d) { return d.res === 'l'; }).length;
-  var live = (G.du || []).filter(function (d) { return d.f === n && !d.done && !d.pend; })[0];
-  var tanks = (typeof CREWS !== 'undefined' ? CREWS.list : []).filter(function (cr) { return (cr.members || []).some(function (m) { return m.n === n && m.st === 'in'; }); }).map(function (cr) { return cr.name; });
-  h += '<div class="v3card pfh2h"><div class="v3sec"><span class="v3k">You vs ' + esc((dn || n)) + '</span><small>' + ds.length + (ds.length === 1 ? ' duel' : ' duels') + '</small></div>' +
-    (ds.length ? '<div class="h2hs"><div><div class="v3big">' + w + '</div><small>you won</small></div><span class="v3big" style="font-size:30px;color:#6b6b78">:</span><div><div class="v3big">' + l + '</div><small>they won</small></div></div>' +
-      '<div class="h2hr">' + ds.slice(-8).map(function (d) { return '<i class="' + (d.res === 'w' ? 'w' : '') + '">' + (d.res === 'w' ? 'W' : d.res === 'l' ? 'L' : 'D') + '</i>'; }).join('') + '</div>' : '<p class="v3note" style="margin-top:8px">No duels yet. Win one and you get an award with their name on it.</p>') +
-    (live ? '<div class="h2hf"><span>Live now</span><b>' + esc(DS[live.st][0]) + ' · ends in ' + fmtGap(live.b - Date.now()) + '</b></div>' : '') +
-    (tanks.length ? '<div class="h2hf"><span>Tanks together</span><b>' + esc(tanks.join(' · ')) + '</b></div>' : '') + '</div>';
-  var ps = (u.pins || []).filter(function (p) { return p && p.des; }).slice(0, 6);
-  if (ps.length) h += '<div class="v3sec"><span class="v3k">Showcase</span></div><div class="pfaw">' + ps.map(function (p) { var x = {des: p.des, name: p.name || undefined, wk: p.sub || undefined}, k = awKey(x), src = AWC[k]; return '<div class="awt"><span class="awi" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span><b>' + esc(p.n || '') + '</b></div>'; }).join('') + '</div>';
+  var w = ds.filter(function (d) { return d.res === 'w'; }).length, lo = ds.filter(function (d) { return d.res === 'l'; }).length;
+  var tanks = (CREWS.list || []).filter(function (cr) { return (cr.members || []).some(function (m) { return m.n === n && m.st === 'in'; }); }).length;
+  h += '<div class="v3card fph2h"><div><div class="v3k">You vs ' + esc(dn || n) + '</div><div class="fph2hs"><span class="v3big">' + w + '<i>:</i>' + lo + '</span><small>' + ds.length + (ds.length === 1 ? ' duel' : ' duels') + (tanks ? ' · ' + tanks + (tanks === 1 ? ' tank' : ' tanks') + ' together' : '') + '</small></div></div>' +
+    (ds.length ? '<div class="h2hr">' + ds.slice(-6).map(function (d) { return '<i class="' + (d.res === 'w' ? 'w' : '') + '">' + (d.res === 'w' ? 'W' : d.res === 'l' ? 'L' : 'D') + '</i>'; }).join('') + '</div>' : '') + '</div>';
+  var got = fpAwards(n, u).length;
+  h += '<button type="button" class="v3card fprw" data-fv="aw">' + v3i('rewards', 22) + '<span><b>Rewards</b><small>' + (u.priv ? 'Only their showcase' : got + (got === 1 ? ' award earned' : ' awards earned')) + '</small></span>' + v3i('chev', 18) + '</button>';
   return h + '</div>';
 }
-var FV = {rm: false};
+/* their awards: milestones worked out from their loads, plus duel wins and full tanks from the server, plus their showcase */
+function fpAwards(n, u) {
+  if (u.priv) return [];
+  var inf = FINFO[n] || {}, c = ctxOf(u.entries || []);
+  c.dw = inf.dw || 0; c.crw = inf.ft || 0; c.og = !!(inf.joined && inf.joined < Date.UTC(2027, 0, 1));
+  return BADGES.filter(function (b) { try { return b.f(c); } catch (e) { return false; } });
+}
+var FV = {};
 (function () {
   var o = renderFriendView;
   renderFriendView = function () {
@@ -7134,23 +7327,124 @@ var FV = {rm: false};
     if (openF && !$('fDetail').hidden) {
       var u = api.find(openF);
       if (u) { $('fBody').innerHTML = v3friendHtml(u); setTimeout(awThumbs, 30); }
-    } else FV.rm = false;
+    } else fpClose();
     return r;
   };
 })();
 $('fBody').addEventListener('click', function (e) {
-  var b = e.target.closest ? e.target.closest('[data-fv]') : null; if (!b) return;
+  var t = e.target.closest ? e.target : null; if (!t) return;
+  var r = t.closest('[data-fpr]'); if (r) { e.stopPropagation(); FPR = r.getAttribute('data-fpr'); renderFriendView(); return; }
+  var lc = t.closest('[data-fpl]');
+  if (lc) { e.stopPropagation(); var k = lc.getAttribute('data-fpl').split(':'); if (k[0] === 'tank') lnOpenCrew(k[1]); else { var d = (G.du || []).filter(function (x) { return String(x.cid || x.id) === k[1] || String(x.id) === k[1]; })[0]; if (d) dvOpen(d.id); } return; }
+  var b = t.closest('[data-fv]'); if (!b) return;
   e.stopPropagation();
   var a = b.getAttribute('data-fv');
   if (a === 'duel') { cmpOpen('duCard', openF); return; }
-  if (a === 'nick') { fMoreOn = true; renderFriendView(); setTimeout(function () { try { $('fNick').focus(); } catch (x) {} }, 30); return; }
-  if (a === 'tank') { if (typeof CX !== 'undefined') { CX.mem = [openF]; CX.q = ''; } fMoreOn = false; lnOpenCrew('new'); return; }
-  if (a === 'rm') {
-    if (!FV.rm) { FV.rm = true; renderFriendView(); return; }
-    FV.rm = false; var rb = document.createElement('button'); rb.id = 'fRemove'; rb.type = 'button'; rb.style.display = 'none'; $('fBody').appendChild(rb); rb.click();
-  }
+  if (a === 'hist') { hxOpen(openF, false); return; }
+  if (a === 'tank') { fpSheet('tank'); return; }
+  if (a === 'aw') { fpSheet('aw'); return; }
 }, true);
+$('fBody').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && (e.target.getAttribute('data-fpl') || e.target.getAttribute('data-fv'))) { e.preventDefault(); e.target.click(); } });
 
+/* ---------- the sheet: manage (F4), invite to a tank, their rewards ---------- */
+function fpSheetEl() {
+  var s = $('fpSheet');
+  if (!s) {
+    s = document.createElement('div'); s.id = 'fpSheet'; s.className = 'fpsh'; s.hidden = true; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true');
+    s.innerHTML = '<div class="fpshbg" data-fpx></div><div class="fpshc v3"><div class="fpshg" aria-hidden="true"></div><div id="fpShB"></div></div>';
+    document.body.appendChild(s); s.addEventListener('click', fpSheetClick); s.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'fpNick') { e.preventDefault(); fpNickSave(); } });
+  }
+  return s;
+}
+function fpSheet(mode) {
+  if (!openF) return;
+  var s = fpSheetEl(); s.setAttribute('data-mode', mode); FPM = mode === 'menu' ? {rm: false, bl: false, rep: false, nick: false} : FPM;
+  fpSheetRender(); s.hidden = false; document.documentElement.classList.add('fpshopen');
+  setTimeout(function () { var f = s.querySelector('button'); if (f) f.focus({preventScroll: true}); }, 40);
+}
+function fpClose() { var s = $('fpSheet'); if (s && !s.hidden) { s.hidden = true; document.documentElement.classList.remove('fpshopen'); } }
+function fpRow(act, label, note, cls) { return '<button type="button" class="fpr' + (cls ? ' ' + cls : '') + '" data-fpa="' + act + '"><b>' + label + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</button>'; }
+function fpSheetRender() {
+  var s = $('fpSheet'), n = openF, mode = s.getAttribute('data-mode'), u = api.find(n) || {}, inf = FINFO[n] || {}, dn = nickOf(n) || dispOf(n) || n, h;
+  h = '<div class="fpshh">' + v3av(n, 44) + '<span><b>' + esc(dn) + '</b><small>' + (inf.since ? 'Friends since ' + new Date(inf.since).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'}) : '@' + esc(n)) + '</small></span></div>';
+  if (mode === 'menu') {
+    var mutedA = !!(S.muteA || {})[n], hid = CLOUD ? !!inf.hid : !!(S.hideFrom || {})[n];
+    h += '<div class="fpgrp">' + (FPM.nick ? '<div class="fpnick"><input type="text" id="fpNick" maxlength="24" placeholder="Nickname only you see" value="' + esc(nickOf(n)) + '"><button type="button" data-fpa="nicksave">Save</button></div>' : fpRow('nick', nickOf(n) ? 'Change nickname' : 'Set a nickname', 'only you see it')) +
+      fpRow('mute', mutedA ? 'Unmute their activity' : 'Mute their activity', mutedA ? 'muted' : 'no inbox updates or nudges') +
+      fpRow('hide', hid ? 'Show them my stats' : 'Hide my stats from them', hid ? 'hidden from them' : 'even if they are your friend') + '</div>';
+    h += '<div class="fpgrp dn">' + fpRow('rm', FPM.rm ? 'Tap again to remove' : 'Remove friend', 'you can add them again', FPM.rm ? 'sure' : '') +
+      fpRow('block', FPM.bl ? 'Tap again to block' : 'Block', 'they can’t find or add you', FPM.bl ? 'sure' : '') +
+      (FPM.rep ? '<div class="fprep"><small>Why are you reporting them?</small>' + ['Spam or fake account', 'Harassment', 'Under 18', 'Something else'].map(function (x) { return '<button type="button" data-fprep="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : fpRow('report', 'Report', 'goes to us, they aren’t told')) + '</div>';
+    h += '<button type="button" class="fpcancel" data-fpx>Cancel</button>';
+  } else if (mode === 'tank') {
+    var live = cxLive().filter(function (c) { return !(c.members || []).some(function (m) { return m.n === n && (m.st === 'in' || m.st === 'invited'); }); });
+    h += '<div class="fpshk">Invite ' + esc(dn) + ' to a tank</div><div class="fpgrp">' + live.map(function (c) { var s2 = cxSt(c); return fpRow('inv:' + c.id, esc(c.name), cxFmt(Math.min(s2.tot, c.goal), c.unit) + ' of ' + cxFmt(c.goal, c.unit) + ' · ' + cxIn(c).length + ' in'); }).join('') +
+      fpRow('newtank', 'Start a new tank with them', live.length ? '' : cxLive().length ? 'already in all your live tanks' : '') + '</div><button type="button" class="fpcancel" data-fpx>Cancel</button>';
+  } else {
+    var aw = fpAwards(n, u), ps = (u.pins || []).filter(function (p) { return p && p.des; }).slice(0, 6);
+    h += '<div class="fpshk">' + esc(dn) + '’s rewards</div>';
+    if (aw.length) h += '<div class="awg fpawg">' + aw.map(function (b) { var k = awKey({des: b.des}); return '<div class="awt"><span class="awi" data-k="' + esc(k) + '">' + (AWC[k] ? '<img alt="" src="' + AWC[k] + '">' : '') + '</span><b>' + esc(b.n) + '</b></div>'; }).join('') + '</div>';
+    if (inf.dw || inf.ft) h += '<p class="fpawn">' + (inf.dw ? inf.dw + (inf.dw === 1 ? ' duel won' : ' duels won') : '') + (inf.dw && inf.ft ? ' · ' : '') + (inf.ft ? inf.ft + (inf.ft === 1 ? ' crew tank filled' : ' crew tanks filled') : '') + '</p>';
+    if (ps.length) h += '<div class="fpshk sm">Showcase</div><div class="awg fpawg">' + ps.map(function (p) { var x = {des: p.des, name: p.name || undefined, wk: p.sub || undefined}, k = awKey(x); return '<div class="awt"><span class="awi" data-k="' + esc(k) + '">' + (AWC[k] ? '<img alt="" src="' + AWC[k] + '">' : '') + '</span><b>' + esc(p.n || '') + '</b></div>'; }).join('') + '</div>';
+    if (!aw.length && !ps.length) h += '<p class="fpawn">' + (u.priv ? esc(fn(n)) + ' keeps their stats private.' : 'No awards yet.') + '</p>';
+    h += '<button type="button" class="fpcancel" data-fpx>Close</button>';
+    setTimeout(awThumbs, 30);
+  }
+  $('fpShB').innerHTML = h;
+}
+function fpNickSave() {
+  var v = ($('fpNick') || {}).value; v = String(v || '').trim().slice(0, 24); S.nick = S.nick || {};
+  if (v) S.nick[openF] = v; else delete S.nick[openF];
+  saveS(); FPM.nick = false; render(); renderFriendView(); fpSheetRender(); toast(v ? 'Nickname saved' : 'Nickname removed');
+}
+async function fpSheetClick(e) {
+  var t = e.target.closest ? e.target : null; if (!t) return;
+  if (t.closest('[data-fpx]')) { fpClose(); return; }
+  var rp = t.closest('[data-fprep]'), n = openF, id = fpId(n);
+  if (rp) {
+    var why = rp.getAttribute('data-fprep');
+    if (CLOUD && id) { var r = await sb.rpc('report_user', {other: id, reason: why}); toast(r.error ? 'Could not send the report. Try again.' : r.data === 'limit' ? 'You have sent a lot of reports today. Try again tomorrow.' : 'Report sent. Thank you.'); }
+    else toast('Report sent (demo).');
+    fpClose(); return;
+  }
+  var b = t.closest('[data-fpa]'); if (!b) return;
+  var a = b.getAttribute('data-fpa');
+  if (a === 'nick') { FPM.nick = true; fpSheetRender(); setTimeout(function () { var i = $('fpNick'); if (i) { i.focus(); i.select(); } }, 30); return; }
+  if (a === 'nicksave') { fpNickSave(); return; }
+  if (a === 'mute') {
+    S.muteA = S.muteA || {}; S.muteN = S.muteN || {};
+    if (S.muteA[n]) { delete S.muteA[n]; delete S.muteN[n]; } else { S.muteA[n] = 1; S.muteN[n] = 1; }
+    saveS(); fpSheetRender(); toast(S.muteA[n] ? 'Their activity is muted.' : 'Their activity is back on.'); return;
+  }
+  if (a === 'hide') {
+    var inf = FINFO[n] = FINFO[n] || {}, on = !(CLOUD ? inf.hid : (S.hideFrom || {})[n]);
+    if (CLOUD && id) { var r2 = await sb.rpc('set_stat_hide', {other: id, hide: on}); if (r2.error) { toast('Could not change that. Try again.'); return; } inf.hid = on; }
+    else { S.hideFrom = S.hideFrom || {}; if (on) S.hideFrom[n] = 1; else delete S.hideFrom[n]; saveS(); inf.hid = on; }
+    fpSheetRender(); toast(on ? 'They can’t see your stats now.' : 'They can see your stats again.'); return;
+  }
+  if (a === 'rm' || a === 'block') {
+    var k = a === 'rm' ? 'rm' : 'bl';
+    if (!FPM[k]) { FPM.rm = FPM.bl = false; FPM[k] = true; fpSheetRender(); return; }
+    fpClose(); openF = '';
+    if (CLOUD && id) {
+      var r3 = await sb.rpc(a === 'rm' ? 'remove_friend' : 'block_user', {other: id});
+      if (r3.error) toast('Could not do that. Try again.'); else toast(a === 'rm' ? 'Removed ' + fn(n) + '.' : 'Blocked ' + fn(n) + '.');
+      await refreshSocial(); render(); return;
+    }
+    F = F.filter(function (x) { return x !== n; }); saveF();
+    if (a === 'block') { S.blocked = S.blocked || {}; S.blocked[n] = 1; saveS(); }
+    render(); toast(a === 'rm' ? 'Removed ' + fn(n) + '.' : 'Blocked ' + fn(n) + '.'); return;
+  }
+  if (a === 'report') { FPM.rep = true; fpSheetRender(); return; }
+  if (a === 'newtank') { fpClose(); if (typeof CX !== 'undefined') { CX.mem = [n]; CX.q = ''; } lnOpenCrew('new'); return; }
+  if (a.indexOf('inv:') === 0) {
+    var cid = a.slice(4), c = cxById(cid); fpClose(); if (!c) return;
+    if (!CLOUD) { cxDemoEdit(c.id, function (d) { d.members = (d.members || []).concat([n]); }); await crewLoad(); render(); toast(fn(n) + ' joined ' + c.name + ' (demo).'); return; }
+    crewAct('invite_crew3', {p_crew: c.id, name: n}, 'Invite sent to @' + n + '.', function () {}); toast('Invite sent to ' + fn(n) + '.');
+  }
+}
+document.addEventListener('keydown', function (e) { var s = $('fpSheet'); if (e.key === 'Escape' && s && !s.hidden) fpClose(); });
+setInterval(function () { if ($('fDetail').hidden) return; document.querySelectorAll('#fBody .fplive [data-end]').forEach(function (el) { el.textContent = cdTxt(+el.getAttribute('data-end') - Date.now()); }); }, 1000);
 /* ===================== v3 rewards: trophy wall + locker (no currency) ===================== */
 function lkCtx() {
   var c = ctxOf(E), rel = E.filter(function (x) { return x.rel; }).length, min = 0, r10 = 0, h60 = 0, rs = 0;
@@ -7458,7 +7752,8 @@ function actItems() {
   var it = []; try { it = feedItems(); } catch (e) {}
   var wk = Date.now() - 7 * 86400000, mute = S.muteN || {};
   (typeof SOCR !== 'undefined' ? SOCR : []).forEach(function (r) { if (r.kind === 'nudge' && r.to === P.name && r.from !== P.name && r.at > wk && !mute[r.from]) it.push({k: 'nudge', who: r.from, t: r.at, msg: r.msg}); });
-  return it.sort(function (a, b) { return b.t - a.t; });
+  var ma = S.muteA || {};
+  return it.filter(function (x) { return !ma[x.who]; }).sort(function (a, b) { return b.t - a.t; });
 }
 function actHtml(x, seen) {
   var h;
@@ -8047,7 +8342,7 @@ function dskSplit(box, isLeft) {
   top.forEach(function (c) { box.appendChild(c); }); box.appendChild(L); box.appendChild(R);
 }
 function dskApply() {
-  dskSplit(document.querySelector('#fBody>.v3pf'), function (c, i) { return i === 0 || /\b(pfsince|hxhint|pfact|pfmenu)\b/.test(c.className); });
+  dskSplit(document.querySelector('#fBody>.v3pf'), function (c) { return /\b(fphero|fpbio|fptank|fppriv|pfact|pfn3|fprw)\b/.test(c.className); });
   dskSplit(document.querySelector('#pf>.v3pf'), function (c) { return /\bv3hero\b/.test(c.className) ? 'top' : /\bpfsince\b/.test(c.className); });
 }
 (function () {

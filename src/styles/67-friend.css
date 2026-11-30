@@ -1,0 +1,111 @@
+/* ===================== friend page (F1) ===================== */
+#fDetail .fwho,#fDetail .fnick{display:none!important}
+#fDetail .fhead{display:flex;justify-content:space-between;align-items:center}
+html[data-theme] #fDetail .fhead button{width:44px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:14px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.2)!important;background:linear-gradient(180deg,#22222a,#121217)!important;color:#f4f4f7!important;font:700 0/1 "Barlow Condensed",sans-serif!important;display:grid;place-items:center;box-shadow:none!important}
+html[data-theme] #fDetail #fBack::before{content:"\2039";font:400 30px/1 "Barlow Condensed",sans-serif;margin-top:-3px}
+html[data-theme] #fDetail #fMore::before{content:"\2026";font:700 22px/1 "Barlow Condensed",sans-serif;margin-top:-8px}
+#fDetail{position:relative}
+#fDetail::before{content:"";position:absolute;left:-16px;right:-16px;top:-90px;height:420px;z-index:-1;pointer-events:none;background:radial-gradient(70% 60% at 50% 20%,rgba(225,29,72,.3),transparent 75%)}
+.fp1{gap:12px!important}
+.fp1 .fphero{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-30px}
+.fp1 .fphero .v3av{box-shadow:0 0 0 2px #d7dade,0 12px 30px rgba(0,0,0,.6)}
+.fp1 .fpnm{margin-top:12px;font:400 40px/.95 "Bebas Neue",sans-serif;letter-spacing:.01em;color:#fff;overflow-wrap:anywhere}
+.fp1 .fpsub{margin-top:4px;font:600 15px "Barlow Condensed",sans-serif;color:#9a9aa8}
+.fp1 .fpbio{position:relative;padding:18px 22px 18px 26px;border-radius:20px;background:linear-gradient(135deg,rgba(225,29,72,.18),rgba(255,255,255,.03));border:1px solid rgba(255,107,136,.35)}
+.fp1 .fpbio span{position:absolute;left:10px;top:-14px;font:400 64px/1 "Bebas Neue",sans-serif;color:#ff3d64}
+.fp1 .fpbio p{margin:0;font:italic 600 23px/1.25 "Barlow Condensed",sans-serif;color:#fff;overflow-wrap:anywhere}
+.fp1 .fppriv{display:flex;align-items:center;gap:12px;padding:16px 18px;color:#b9b9c7;font:600 16px "Barlow Condensed",sans-serif}
+.fp1 .fppriv svg{width:20px;height:20px;fill:none;stroke:#b9bdc5;stroke-width:1.8;flex:none}
+.fp1 .fptank{display:flex;align-items:center;gap:18px;padding:4px 2px}
+.fp1 .fptk{cursor:pointer;flex:none}
+.fp1 .fptx{flex:1;min-width:0;text-align:left}
+.fp1 .fptx .v3big{font-size:44px;line-height:1;margin-top:4px}
+.fp1 .fptx small{display:block;margin-top:4px;font:600 15px "Barlow Condensed",sans-serif;color:#9a9aa8}
+.fp1 .fpact{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;gap:8px}
+html[data-theme] .fp1 .fpb{height:54px!important;min-height:0!important;margin:0!important;padding:0 10px!important;border-radius:16px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.22)!important;background:linear-gradient(180deg,#22222a,#121217)!important;color:#f4f4f7!important;font:400 22px/1 "Bebas Neue",sans-serif!important;letter-spacing:.04em!important;text-transform:none!important;box-shadow:none!important;white-space:nowrap}
+html[data-theme] .fp1 .fpb.red{border:0!important;background:linear-gradient(180deg,#ff3d64,#c8102e)!important;color:#fff!important;box-shadow:0 12px 30px rgba(225,29,72,.45),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html[data-theme] .fp1 .fpb.ic{display:grid!important;place-items:center;padding:0!important}
+.fp1 .fpb.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9}
+html[data-theme] .fp1 .fpb:disabled{opacity:.4}
+html[data-theme] .fp1 .fpb.done{color:#ff6b88!important}
+.fp1 .fpsec{margin-top:10px!important;display:flex;align-items:center;justify-content:space-between}
+.fp1 .fpseg{display:flex;gap:6px}
+html[data-theme] .fp1 .fpseg button{height:30px!important;min-height:0!important;margin:0!important;padding:0 12px!important;border-radius:999px!important;border:1px solid #34343f!important;background:transparent!important;color:#c9c9d4!important;font:700 14px "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important}
+html[data-theme] .fp1 .fpseg button[aria-pressed="true"]{border-color:rgba(255,255,255,.7)!important;background:rgba(255,255,255,.08)!important;color:#fff!important}
+.fp1 .fploads{display:flex;flex-direction:column;gap:6px}
+.fp1 .fpday{margin:8px 4px 0;font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8e8e9c}
+.fp1 .fpnone{padding:16px 18px;color:#9a9aa8;font:600 15px "Barlow Condensed",sans-serif}
+html[data-theme] .fp1 .fpall{height:auto!important;min-height:0!important;margin:4px 0 0!important;padding:12px!important;background:none!important;border:0!important;box-shadow:none!important;color:#d7d7e0!important;font:700 15px "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important;text-decoration:underline;text-underline-offset:4px}
+/* live cards */
+.fp1 .fplive{display:flex;flex-direction:column;gap:10px}
+.fp1 .fplc{position:relative;overflow:hidden;isolation:isolate;-webkit-clip-path:inset(0 round 20px);clip-path:inset(0 round 20px);padding:14px 16px 16px;border-radius:20px;background:linear-gradient(180deg,#0e0e12,#060608);border:1px solid #2a2a33}
+.fp1 .fplc::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,#ff2d55 20%,#fff 50%,#ff2d55 80%,transparent);box-shadow:0 6px 22px 2px rgba(255,45,85,.5)}
+.fp1 .fplc[data-fpl]{cursor:pointer}
+.fp1 .fplt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fp1 .fplt small{font:600 14px "Barlow Condensed",sans-serif;color:#9a9aa8;text-align:right}
+.fp1 .fplp{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 8px;border-radius:999px;background:#e11d48;color:#fff;font:800 11px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 16px rgba(225,29,72,.55);flex:none}
+.fp1 .fplp i{width:6px;height:6px;border-radius:50%;background:#fff;animation:lvpulse 1.6s ease-in-out infinite}
+.fp1 .fpld{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px}
+.fp1 .fpld b{font:700 17px "Barlow Condensed",sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fp1 .fpld b:last-child{text-align:right}
+.fp1 .fpld em{font-style:normal;color:#7d7d8a}
+.fp1 .fpld .v3big{font-size:40px;line-height:1;text-shadow:0 0 18px rgba(255,45,85,.6)}
+.fp1 .fpld .v3big i{font-style:normal;color:#7d7d8a;margin:0 6px}
+.fp1 .fplk{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px}
+.fp1 .fplk b{font:400 24px/1 "Bebas Neue",sans-serif;color:#fff}
+.fp1 .fplk .v3big{font-size:30px;line-height:1}
+.fp1 .fplk em{font-style:normal;color:#7d7d8a;font-size:.6em}
+.fp1 .fplb{height:6px;margin-top:10px;border-radius:3px;background:#1f1f27;overflow:hidden}
+.fp1 .fplb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8a8f98,#f4f4f7)}
+.fp1 .fplm{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fp1 .fplm span{padding:4px 10px;border-radius:999px;border:1px solid #2f2f3a;font:600 14px "Barlow Condensed",sans-serif;color:#c9c9d4}
+.fp1 .fplm span b{color:#fff}
+.fp1 .fplm span.t{border-color:rgba(255,107,136,.5)}
+.fp1 .fplm span.pv{color:#7d7d8a;border-style:dashed}
+/* you vs them, rewards */
+.fp1 .fph2h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.fp1 .fph2hs{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.fp1 .fph2hs .v3big{font-size:34px;line-height:1}
+.fp1 .fph2hs .v3big i{font-style:normal;color:#6b6b78;margin:0 4px}
+.fp1 .fph2hs small{font:600 14px "Barlow Condensed",sans-serif;color:#8e8e9c}
+.fp1 .fph2h .h2hr{margin:0!important}
+html[data-theme] .fp1 .fprw{background:linear-gradient(180deg,#18181f,#0f0f14)!important;border:1px solid #2a2a33!important;border-top-color:rgba(255,255,255,.18)!important;border-radius:20px!important;display:flex!important;align-items:center;gap:14px;width:100%;height:auto!important;min-height:0!important;margin:0!important;padding:16px 18px!important;text-align:left;color:#f4f4f7!important;cursor:pointer;text-transform:none!important;letter-spacing:0!important}
+.fp1 .fprw>svg:first-child{width:22px;height:22px;fill:none;stroke:#f4f4f7;stroke-width:1.8;flex:none}
+.fp1 .fprw span{flex:1;display:flex;flex-direction:column;gap:2px}
+.fp1 .fprw b{font:400 24px/1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+.fp1 .fprw small{font:600 14px "Barlow Condensed",sans-serif;color:#8e8e9c}
+.fp1 .fprw>svg:last-child{width:18px;height:18px;fill:none;stroke:#7d7d8a;stroke-width:2}
+
+/* ===================== the sheet (F4, invite to a tank, rewards) ===================== */
+.fpsh{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:flex-end;justify-content:center}
+.fpsh[hidden]{display:none!important}
+html.fpshopen,html.fpshopen body{overflow:hidden}
+.fpshbg{position:absolute;inset:0;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fpfade .2s ease-out}
+.fpshc{position:relative;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;box-sizing:border-box;padding:10px 16px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:radial-gradient(100% 30% at 50% 0%,rgba(225,29,72,.18),transparent 70%),linear-gradient(180deg,#16161c,#0b0b0e);border-top:1px solid rgba(255,255,255,.18);color:#f4f4f7;font-family:"Barlow Condensed",sans-serif;animation:fpup .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes fpup{from{transform:translateY(40px);opacity:0}}
+@keyframes fpfade{from{opacity:0}}
+.fpshg{width:44px;height:5px;border-radius:3px;background:#3a3a46;margin:0 auto 14px}
+.fpshh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fpshh span{display:flex;flex-direction:column}
+.fpshh b{font:400 26px/1 "Bebas Neue",sans-serif}
+.fpshh small{font:600 15px "Barlow Condensed",sans-serif;color:#9a9aa8}
+.fpshk{margin:6px 2px 10px;font:800 12px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9a9aa8}
+.fpshk.sm{margin-top:18px}
+.fpgrp{border-radius:20px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#18181f,#0f0f14);border:1px solid #2a2a33;border-top-color:rgba(255,255,255,.16);margin-bottom:10px}
+html[data-theme] .fpsh .fpr{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%;height:auto!important;min-height:0!important;margin:0!important;padding:16px 16px!important;border:0!important;border-top:1px solid rgba(255,255,255,.06)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#f4f4f7!important;text-align:left;text-transform:none!important;letter-spacing:0!important;cursor:pointer}
+.fpsh .fpgrp>:first-child{border-top:0!important}
+.fpsh .fpr b{font:700 17px "Barlow Condensed",sans-serif}
+.fpsh .fpr small{font:600 14px "Barlow Condensed",sans-serif;color:#7d7d8a;text-align:right;max-width:48%}
+html[data-theme] .fpsh .fpgrp.dn .fpr{color:#ff6b88!important}
+html[data-theme] .fpsh .fpr.sure{background:rgba(225,29,72,.16)!important}
+.fpsh .fpnick{display:flex;gap:8px;padding:10px}
+html[data-theme] .fpsh .fpnick input{flex:1;min-width:0;height:46px!important;margin:0!important;padding:0 14px!important;border-radius:14px!important;border:1px solid #34343f!important;background:#0b0b0e!important;color:#fff!important;font:600 17px "Barlow Condensed",sans-serif!important}
+html[data-theme] .fpsh .fpnick button{height:46px!important;min-height:0!important;margin:0!important;padding:0 18px!important;border-radius:14px!important;border:0!important;background:linear-gradient(180deg,#f4f4f7,#b9bdc5)!important;color:#0b0b0e!important;font:400 20px "Bebas Neue",sans-serif!important;box-shadow:none!important}
+.fpsh .fprep{display:flex;flex-direction:column;gap:6px;padding:12px}
+.fpsh .fprep small{font:600 14px "Barlow Condensed",sans-serif;color:#9a9aa8;margin:0 4px 4px}
+html[data-theme] .fpsh .fprep button{height:46px!important;min-height:0!important;margin:0!important;border-radius:14px!important;border:1px solid rgba(255,107,136,.35)!important;background:rgba(225,29,72,.08)!important;color:#fff!important;font:700 16px "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important}
+html[data-theme] .fpsh .fpcancel{width:100%;height:52px!important;min-height:0!important;margin:4px 0 0!important;border-radius:16px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.22)!important;background:linear-gradient(180deg,#22222a,#121217)!important;color:#f4f4f7!important;font:400 22px "Bebas Neue",sans-serif!important;letter-spacing:.04em!important;box-shadow:none!important}
+.fpsh .fpawg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.fpsh .fpawn{margin:10px 4px;font:600 15px "Barlow Condensed",sans-serif;color:#b9b9c7}
+@media (min-width:960px){.fpsh{align-items:center}.fpshc{border-radius:28px;border:1px solid rgba(255,255,255,.14)}}
+@media (prefers-reduced-motion:reduce){.fpshc,.fpshbg{animation:none}.fp1 .fplp i{animation:none}}
