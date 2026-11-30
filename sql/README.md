@@ -13,3 +13,4 @@ Run in the Supabase SQL editor, in this order, on a fresh project:
 9. crew_v3.sql
 
 10. client_errors.sql
+11. friends_dueling.sql

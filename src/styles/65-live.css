@@ -1,10 +1,10 @@
 /* ===================== live duels and crew tanks ===================== */
 
 /* scoreboard cards: black glass with a red light bar along the top and a time bar along the bottom */
-#duView .fduel,#frE .lnc>.fduel:not(.lnempty){position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#0e0e12,#060608)!important;border:1px solid #2a2a33!important}
-#duView .fduel::before,#frE .lnc>.fduel:not(.lnempty)::before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#ff2d55 20%,#fff 50%,#ff2d55 80%,transparent);box-shadow:0 0 24px 6px rgba(255,45,85,.55);pointer-events:none}
-#frE .lnc>.fduel:not(.lnempty)::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06);pointer-events:none}
-#frE .fduel .fdtime{position:absolute;z-index:2;left:0;bottom:0;height:3px;width:var(--left,100%);background:linear-gradient(90deg,transparent,#ff2d55 20%,#fff 50%,#ff2d55 80%,transparent);box-shadow:0 0 24px 6px rgba(255,45,85,.55);transition:width 1s;pointer-events:none}
+#duView .fduel,#frE .lnc>.fduel:not(.lnempty){position:relative;overflow:hidden;isolation:isolate;-webkit-clip-path:inset(0 round 24px);clip-path:inset(0 round 24px);background:linear-gradient(180deg,#0e0e12,#060608)!important;border:1px solid #2a2a33!important}
+#duView .fduel::before,#frE .lnc>.fduel:not(.lnempty)::before{content:"";position:absolute;z-index:2;left:20px;right:20px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,#ff2d55 20%,#fff 50%,#ff2d55 80%,transparent);box-shadow:0 6px 22px 2px rgba(255,45,85,.5);pointer-events:none}
+#frE .lnc>.fduel:not(.lnempty)::after{content:"";position:absolute;z-index:1;left:20px;right:20px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:rgba(255,255,255,.06);pointer-events:none}
+#frE .fduel .fdtime{position:absolute;z-index:2;left:20px;bottom:0;height:3px;width:calc((100% - 40px) * var(--left-n,1));border-radius:3px 3px 0 0;background:linear-gradient(90deg,transparent,#ff2d55 20%,#fff 50%,#ff2d55 80%,transparent);box-shadow:0 -6px 22px 2px rgba(255,45,85,.5);transition:width 1s;pointer-events:none}
 #duView .fduel .fdlive,#frE .fduel .fdlive{background:#e11d48!important;color:#fff!important;padding:4px 10px 4px 8px;border-radius:999px;letter-spacing:.12em!important;font-weight:800;box-shadow:0 0 18px rgba(225,29,72,.6)}
 #duView .fduel .fdlive i,#frE .fduel .fdlive i{background:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.25)!important;animation:lvpulse 1.6s ease-in-out infinite}
 @keyframes lvpulse{50%{opacity:.35}}
@@ -42,3 +42,9 @@ html.dsk.haslive nav.tabs.v3dock #tFriends:not([aria-pressed="true"])::after{lef
   html[data-theme] #hmA>#hmLive:not([hidden])~#rxHome{grid-row:6}
   html[data-theme] #hmA>#hmLive:not([hidden])~.hmlast{grid-row:7}
 }
+
+/* friends list: who is in a duel right now */
+html[data-theme] .ftag.duel{background:#e11d48!important;border-color:#e11d48!important;color:#fff!important;box-shadow:0 0 14px rgba(225,29,72,.55);animation:lvflash 1.4s ease-in-out infinite}
+.ftag.duel i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:1px}
+@keyframes lvflash{50%{background:#7a0f27;box-shadow:0 0 4px rgba(225,29,72,.2)}}
+@media (prefers-reduced-motion:reduce){.ftag.duel{animation:none}}
