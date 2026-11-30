@@ -12,7 +12,8 @@
   "40-events.css",
   "90-legacy-tail.css",
   "50-desktop.css",
-  "60-calm.css"
+  "60-calm.css",
+  "65-live.css"
  ],
  "scripts": [
   "05-errors.js",
@@ -31,6 +32,7 @@
   "33-landing.js",
   "34-desktop.js",
   "40-events.js",
+  "45-live.js",
   "50-desktop.js",
   "99-start.js"
  ]

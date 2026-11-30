@@ -8,7 +8,7 @@ function lnTankCard(c) {
     '<div class="tcw"><div class="cxtk lntk tctk">' + frTank(lv, true, 128, 212) + '<div class="cxtkl"><b>' + cxFmt(Math.min(s.tot, c.goal), c.unit) + '<em>/' + cxFmt(c.goal, c.unit) + '</em></b></div></div>' +
     '<div class="tci"><b class="tcn">' + esc(c.name) + '</b><div class="tcl">' +
     rows.slice(0, max).map(function (x) { var nm = x.m.me ? 'You' : (x.m.dn || cxName(x.m.n)); return '<div class="tcm' + (x.m.me ? ' me' : '') + '">' + v3av(x.m.me ? (P.name || 'Y') : x.m.n, 28) + '<b>' + esc(nm) + '</b><em>' + cxFmt(x.c, c.unit) + '</em></div>'; }).join('') +
-    (rows.length > max ? '<div class="tcmore">+' + (rows.length - max) + ' more</div>' : '') + '</div></div></div></div></div>';
+    (rows.length > max ? '<div class="tcmore">+' + (rows.length - max) + ' more</div>' : '') + '</div></div></div>' + lvBar(c.st || 0, c.dl) + '</div></div>';
 }
 
 

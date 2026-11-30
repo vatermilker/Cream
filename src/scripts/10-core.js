@@ -2898,9 +2898,9 @@ function frDuelBig(d) {
   var v = frDuelVals(d), nm = esc(frName(d.f));
   return '<div class="fduel"><div class="fdtop"><span class="fdlive"><i></i>Live duel</span><span class="fdst">' + esc(DS[d.st][0]) + '</span></div>' +
     '<div class="fdend"><span>left</span><b data-end="' + d.b + '">' + cdTxt(d.b - Date.now()) + '</b></div>' +
-    '<div class="fdrow"><div class="fdside">' + frTank(v.lm, true, 92, 142) + '<b>You</b><small>Tank ' + Math.floor(v.lm * 100) + '%</small></div>' +
+    '<div class="fdrow"><div class="fdside' + (v.me > v.th ? ' lead' : '') + '">' + frTank(v.lm, true, 92, 142) + '<b>You</b><small>Tank ' + Math.floor(v.lm * 100) + '%</small></div>' +
     '<div class="fdmid"><div class="fdsc">' + dfmt(d.st, v.me) + '<i>:</i>' + dfmt(d.st, v.th) + '</div><span class="fdvs">VS</span></div>' +
-    '<div class="fdside">' + frTank(v.lt, false, 92, 142) + '<b>' + nm + '</b><small>Tank ' + Math.floor(v.lt * 100) + '%</small></div></div><p class="fdlead">' + esc(v.lead) + '</p></div>';
+    '<div class="fdside' + (v.th > v.me ? ' lead' : '') + '">' + frTank(v.lt, false, 92, 142) + '<b>' + nm + '</b><small>Tank ' + Math.floor(v.lt * 100) + '%</small></div></div><p class="fdlead">' + esc(v.lead) + '</p></div>';
 }
 function frLB(list) {
   var now = Date.now(), wd0 = new Date(now); wd0.setHours(0, 0, 0, 0); wd0.setDate(wd0.getDate() - (wd0.getDay() + 6) % 7); var ws = wd0.getTime(), rows = [];
@@ -3451,7 +3451,7 @@ function lnDuelCard(d) {
       '<p class="fdlead">' + (inn ? nm + ' challenges you' : 'Waiting for ' + nm + ' to accept') + '</p>' +
       '<div class="lnbt">' + (inn ? (CLOUD ? '<button type="button" class="go" data-da="' + d.cid + '">Accept</button><button type="button" data-dd="' + d.cid + '">Decline</button>' : '') : (CLOUD ? '<button type="button" data-dc="' + d.cid + '">Cancel</button>' : '')) + '</div></div></div>';
   }
-  return '<div class="lnc" data-lnd="' + esc(String(d.cid || d.id)) + '" role="button" tabindex="0" aria-label="Open duel with ' + esc(frName(d.f)) + '">' + frDuelBig(d).replace('frTank(', 'frTank(') + '</div>';
+  return '<div class="lnc" data-lnd="' + esc(String(d.cid || d.id)) + '" role="button" tabindex="0" aria-label="Open duel with ' + esc(frName(d.f)) + '">' + frDuelBig(d).replace(/<\/div>$/, lvBar(d.a, d.b) + '</div>') + '</div>';
 }
 function lnInvCard(x) {
   return '<div class="lnc" data-lninv="' + x.id + '"><div class="fduel lnin hot"><div class="fdtop"><span class="fdlive"><i></i>Tank invite</span><span class="fdst">' + x.cnt + (x.cnt === 1 ? ' member' : ' members') + '</span></div>' +
