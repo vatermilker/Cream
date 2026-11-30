@@ -411,7 +411,7 @@ $('addForm').addEventListener('submit', function (e) {
   F.push(n); saveF(); $('fq').value = ''; fmsg('Added @' + n + '.'); render();
 });
 $('fBack').addEventListener('click', function () { openF = ''; fMoreOn = false; fAllOn = false; renderFriendView(); });
-$('fMore').addEventListener('click', function () { fMoreOn = !fMoreOn; renderFriendView(); });
+$('fMore').addEventListener('click', function () { fpSheet('menu'); });
 $('fBody').addEventListener('click', function (e) {
   if (e.target.id === 'fMute') { S.muteN = S.muteN || {}; if (S.muteN[openF]) delete S.muteN[openF]; else S.muteN[openF] = 1; saveS(); renderFriendView(); toast(S.muteN[openF] ? 'Nudges from them are muted.' : 'Nudges from them are back on.'); return; }
   if (e.target.id === 'fAll') { fAllOn = !fAllOn; renderFriendView(); return; }

@@ -41,7 +41,8 @@ function actItems() {
   var it = []; try { it = feedItems(); } catch (e) {}
   var wk = Date.now() - 7 * 86400000, mute = S.muteN || {};
   (typeof SOCR !== 'undefined' ? SOCR : []).forEach(function (r) { if (r.kind === 'nudge' && r.to === P.name && r.from !== P.name && r.at > wk && !mute[r.from]) it.push({k: 'nudge', who: r.from, t: r.at, msg: r.msg}); });
-  return it.sort(function (a, b) { return b.t - a.t; });
+  var ma = S.muteA || {};
+  return it.filter(function (x) { return !ma[x.who]; }).sort(function (a, b) { return b.t - a.t; });
 }
 function actHtml(x, seen) {
   var h;

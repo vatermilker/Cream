@@ -19,7 +19,7 @@ function dskSplit(box, isLeft) {
   top.forEach(function (c) { box.appendChild(c); }); box.appendChild(L); box.appendChild(R);
 }
 function dskApply() {
-  dskSplit(document.querySelector('#fBody>.v3pf'), function (c, i) { return i === 0 || /\b(pfsince|hxhint|pfact|pfmenu)\b/.test(c.className); });
+  dskSplit(document.querySelector('#fBody>.v3pf'), function (c) { return /\b(fphero|fpbio|fptank|fppriv|pfact|pfn3|fprw)\b/.test(c.className); });
   dskSplit(document.querySelector('#pf>.v3pf'), function (c) { return /\bv3hero\b/.test(c.className) ? 'top' : /\bpfsince\b/.test(c.className); });
 }
 (function () {
