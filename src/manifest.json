@@ -16,7 +16,8 @@
   "65-live.css",
   "66-endings.css",
   "67-friend.css",
-  "68-global.css"
+  "68-global.css",
+  "70-awards.css"
  ],
  "scripts": [
   "05-errors.js",
