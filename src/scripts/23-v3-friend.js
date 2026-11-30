@@ -119,6 +119,9 @@ var FV = {};
     if (openF && !$('fDetail').hidden) {
       var u = api.find(openF);
       if (u) { $('fBody').innerHTML = v3friendHtml(u); setTimeout(awThumbs, 30); }
+      var st = $('fStar');
+      if (!st) { st = document.createElement('button'); st.type = 'button'; st.id = 'fStar'; st.innerHTML = v3i('star', 20); $('fMore').parentNode.insertBefore(st, $('fMore')); st.addEventListener('click', function () { if (openF) favSet(openF, !isFav(openF)); }); }
+      favSync(); var on = isFav(openF); st.setAttribute('aria-pressed', on ? 'true' : 'false'); st.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites'); st.title = on ? 'Favorite' : 'Add to favorites';
     } else fpClose();
     return r;
   };
