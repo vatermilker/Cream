@@ -44,7 +44,7 @@ function fpDemo(n) {
   });
   FLIVE[n] = out;
 }
-function fpWho(p) { return p.me ? 'You' : p.dn || (typeof frName === 'function' && F.indexOf(p.n) >= 0 ? frName(p.n) : p.n); }
+function fpWho(p) { return p.me ? 'You' : F.indexOf(p.n) >= 0 ? frName(p.n) : p.dn || p.n; } // your nickname for a friend wins over their display name
 function fpLive(n) {
   var L = FLIVE[n] || []; if (!L.length) return '';
   return '<div class="v3sec fpsec"><span class="v3k">Live now</span><small>' + L.length + (L.length === 1 ? ' running' : ' running') + '</small></div><div class="fplive">' + L.map(function (it) {
@@ -130,7 +130,7 @@ $('fBody').addEventListener('click', function (e) {
   var t = e.target.closest ? e.target : null; if (!t) return;
   var r = t.closest('[data-fpr]'); if (r) { e.stopPropagation(); FPR = r.getAttribute('data-fpr'); renderFriendView(); return; }
   var lc = t.closest('[data-fpl]');
-  if (lc) { e.stopPropagation(); var k = lc.getAttribute('data-fpl').split(':'); if (k[0] === 'tank') lnOpenCrew(k[1]); else { var d = (G.du || []).filter(function (x) { return String(x.cid || x.id) === k[1] || String(x.id) === k[1]; })[0]; if (d) dvOpen(d.id); } return; }
+  if (lc) { e.stopPropagation(); var k = lc.getAttribute('data-fpl').split(':'); if (k[0] === 'tank') lnOpenCrew(k[1]); else { var d = (G.du || []).filter(function (x) { return !x.done && (String(x.cid || x.id) === k[1] || String(x.id) === k[1]); })[0]; if (d) dvOpen(String(d.cid || d.id)); } return; }
   var b = t.closest('[data-fv]'); if (!b) return;
   e.stopPropagation();
   var a = b.getAttribute('data-fv');
