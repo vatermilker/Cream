@@ -9,6 +9,8 @@ var V3 = {ic: {
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
   chev: '<path d="M9 5l7 7-7 7"/>',
+  global: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
   swords: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/>',
   tank: '<rect x="7" y="3" width="10" height="18" rx="4"/><path d="M7 14h10"/>',
@@ -74,7 +76,7 @@ function v3ago(t) { var m = Math.max(0, Math.floor((Date.now() - t) / 60000)); r
   nav.classList.add('v3dock');
   var dk = document.createElement('div'); dk.className = 'dk';
   var pill = document.createElement('span'); pill.className = 'dkp'; dk.appendChild(pill);
-  [['tHome', 'home', 'Home'], ['tFriends', 'friends', 'Friends'], ['tRewards', 'rewards', 'Rewards'], ['tProfile', 'profile', 'Profile']].forEach(function (x) {
+  [['tHome', 'home', 'Home'], ['tFriends', 'friends', 'Friends'], ['tGlobal', 'global', 'Global'], ['tRewards', 'rewards', 'Rewards'], ['tProfile', 'profile', 'Profile']].forEach(function (x) {
     var b = $(x[0]); if (!b) return;
     var nb = b.querySelector('.nb');
     b.innerHTML = v3i(x[1], 21) + '<span class="dkl">' + x[2] + '</span>'; if (nb) b.appendChild(nb);
@@ -96,9 +98,10 @@ function dockSync() {
 function tab(v) {
   if (GUEST && (v === 'friends' || v === 'rewards')) { openJoin(); return; }
   try { localStorage.setItem('creamer:tab', v === 'stats' || v === 'entries' ? 'profile' : v); } catch (e) {}
-  ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'].forEach(function (k) { $(k + 'View').hidden = k !== v; });
+  ['home', 'entries', 'stats', 'friends', 'global', 'rewards', 'profile'].forEach(function (k) { $(k + 'View').hidden = k !== v; });
   var nk = v === 'entries' || v === 'stats' ? 'profile' : v;
-  [['tHome', 'home'], ['tFriends', 'friends'], ['tRewards', 'rewards'], ['tProfile', 'profile']].forEach(function (x) { var b = $(x[0]); if (b) b.setAttribute('aria-pressed', x[1] === nk ? 'true' : 'false'); });
+  [['tHome', 'home'], ['tFriends', 'friends'], ['tGlobal', 'global'], ['tRewards', 'rewards'], ['tProfile', 'profile']].forEach(function (x) { var b = $(x[0]); if (b) b.setAttribute('aria-pressed', x[1] === nk ? 'true' : 'false'); });
+  if (v === 'global') { try { glShow(); } catch (e) { console.warn(e); } }
   if (v === 'entries') renderEntries();
   if (v === 'stats') { try { v3Stats(); } catch (e) { console.warn(e); } }
   if (v === 'rewards') { try { renderRewards(); } catch (e) { console.warn(e); } }

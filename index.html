@@ -2887,6 +2887,84 @@ html[data-theme] .frall .fav{width:40px!important;height:40px!important;min-widt
   #frE>.frside{grid-column:2!important;grid-row:2 / span 8!important}
   #frE>.fnofav{grid-column:1 / -1}
 }
+/* ===================== Global tab ===================== */
+#globalView{position:relative}
+#globalView::before{content:"";position:absolute;left:-16px;right:-16px;top:-80px;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(70% 55% at 50% 30%,rgba(225,29,72,.34),transparent 75%)}
+.glp{display:flex;flex-direction:column;gap:12px}
+.glp .glhd{display:flex;align-items:center;justify-content:space-between}
+.glp .gltitle{margin:0;font-size:40px;line-height:1;color:#fff}
+html[data-theme] .glp .glib{width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border-radius:14px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.2)!important;background:linear-gradient(180deg,#22222a,#121217)!important;display:grid;place-items:center;box-shadow:none!important}
+.glp .glib svg{width:20px;height:20px;fill:none;stroke:#f4f4f7;stroke-width:1.9}
+.glp .glhero{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:2px}
+.glp .glk{font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ff6b88}
+.glp .glgl{margin-top:14px;filter:drop-shadow(0 0 46px rgba(244,241,234,.16)) drop-shadow(0 24px 40px rgba(0,0,0,.7))}
+.glglobe .glgrid{stroke:rgba(150,150,165,.32);stroke-width:1}
+.glglobe .glwave{animation:glwave 7s linear infinite}
+@keyframes glwave{to{transform:translateX(100px)}}
+.glp .glbig{margin-top:14px;font:400 60px/1 "Bebas Neue",sans-serif;color:#fff;text-shadow:0 0 26px rgba(255,45,85,.6);font-variant-numeric:tabular-nums;min-height:60px}
+.glp .glsk{display:inline-block;width:180px;height:44px;border-radius:10px;background:linear-gradient(90deg,#16161c,#22222a,#16161c);background-size:200% 100%;animation:glsk 1.2s linear infinite}
+@keyframes glsk{to{background-position:-200% 0}}
+.glp .glsub{margin-top:4px;font:600 16px "Barlow Condensed",sans-serif;color:#b9b9c7}
+.glp .glseg{display:flex;gap:6px;margin-top:14px}
+html[data-theme] .glp .glseg button,html[data-theme] .glp .glchips button{height:32px!important;min-height:0!important;margin:0!important;padding:0 13px!important;border-radius:999px!important;border:1px solid #34343f!important;background:transparent!important;color:#c9c9d4!important;font:700 14px "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;white-space:nowrap}
+html[data-theme] .glp .glseg button[aria-pressed="true"],html[data-theme] .glp .glchips button[aria-pressed="true"]{border-color:rgba(255,255,255,.7)!important;background:rgba(255,255,255,.08)!important;color:#fff!important}
+.glp .glseg.sm{margin:0}
+.glp .gl3,.glsh .gl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding:14px 4px!important}
+.glp .gl3 b,.glsh .gl3 b{display:block;font:400 30px/1 "Bebas Neue",sans-serif;color:#fff}
+.glp .gl3 small,.glsh .gl3 small{font:600 13px "Barlow Condensed",sans-serif;color:#8e8e9c}
+.gldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff2d55;box-shadow:0 0 0 4px rgba(255,45,85,.25),0 0 12px #ff2d55;margin-right:8px;vertical-align:5px;animation:lvpulse 1.6s ease-in-out infinite}
+.glp .glsec{margin-top:10px!important;display:flex;align-items:center;justify-content:space-between}
+.glp .glchips{display:flex;flex-wrap:wrap;gap:6px}
+.glp .glbd{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#18181f,#0f0f14);border:1px solid #2a2a33;border-top-color:rgba(255,255,255,.16)}
+.glp .glr{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.06);cursor:pointer}
+.glp .glr:first-child{border-top:0}
+.glp .glr.me{cursor:default;background:rgba(225,29,72,.06)}
+.glp .glrk,.glp .glme .glrk{min-width:26px;text-align:center;font:400 24px/1 "Bebas Neue",sans-serif;color:#7d7d8a}
+.glp .glrk.g{color:#ff3d64}
+.glp .glrt{flex:1;min-width:0;display:flex;flex-direction:column}
+.glp .glrt b{font:700 17px "Barlow Condensed",sans-serif;color:#f4f4f7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.glp .glrt small{font:600 14px "Barlow Condensed",sans-serif;color:#8e8e9c}
+.glp .glme{display:flex;align-items:center;gap:12px;padding:12px 14px!important;border-color:rgba(255,107,136,.5)!important}
+.glp .glmn{font:600 13px "Barlow Condensed",sans-serif;color:#7d7d8a;text-align:right;max-width:30%}
+html[data-theme] .glp .glmore{height:auto!important;min-height:0!important;margin:0!important;padding:10px!important;background:none!important;border:0!important;box-shadow:none!important;color:#d7d7e0!important;font:700 15px "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:0!important;text-decoration:underline;text-underline-offset:4px}
+.glp .glnote,.glsh .glnote{margin:0 4px;font:600 14px/1.4 "Barlow Condensed",sans-serif;color:#7d7d8a}
+.glp .glnone,.glp .glerr{padding:16px 18px;color:#b9b9c7;font:600 15px "Barlow Condensed",sans-serif}
+.glp .gltiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.glp .gltiles .v3card{padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.glp .gltiles b{font:400 34px/1 "Bebas Neue",sans-serif;color:#fff}
+.glp .gltiles small{font:600 13px "Barlow Condensed",sans-serif;color:#8e8e9c}
+/* sheet: search and public profiles */
+.glsh .glsrch{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;margin-bottom:12px;border-radius:16px;background:#0b0b0e;border:1px solid #34343f}
+.glsh .glsrch svg{width:18px;height:18px;flex:none;fill:none;stroke:#7d7d8a;stroke-width:2}
+html[data-theme] .glsh .glsrch input{flex:1;min-width:0;height:48px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:#fff!important;font:600 17px "Barlow Condensed",sans-serif!important;box-shadow:none!important;outline:none}
+.glsh .gllist{max-height:56vh;overflow-y:auto}
+.glsh .glpr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.06)}
+.glsh .glpr:first-child{border-top:0}
+.glsh .glpa{flex:1;min-width:0;display:flex;align-items:center;gap:12px;cursor:pointer}
+.glsh .glpt{min-width:0;display:flex;flex-direction:column}
+.glsh .glpt b{font:700 17px "Barlow Condensed",sans-serif;color:#f4f4f7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.glsh .glpt small{font:600 14px "Barlow Condensed",sans-serif;color:#8e8e9c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.glsh .glpt .glpm{color:#c9c9d4}
+html[data-theme] .gladd{flex:none;height:36px!important;min-height:0!important;margin:0!important;padding:0 14px!important;border-radius:12px!important;border:1px solid #34343f!important;border-top-color:rgba(255,255,255,.22)!important;background:linear-gradient(180deg,#22222a,#121217)!important;color:#fff!important;font:400 18px "Bebas Neue",sans-serif!important;letter-spacing:.04em!important;box-shadow:none!important;text-transform:none!important}
+html[data-theme] .gladd.off{opacity:.55}
+html[data-theme] .gladd.on{border-color:rgba(255,255,255,.5)!important}
+html[data-theme] .gladd.big{width:100%;height:54px!important;font-size:22px!important;border:0!important;background:linear-gradient(180deg,#ff3d64,#c8102e)!important;box-shadow:0 12px 30px rgba(225,29,72,.45),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html[data-theme] .gladd.big.on,html[data-theme] .gladd.big.off{background:linear-gradient(180deg,#22222a,#121217)!important;border:1px solid #34343f!important;box-shadow:none!important}
+.glsh .glpp{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:14px}
+.glsh .glpp .v3av{box-shadow:0 0 0 2px #d7dade,0 12px 30px rgba(0,0,0,.6)}
+.glsh .glppst{display:flex;align-items:center;gap:14px;margin:14px 0}
+.glsh .glppst .gl3{flex:1}
+.glsh .glppa{margin:14px 0 4px}
+.glsh .fp1{display:flex;flex-direction:column}
+@media (min-width:960px){
+  .glp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:32px;align-items:start}
+  .glp>*{grid-column:2}
+  .glp>.glhd{grid-column:1 / -1}
+  .glp>.glhero,.glp>.gl3,.glp>.glerr{grid-column:1}
+  .glp>.glhero{grid-row:2 / span 3}
+  .glp>.gl3{grid-row:5}
+}
+@media (prefers-reduced-motion:reduce){.glglobe .glwave,.gldot{animation:none}}
 </style>
 </head>
 <body>
@@ -3029,6 +3107,7 @@ html[data-theme] .frall .fav{width:40px!important;height:40px!important;min-widt
 </div>
 </div>
 
+<div id="globalView" hidden><div id="glBody"></div></div>
 <div id="rewardsView" hidden>
 <div class="sgrid" id="rw"></div>
 </div>
@@ -3200,7 +3279,7 @@ html[data-theme] .frall .fav{width:40px!important;height:40px!important;min-widt
 <div class="card welBox"><div class="welDots" id="welDots"></div><div id="welBody"></div>
 <div class="welNav"><button type="button" id="welSkip">Skip</button><button type="button" id="welNext" class="go">Next</button></div></div>
 </div>
-<nav class="tabs" aria-label="Sections" hidden><button type="button" id="tHome" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button><button type="button" id="tStats" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-8"/></svg>Stats</button><button type="button" id="tFriends" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.7 0 4.5 1.8 4.5 4.5"/></svg>Friends</button><button type="button" id="tRewards" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3"/><path d="M12 13v4M8 20h8M10 17h4"/></svg>Rewards</button><button type="button" id="tProfile" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</button></nav>
+<nav class="tabs" aria-label="Sections" hidden><button type="button" id="tHome" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button><button type="button" id="tStats" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-8"/></svg>Stats</button><button type="button" id="tFriends" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.7 0 4.5 1.8 4.5 4.5"/></svg>Friends</button><button type="button" id="tGlobal" aria-pressed="false">Global</button><button type="button" id="tRewards" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3"/><path d="M12 13v4M8 20h8M10 17h4"/></svg>Rewards</button><button type="button" id="tProfile" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</button></nav>
 
 
 <div class="gate" id="auth" hidden role="dialog" aria-modal="true" aria-label="Creamer" style="z-index:95">
@@ -5041,7 +5120,7 @@ $('enTags').addEventListener('click', function (e) {
 $('enSort').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button') : null; if (b) { entSort = b.getAttribute('data-s'); renderEntries(); } });
 $('enMore').addEventListener('click', function () { entMax += 50; renderEntries(); });
 $('enBack').addEventListener('click', function () { tab('home'); });
-var TABS = ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'];
+var TABS = ['home', 'entries', 'stats', 'friends', 'global', 'rewards', 'profile'];
 function savedTab() {
   var v = 'home'; try { v = localStorage.getItem('creamer:tab') || 'home'; rwSub = localStorage.getItem('creamer:rw') === 'shop' ? 'shop' : 'rw'; } catch (e) {}
   renderRewards();
@@ -5077,6 +5156,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$
 $('tHome').addEventListener('click', function () { tabW('home'); });
 $('tStats').addEventListener('click', function () { tabW('stats'); });
 $('tRewards').addEventListener('click', function () { tabW('rewards'); });
+$('tGlobal').addEventListener('click', function () { tabW('global'); });
 $('tProfile').addEventListener('click', function () { tabW('profile'); });
 $('tFriends').addEventListener('click', function () { if (!$('friendsView').hidden) { openF = ''; renderFriendView(); } tabW('friends'); if (CLOUD && uid) refreshSocial().then(render); });
 setInterval(tick, 15000);
@@ -5204,7 +5284,7 @@ function rainDrops() {
   }
 }
 function tabW(v) {
-  var cur = ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'].filter(function (k) { return !$(k + 'View').hidden; })[0];
+  var cur = ['home', 'entries', 'stats', 'friends', 'global', 'rewards', 'profile'].filter(function (k) { return !$(k + 'View').hidden; })[0];
   tab(v);
 }
 (function () {
@@ -6887,6 +6967,8 @@ var V3 = {ic: {
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
   chev: '<path d="M9 5l7 7-7 7"/>',
+  global: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
   swords: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/>',
   tank: '<rect x="7" y="3" width="10" height="18" rx="4"/><path d="M7 14h10"/>',
@@ -6952,7 +7034,7 @@ function v3ago(t) { var m = Math.max(0, Math.floor((Date.now() - t) / 60000)); r
   nav.classList.add('v3dock');
   var dk = document.createElement('div'); dk.className = 'dk';
   var pill = document.createElement('span'); pill.className = 'dkp'; dk.appendChild(pill);
-  [['tHome', 'home', 'Home'], ['tFriends', 'friends', 'Friends'], ['tRewards', 'rewards', 'Rewards'], ['tProfile', 'profile', 'Profile']].forEach(function (x) {
+  [['tHome', 'home', 'Home'], ['tFriends', 'friends', 'Friends'], ['tGlobal', 'global', 'Global'], ['tRewards', 'rewards', 'Rewards'], ['tProfile', 'profile', 'Profile']].forEach(function (x) {
     var b = $(x[0]); if (!b) return;
     var nb = b.querySelector('.nb');
     b.innerHTML = v3i(x[1], 21) + '<span class="dkl">' + x[2] + '</span>'; if (nb) b.appendChild(nb);
@@ -6974,9 +7056,10 @@ function dockSync() {
 function tab(v) {
   if (GUEST && (v === 'friends' || v === 'rewards')) { openJoin(); return; }
   try { localStorage.setItem('creamer:tab', v === 'stats' || v === 'entries' ? 'profile' : v); } catch (e) {}
-  ['home', 'entries', 'stats', 'friends', 'rewards', 'profile'].forEach(function (k) { $(k + 'View').hidden = k !== v; });
+  ['home', 'entries', 'stats', 'friends', 'global', 'rewards', 'profile'].forEach(function (k) { $(k + 'View').hidden = k !== v; });
   var nk = v === 'entries' || v === 'stats' ? 'profile' : v;
-  [['tHome', 'home'], ['tFriends', 'friends'], ['tRewards', 'rewards'], ['tProfile', 'profile']].forEach(function (x) { var b = $(x[0]); if (b) b.setAttribute('aria-pressed', x[1] === nk ? 'true' : 'false'); });
+  [['tHome', 'home'], ['tFriends', 'friends'], ['tGlobal', 'global'], ['tRewards', 'rewards'], ['tProfile', 'profile']].forEach(function (x) { var b = $(x[0]); if (b) b.setAttribute('aria-pressed', x[1] === nk ? 'true' : 'false'); });
+  if (v === 'global') { try { glShow(); } catch (e) { console.warn(e); } }
   if (v === 'entries') renderEntries();
   if (v === 'stats') { try { v3Stats(); } catch (e) { console.warn(e); } }
   if (v === 'rewards') { try { renderRewards(); } catch (e) { console.warn(e); } }
@@ -8371,6 +8454,184 @@ function endClick(e) {
 document.addEventListener('keydown', function (e) { var ov = $('endOv'); if (e.key === 'Escape' && ov && !ov.hidden) endClose(); });
 document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(endTry, 800); });
 setInterval(endTry, 4000);
+/* ===================== Global tab =====================
+   The world tank (a globe filled with cream; no goal yet), world totals, the world leaderboard, records,
+   Discover search and public profiles. Totals count everyone anonymously; names only for people who allow it. */
+var GL = {range: 'a', metric: 'l', period: 'w', stats: null, board: {}, rec: null, at: 0, more: false};
+var GL_DEMO_PPL = [['kai_m', 12, .3, 'Here for the leaderboard.'], ['marco.v', 9, .55, 'Keeping it simple.'], ['velvet_rush', 7, .8, 'Slow mornings, fast evenings.'], ['lena_k', 5, .65, 'Quiet but consistent.'], ['nightowl88', 4, 1, 'Night shifts.']];
+function glNum(n) { return n == null ? '–' : Number(n).toLocaleString('en-US'); }
+function glLv(last, hrs) { if (!last) return 0; var ms = (+hrs > 0 ? +hrs : 24) * 3600000; return Math.max(0, Math.min(1, (Date.now() - last) / ms)); }
+function glShow() { glRender(); if (Date.now() - GL.at > 30000) glLoad(); }
+async function glLoad() {
+  GL.at = Date.now();
+  if (!CLOUD) { glDemo(); glRender(); return; }
+  var k = GL.metric + GL.period;
+  try {
+    var r = await Promise.all([sb.rpc('global_stats'), sb.rpc('global_board', {p_metric: GL.metric, p_period: GL.period}), sb.rpc('global_records')]);
+    if (r[0].error) { GL.err = true; glRender(); return; }
+    GL.err = false; GL.stats = r[0].data && r[0].data[0];
+    GL.board[k] = (r[1].data || []).map(function (x) { return {rk: x.rnk, of: x.of_n, n: x.username, dn: x.display_name || '', v: +x.val, lv: glLv(x.last_rel ? Date.parse(x.last_rel) : 0, x.tank_hrs), duel: !!x.in_duel, me: !!x.is_me}; });
+    GL.rec = r[2].data && r[2].data[0];
+  } catch (e) { GL.err = true; }
+  glRender();
+}
+async function glBoard() {
+  var k = GL.metric + GL.period; if (GL.board[k] || !CLOUD) { if (!CLOUD) glDemo(); glRender(); return; }
+  var r = await sb.rpc('global_board', {p_metric: GL.metric, p_period: GL.period});
+  GL.board[k] = (r.data || []).map(function (x) { return {rk: x.rnk, of: x.of_n, n: x.username, dn: x.display_name || '', v: +x.val, lv: glLv(x.last_rel ? Date.parse(x.last_rel) : 0, x.tank_hrs), duel: !!x.in_duel, me: !!x.is_me}; });
+  glRender();
+}
+/* demo: a made-up world so the page can be seen without the backend */
+function glDemo() {
+  var mine = E.filter(function (x) { return x.rel; }), wk = Date.now() - 7 * 864e5;
+  GL.stats = {people: 12840, active_now: 312, loads_all: 1482306 + mine.length, loads_week: 26905, loads_today: 4210, live_duels: 41, live_tanks: 18};
+  var f = {l: 1, s: .9, w: .25, r: .7}[GL.metric] * (GL.period === 'm' ? 3.6 : 1), mv = GL.metric === 'l' ? mine.filter(function (x) { return x.t > wk; }).length * (GL.period === 'm' ? 3 : 1) : GL.metric === 's' ? curStreak(E) : GL.metric === 'r' ? 6.8 : 0;
+  var rows = GL_DEMO_PPL.map(function (p, i) { return {n: p[0], dn: '', v: GL.metric === 'r' ? +(9.1 - i * .4).toFixed(1) : Math.round(p[1] * f), lv: p[2], duel: i === 1, me: false}; });
+  rows.forEach(function (r, i) { r.rk = i + 1; });
+  GL.board[GL.metric + GL.period] = rows.concat([{rk: 412, of: 2290, n: P.name || 'you', v: mv, lv: tankOf(E), me: true}]);
+  GL.rec = {streak_user: 'nightowl88', streak_days: 64, tank_goal: 500, tank_unit: 'l', tank_people: 22};
+}
+/* the world tank: a chrome globe with cream inside */
+function glGlobe(size) {
+  var lv = .6, y = 186 - lv * 172, id = 'gw' + Math.random().toString(36).slice(2, 7);
+  var mer = [20, 44, 66].map(function (rx) { return '<ellipse cx="100" cy="100" rx="' + rx + '" ry="86"/>'; }).join(''), lat = [-52, -26, 0, 26, 52].map(function (dy) { var w = Math.sqrt(86 * 86 - dy * dy); return '<path d="M' + (100 - w) + ' ' + (100 + dy) + 'Q100 ' + (100 + dy + dy * .12 + 6) + ' ' + (100 + w) + ' ' + (100 + dy) + '"/>'; }).join('');
+  return '<svg class="glglobe" viewBox="0 0 200 200" width="' + size + '" height="' + size + '" aria-hidden="true"><defs>' +
+    '<linearGradient id="' + id + 'r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#9ea2aa"/><stop offset=".5" stop-color="#3b3e45"/><stop offset=".7" stop-color="#d7dade"/><stop offset="1" stop-color="#6b6f78"/></linearGradient>' +
+    '<linearGradient id="' + id + 'm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#d9d1c2"/></linearGradient>' +
+    '<radialGradient id="' + id + 'g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#2a2a33"/><stop offset="1" stop-color="#060608"/></radialGradient>' +
+    '<clipPath id="' + id + 'c"><circle cx="100" cy="100" r="86"/></clipPath></defs>' +
+    '<circle cx="100" cy="100" r="97" fill="url(#' + id + 'r)"/><circle cx="100" cy="100" r="88" fill="url(#' + id + 'g)"/>' +
+    '<g clip-path="url(#' + id + 'c)"><g class="glwave"><path fill="url(#' + id + 'm)" d="M-200 ' + y + ' q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V220 H-200 Z"/></g>' +
+    '<g class="glgrid" fill="none">' + mer + lat + '<path d="M100 14V186"/></g>' +
+    '<ellipse cx="70" cy="52" rx="34" ry="18" fill="#fff" opacity=".1" transform="rotate(-28 70 52)"/></g>' +
+    '<circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/></svg>';
+}
+function glRender() {
+  var box = $('glBody'); if (!box) return;
+  var st = GL.stats || {}, rng = {a: ['All time', st.loads_all], w: ['This week', st.loads_week], t: ['Today', st.loads_today]}[GL.range];
+  var h = '<div class="v3 glp"><div class="glhd"><div class="v3big gltitle">Global</div><button type="button" class="glib" data-gl="find" aria-label="Find people">' + v3i('search', 20) + '</button></div>';
+  h += '<div class="glhero"><div class="glk">The world tank</div><div class="glgl">' + glGlobe(230) + '</div>' +
+    '<div class="glbig">' + (GL.stats ? glNum(rng[1]) : '<span class="glsk"></span>') + '</div><div class="glsub">loads logged by everyone on Creamer' + (GL.range === 'a' ? '' : ' · ' + rng[0].toLowerCase()) + '</div>' +
+    '<div class="glseg" role="group" aria-label="World tank period">' + [['t', 'Today'], ['w', 'This week'], ['a', 'All time']].map(function (x) { return '<button type="button" data-glr="' + x[0] + '" aria-pressed="' + (GL.range === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+  h += '<div class="v3card gl3"><div><b>' + glNum(st.people) + '</b><small>people</small></div><div><b><i class="gldot"></i>' + glNum(st.active_now) + '</b><small>active in the last hour</small></div><div><b>' + (GL.stats ? glNum((st.live_duels || 0) + (st.live_tanks || 0)) : '–') + '</b><small>live duels and tanks</small></div></div>';
+  if (GL.err) h += '<div class="v3card glerr">The world numbers need the latest database update. Run sql/global.sql in Supabase.</div>';
+  var rows = GL.board[GL.metric + GL.period] || [], me = rows.filter(function (r) { return r.me; })[0], top = rows.filter(function (r) { return !r.me || r.rk <= 50; });
+  var unit = {l: function (v) { return v + (v === 1 ? ' load' : ' loads'); }, s: function (v) { return v + (v === 1 ? '-day streak' : '-day streak'); }, w: function (v) { return v + (v === 1 ? ' duel won' : ' duels won'); }, r: function (v) { return v.toFixed(1) + ' avg rating'; }}[GL.metric];
+  var per = GL.metric === 's' ? 'right now' : GL.period === 'm' ? 'last 30 days' : 'this week';
+  h += '<div class="v3sec glsec"><span class="v3k">World leaderboard</span><span class="glseg sm">' + [['w', 'Week'], ['m', 'Month']].map(function (x) { return '<button type="button" data-glp="' + x[0] + '" aria-pressed="' + (GL.period === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</span></div>';
+  h += '<div class="glchips">' + [['l', 'Most loads'], ['s', 'Longest streak'], ['w', 'Duel wins'], ['r', 'Best rating']].map(function (x) { return '<button type="button" data-glm="' + x[0] + '" aria-pressed="' + (GL.metric === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  var shown = top.filter(function (r) { return !r.me || r.rk <= (GL.more ? 50 : 10); }).slice(0, GL.more ? 50 : 10);
+  if (!rows.length) h += '<div class="v3card glnone">' + (GL.stats || !CLOUD ? 'Nobody on the board yet. Set your stats to Everyone to show up here.' : 'Loading…') + '</div>';
+  else {
+    h += '<div class="glbd">' + shown.map(function (r) {
+      var nm = r.me ? 'You' : F.indexOf(r.n) >= 0 ? frName(r.n) : (r.dn || r.n);
+      return '<div class="glr' + (r.me ? ' me' : '') + '"' + (r.me ? '' : ' data-glu="' + esc(r.n) + '" role="button" tabindex="0"') + '><span class="glrk' + (r.rk === 1 ? ' g' : '') + '">' + r.rk + '</span>' + frTank(r.lv, r.me, 32, 50) +
+        '<span class="glrt"><b>' + esc(nm) + '</b><small>' + unit(r.v) + ' · ' + per + '</small></span>' + (r.duel ? '<span class="ftag duel"><i></i>In a duel</span>' : '') + '</div>';
+    }).join('') + '</div>';
+    if (top.filter(function (r) { return !r.me; }).length > 10) h += '<button type="button" class="glmore" data-gl="more">' + (GL.more ? 'Show top 10' : 'Show top 50') + '</button>';
+    if (me && (me.rk > 10 || !GL.more)) {
+      var pct = me.of ? Math.max(1, Math.round(me.rk / me.of * 100)) : 0, above = rows.filter(function (r) { return !r.me && r.rk === me.rk - 1; })[0];
+      h += '<div class="v3card glme"><span class="glrk g">' + me.rk + '</span><span class="glrt"><b>You</b><small>' + unit(me.v) + ' · ' + per + (pct ? ' · top ' + pct + '%' : '') + '</small></span>' + (visOf() === 'everyone' ? '' : '<small class="glmn">Only you see your row</small>') + '</div>';
+    }
+  }
+  h += '<p class="glnote">Only people set to Everyone appear by name. Your own place is always shown to you.</p>';
+  var rc = GL.rec || {};
+  if (rc.streak_days || rc.tank_goal) h += '<div class="v3sec glsec"><span class="v3k">Records this month</span></div><div class="gltiles">' +
+    (rc.streak_days ? '<div class="v3card"><small>Longest streak</small><b>' + rc.streak_days + ' days</b><small>' + esc(rc.streak_user || '') + '</small></div>' : '') +
+    (rc.tank_goal ? '<div class="v3card"><small>Biggest crew tank</small><b>' + glNum(rc.tank_goal) + '</b><small>' + esc(CXU[rc.tank_unit] ? CXU[rc.tank_unit][1] : '') + ' · ' + (rc.tank_people || 0) + ' people</small></div>' : '') + '</div>';
+  if (!CLOUD) h += '<p class="glnote">Demo: the world numbers and names here are made up.</p>';
+  box.innerHTML = h + '</div>';
+}
+$('glBody').addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target : null; if (!t) return;
+  var b;
+  if ((b = t.closest('[data-glr]'))) { GL.range = b.getAttribute('data-glr'); glRender(); return; }
+  if ((b = t.closest('[data-glp]'))) { GL.period = b.getAttribute('data-glp'); glBoard(); return; }
+  if ((b = t.closest('[data-glm]'))) { GL.metric = b.getAttribute('data-glm'); glBoard(); return; }
+  if ((b = t.closest('[data-gl="more"]'))) { GL.more = !GL.more; glRender(); return; }
+  if ((b = t.closest('[data-gl="find"]'))) { glFind(); return; }
+  if ((b = t.closest('[data-glu]'))) { glPerson(b.getAttribute('data-glu')); }
+});
+$('glBody').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('data-glu')) { e.preventDefault(); e.target.click(); } });
+
+/* ---------- Discover (search) and public profiles, in a sheet ---------- */
+var GLF = {q: '', rows: null, t: 0};
+function glSheet(html) {
+  var s = $('glSheet');
+  if (!s) {
+    s = document.createElement('div'); s.id = 'glSheet'; s.className = 'fpsh'; s.hidden = true; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true');
+    s.innerHTML = '<div class="fpshbg" data-glx></div><div class="fpshc v3 glsh"><div class="fpshg" aria-hidden="true"></div><div id="glShB"></div></div>';
+    document.body.appendChild(s); s.addEventListener('click', glSheetClick);
+    s.addEventListener('input', function (e) { if (e.target.id !== 'glQ') return; GLF.q = e.target.value.trim(); clearTimeout(GLF.t); GLF.t = setTimeout(glSearch, 300); });
+  }
+  $('glShB').innerHTML = html; s.hidden = false; document.documentElement.classList.add('fpshopen');
+}
+function glClose() { var s = $('glSheet'); if (s && !s.hidden) { s.hidden = true; document.documentElement.classList.remove('fpshopen'); } }
+function glRelBtn(n, rel) {
+  if (rel === 'friend') return '<button type="button" class="gladd on" data-glopen="' + esc(n) + '">Friends</button>';
+  if (rel === 'sent') return '<button type="button" class="gladd off" disabled>Requested</button>';
+  if (rel === 'incoming') return '<button type="button" class="gladd" data-gladd="' + esc(n) + '">Accept</button>';
+  return '<button type="button" class="gladd" data-gladd="' + esc(n) + '">+ Add</button>';
+}
+function glFind() {
+  glSheet('<div class="fpshk">Find people</div><div class="glsrch">' + v3i('search', 18) + '<input id="glQ" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Search by username" value="' + esc(GLF.q) + '"></div><div id="glRes"></div><button type="button" class="fpcancel" data-glx>Close</button>');
+  setTimeout(function () { var i = $('glQ'); if (i) i.focus(); }, 60);
+  glSearch();
+}
+async function glSearch() {
+  var out = $('glRes'); if (!out) return;
+  var rows;
+  if (!CLOUD) {
+    var q = GLF.q.toLowerCase();
+    rows = GL_DEMO_PPL.map(function (p) { return {username: p[0], bio: p[3], friends: 3 + p[0].length % 5, week: p[1], visible: true, last_rel: Date.now() - p[2] * 864e5, tank_hrs: 24, rel: 'none'}; })
+      .concat(F.map(function (n) { var u = api.find(n) || {}; return {username: n, bio: u.bio || '', friends: 3, week: null, visible: !u.priv, rel: 'friend'}; }))
+      .filter(function (r) { return !q || r.username.indexOf(q) === 0; });
+  } else {
+    out.innerHTML = '<p class="glnote">Searching…</p>';
+    var r = await sb.rpc('discover', {q: GLF.q}); if (!$('glRes')) return;
+    if (r.error) { out.innerHTML = '<p class="glnote">Search needs the latest database update.</p>'; return; }
+    rows = r.data || [];
+  }
+  GLF.rows = rows;
+  out.innerHTML = rows.length ? '<div class="fpgrp gllist">' + rows.map(function (x) {
+    var lv = glLv(x.last_rel ? (typeof x.last_rel === 'number' ? x.last_rel : Date.parse(x.last_rel)) : 0, x.tank_hrs);
+    return '<div class="glpr"><span class="glpa" data-glu="' + esc(x.username) + '" role="button" tabindex="0">' + v3av(x.username, 44) + '<span class="glpt"><b>' + esc(x.display_name || x.username) + '</b>' + (x.bio ? '<small>' + esc(x.bio) + '</small>' : '') +
+      '<small class="glpm">' + (x.week != null ? x.week + ' this week · ' : '') + (x.friends || 0) + (x.friends === 1 ? ' friend' : ' friends') + '</small></span></span>' + (x.visible ? frTank(lv, false, 28, 44) : '') + glRelBtn(x.username, x.rel) + '</div>';
+  }).join('') + '</div>' : '<p class="glnote">' + (GLF.q ? 'Nobody found. People only show up here if they turned on Show me in Discover, or if you type their exact username.' : 'Nobody has turned on Show me in Discover yet.') + '</p>';
+}
+async function glPerson(n) {
+  if (F.indexOf(n) >= 0) { glClose(); goTab('friends'); openF = n; renderFriendView(); window.scrollTo(0, 0); return; }
+  var x;
+  if (!CLOUD) { var p = GL_DEMO_PPL.filter(function (q) { return q[0] === n; })[0]; if (!p) return; x = {username: n, bio: p[3], friends: 3 + n.length % 5, visible: true, loads_all: p[1] * 31, loads_week: p[1], avg_rating: 7.6, streak: p[1] % 6, last_rel: Date.now() - p[2] * 864e5, tank_hrs: 24, rel: 'none', joined: Date.now() - 50 * 864e5}; }
+  else {
+    var r = await sb.rpc('public_profile', {name: n});
+    x = r.data && r.data[0]; if (!x) { toast('That profile is not available.'); return; }
+  }
+  var lv = glLv(x.last_rel ? (typeof x.last_rel === 'number' ? x.last_rel : Date.parse(x.last_rel)) : 0, x.tank_hrs);
+  var h = '<div class="glpp">' + v3av(n, 84) + '<div class="fpnm">' + esc(x.display_name || n) + '</div><div class="fpsub">@' + esc(n) + ' · ' + (x.friends || 0) + (x.friends === 1 ? ' friend' : ' friends') + (x.joined ? ' · joined ' + new Date(typeof x.joined === 'number' ? x.joined : Date.parse(x.joined)).toLocaleDateString('en-GB', {month: 'short', year: 'numeric'}) : '') + '</div></div>';
+  if (x.bio) h += '<div class="fpbio"><span aria-hidden="true">&#8220;</span><p>' + esc(x.bio) + '</p></div>';
+  if (x.visible) h += '<div class="glppst">' + frTank(lv, false, 74, 114) + '<div class="gl3 v3card"><div><b>' + glNum(x.loads_all) + '</b><small>all time</small></div><div><b>' + glNum(x.loads_week) + '</b><small>this week</small></div><div><b>' + (x.avg_rating != null ? Number(x.avg_rating).toFixed(1) : '–') + '</b><small>avg rating</small></div></div></div>';
+  else h += '<div class="v3card fppriv">' + v3i('locker', 20) + '<span>' + esc(n) + ' keeps their stats private.</span></div>';
+  h += '<div class="glppa">' + glRelBtn(n, x.rel).replace('class="gladd', 'class="gladd big') + '</div><button type="button" class="fpcancel" data-glx>Close</button>';
+  glSheet('<div class="fp1">' + h + '</div>');
+}
+async function glSheetClick(e) {
+  var t = e.target.closest ? e.target : null; if (!t) return;
+  if (t.closest('[data-glx]')) { glClose(); return; }
+  var b = t.closest('[data-gladd]');
+  if (b) {
+    var n = b.getAttribute('data-gladd'); b.disabled = true; b.textContent = '…';
+    if (!CLOUD) { b.textContent = 'Requested'; b.className = 'gladd off'; toast('Friend request sent to @' + n + ' (demo).'); return; }
+    var r = await sb.rpc('send_friend_request', {name: n});
+    var m = {sent: 'Friend request sent.', accepted: 'You are now friends.', exists: 'You are already friends.', pending: 'Request already sent.'}[r.data] || 'Could not send the request.';
+    toast(m); b.textContent = r.data === 'accepted' || r.data === 'exists' ? 'Friends' : r.data === 'sent' || r.data === 'pending' ? 'Requested' : '+ Add'; b.className = 'gladd off';
+    if (r.data === 'accepted') { refreshSocial().then(render); }
+    return;
+  }
+  if ((b = t.closest('[data-glopen]'))) { glPerson(b.getAttribute('data-glopen')); return; }
+  if ((b = t.closest('[data-glu]'))) glPerson(b.getAttribute('data-glu'));
+}
+document.addEventListener('keydown', function (e) { var s = $('glSheet'); if (e.key === 'Escape' && s && !s.hidden) glClose(); });
 /* ===================== desktop: sidebar logo, live cards without sideways scrolling ===================== */
 (function () {
   var dk = document.querySelector('nav.v3dock'); if (!dk) return;
