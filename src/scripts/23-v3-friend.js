@@ -109,7 +109,9 @@ function fpAwards(n, u) {
   if (u.priv) return [];
   var inf = FINFO[n] || {}, c = ctxOf(u.entries || []);
   c.dw = inf.dw || 0; c.crw = inf.ft || 0; c.og = !!(inf.joined && inf.joined < Date.UTC(2027, 0, 1));
-  return BADGES.filter(function (b) { try { return b.f(c); } catch (e) { return false; } });
+  var top = {};
+  BADGES.forEach(function (b) { if (b.own && b.fam !== 'tags' && b.fam !== 'puzzle') return; try { if (b.f(c) && (!top[b.fam] || b.sec || top[b.fam].tier < b.tier)) top[b.sec ? b.id : b.fam] = b; } catch (e) {} });
+  return Object.keys(top).map(function (k) { return top[k]; });
 }
 var FV = {};
 (function () {
@@ -178,7 +180,7 @@ function fpSheetRender() {
   } else {
     var aw = fpAwards(n, u), ps = (u.pins || []).filter(function (p) { return p && p.des; }).slice(0, 6);
     h += '<div class="fpshk">' + esc(dn) + '’s rewards</div>';
-    if (aw.length) h += '<div class="awg fpawg">' + aw.map(function (b) { var k = awKey({des: b.des}); return '<div class="awt"><span class="awi" data-k="' + esc(k) + '">' + (AWC[k] ? '<img alt="" src="' + AWC[k] + '">' : '') + '</span><b>' + esc(b.n) + '</b></div>'; }).join('') + '</div>';
+    if (aw.length) h += '<div class="awg fpawg">' + aw.map(function (b) { var k = awKey({des: b.des, name: b.sec ? b.n.toUpperCase() : undefined}); return '<div class="awt"><span class="awi" data-k="' + esc(k) + '">' + (AWC[k] ? '<img alt="" src="' + AWC[k] + '">' : '') + '</span><b>' + esc(b.n) + '</b></div>'; }).join('') + '</div>';
     if (inf.dw || inf.ft) h += '<p class="fpawn">' + (inf.dw ? inf.dw + (inf.dw === 1 ? ' duel won' : ' duels won') : '') + (inf.dw && inf.ft ? ' · ' : '') + (inf.ft ? inf.ft + (inf.ft === 1 ? ' crew tank filled' : ' crew tanks filled') : '') + '</p>';
     if (ps.length) h += '<div class="fpshk sm">Showcase</div><div class="awg fpawg">' + ps.map(function (p) { var x = {des: p.des, name: p.name || undefined, wk: p.sub || undefined}, k = awKey(x); return '<div class="awt"><span class="awi" data-k="' + esc(k) + '">' + (AWC[k] ? '<img alt="" src="' + AWC[k] + '">' : '') + '</span><b>' + esc(p.n || '') + '</b></div>'; }).join('') + '</div>';
     if (!aw.length && !ps.length) h += '<p class="fpawn">' + (u.priv ? esc(fn(n)) + ' keeps their stats private.' : 'No awards yet.') + '</p>';

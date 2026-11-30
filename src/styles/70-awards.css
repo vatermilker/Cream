@@ -1,0 +1,3 @@
+/* awards: the cream keeps moving in earned tiles */
+.awi canvas.aw3l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .35s}
+.awi:has(canvas.aw3l[style*="opacity: 1"]) img{visibility:hidden}

@@ -3006,6 +3006,9 @@ html[data-theme] #cmpOv #cmpBody{flex:1;min-height:0;overflow-y:auto;overscroll-
   #cmpOv .cxpr{padding-top:56px}
   #cmpOv .dvpr{padding-top:64px}
 }
+/* awards: the cream keeps moving in earned tiles */
+.awi canvas.aw3l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .35s}
+.awi:has(canvas.aw3l[style*="opacity: 1"]) img{visibility:hidden}
 </style>
 </head>
 <body>
@@ -3880,8 +3883,18 @@ function goBadge(id) {
     setTimeout(function () { el.classList.remove('hl'); }, 4000);
   }, 150);
 }
+/* awards v2: carry claims, dates and pins over from the old award ids */
+function awMigrate() {
+  if (!G || G.awv2) return;
+  var M = {m1: 'egg.0', s7: 'coins.0', s30: 'coins.1', m100: 'egg.3', r1: 'liquid.0', z2: 'tags.0', z3: 'tags.1', cr1: 'puzzle.0'};
+  G.claimed = G.claimed || {}; G.awt = G.awt || {};
+  Object.keys(M).forEach(function (o) { if (G.claimed['b:' + o]) G.claimed['b:' + M[o]] = 1; if (G.awt[o] && !G.awt[M[o]]) G.awt[M[o]] = G.awt[o]; if (G.ns && G.ns.bd && G.ns.bd[o]) G.ns.bd[M[o]] = 1; });
+  if (P && P.pin) P.pin = P.pin.map(function (k) { return M[k] || k; }).filter(function (k) { return k.indexOf('pa:') !== 0; });
+  G.awv2 = 1; saveG(); if (typeof saveP === 'function') saveP();
+}
 function checkNotifs() {
   if (!uid || !G) return;
+  awMigrate();
   var T = totals(), es = earnedSet(), cl = claimables(), st = curStreak(E), now = new Date(), key = ymd(now), wk = winOf('w').a, hit = 0;
   MILES.forEach(function (m) { if (st >= m) hit = m; });
   var clm = {}; cl.forEach(function (x) { clm[x.key] = x.r; });
@@ -3894,8 +3907,9 @@ function checkNotifs() {
   ['bd', 'cl', 'fr', 'rq', 'du'].forEach(function (k) { if (!n[k]) n[k] = {}; }); if (!n.fl) n.fl = [];
   // badges
   var nb = BADGES.filter(function (b) { return es[b.id] && !n.bd[b.id]; });
-  G.awt = G.awt || {}; nb.forEach(function (b) { n.bd[b.id] = 1; if (!G.awt[b.id]) G.awt[b.id] = Date.now(); });
-  Object.keys(n.bd).forEach(function (k) { if (!es[k]) delete n.bd[k]; });
+  G.awt = G.awt || {}; nb.forEach(function (b) { n.bd[b.id] = 1; if (!G.awt[b.id]) G.awt[b.id] = awWhen(b) || Date.now(); });
+  awRings().forEach(function (x) { if (n.bd[x.key]) return; n.bd[x.key] = 1; notify({id: 'bd:' + x.key, title: 'New award: rival ring', text: 'You beat @' + x.f + ' ' + x.th + ' times. Tap to see it.', go: function () { goTab('rewards'); setTimeout(function () { awOpen(x.key, true); }, 200); }}); });
+  Object.keys(n.bd).forEach(function (k) { if (!es[k] && k.indexOf('ring:') !== 0) delete n.bd[k]; });
   if (nb.length && nb.length <= 2) nb.forEach(function (b) { notify({id: 'bd:' + b.id, title: 'New award: ' + b.n, text: b.d.replace(/\.?$/, '.') + ' Tap to see it.', go: function () { goBadge(b.id); }}); });
   else if (nb.length) notify({title: nb.length + ' new awards', text: nb.slice(0, 2).map(function (b) { return b.n; }).join(', ') + ' and more.', go: function () { goTab('rewards'); }});
   // level
@@ -4535,23 +4549,70 @@ function ctxOf(arr) {
   arr.forEach(function (x) { var d = new Date(x.t); if (d.getFullYear() === 2026 && d.getMonth() === 11) c.dec26++; if (d.getFullYear() === 2027 && d.getMonth() === 0 && d.getDate() === 1) c.ny27 = true; if (d.getFullYear() === 2027 && d.getMonth() === 1 && d.getDate() === 14) c.v27 = true; });
   var jt = typeof awJoined === 'function' ? awJoined() : 0; c.og = !!jt && new Date(jt).getFullYear() <= 2026;
   var gs = G.st || {}; c.nud = gs.nud || 0; c.fu = gs.fu || 0; c.dw = gs.dw || 0; c.pr = gs.pr || 0; c.wr = gs.wr || 0; c.tg = (S.tags || []).length; c.tgu = Object.keys(tu).length;
+  awCtx(c, s, sm, arr === E);
+  return c;
+}
+/* the numbers the award levels count */
+function awCtx(c, s, sm, own) {
+  var relD = {}, days = {}, mins = 0;
+  c.loads = 0; c.tens = 0;
+  s.forEach(function (x) { var k = dstart(x.t); days[k] = 1; mins += x.dur || 0; if (x.rel) { c.loads++; relD[k] = (relD[k] || 0) + 1; } if (x.rate === 10) c.tens++; });
+  c.days = Object.keys(days).length; c.hours = Math.floor(mins / 60);
+  c.bigd = Object.keys(relD).filter(function (k) { return relD[k] >= 5; }).length;
+  // comebacks: a streak of 30+ days that broke, later rebuilt to the same length
+  var ks = Object.keys(sm).map(Number).sort(function (a, b) { return a - b; }), peaks = [], cur = 0;
+  ks.forEach(function (k) { var v = sm[k]; if (v <= cur) peaks.push(cur); cur = v; }); if (cur) peaks.push(cur);
+  c.comeb = 0; peaks.forEach(function (p, i) { if (p >= 30 && i < peaks.length - 1 && peaks.slice(i + 1).some(function (q) { return q >= p; })) c.comeb++; });
+  if (!own) return c;
+  var wk = {}; Object.keys(G.claimed || {}).forEach(function (k) { if (k.indexOf('c:d:') === 0) wk[k.split(':')[2]] = 1; }); c.dch = Object.keys(wk).length;
+  var MG = {n: 5, l: 5, d: 5, m: 50, a: 2}; c.bigw = 0; c.hardl = 0;
+  (G.du || []).forEach(function (d) {
+    if (!d.done) return;
+    if (d.res === 'w' && (d.my || 0) - (d.th || 0) >= (MG[d.st] || 5)) c.bigw++;
+    if (d.res === 'l' && E.filter(function (x) { return x.t >= d.a && x.t < d.b; }).length >= 5) c.hardl++;
+  });
+  c.crtop = G.crtop || 0; c.ruby = !!G.ruby;
+  var jt = typeof awJoined === 'function' ? awJoined() : 0; c.years = jt ? Math.floor((Date.now() - jt) / (365.25 * 86400000)) : 0;
   return c;
 }
 function rarOf(r) { return r <= 20 ? 'Common' : r <= 45 ? 'Uncommon' : r <= 75 ? 'Rare' : r <= 120 ? 'Epic' : 'Legendary'; }
-var BADGES = [
-  ['m1', 'First Drop', 'Log your first session', 10, function (c) { return c.n >= 1; }, 'first'],
-  ['s7', 'Week Streak', 'Log on 7 days in a row', 75, function (c) { return c.streak >= 7; }, 'wk'],
-  ['s30', 'Month Streak', 'Log on 30 days in a row', 400, function (c) { return c.streak >= 30; }, 'mo'],
-  ['m100', 'Century', 'Log 100 sessions', 200, function (c) { return c.n >= 100; }, 'cent'],
-  ['r1', 'Perfect 10', 'Rate a session 10 out of 10', 25, function (c) { return c.hi === 10; }, 'ten'],
-  ['z2', 'Duelist', 'Win your first duel', 40, function (c) { return c.dw >= 1; }, 'duel'],
-  ['z3', 'Gladiator', 'Win 5 duels', 100, function (c) { return c.dw >= 5; }, 'glad'],
-  ['cr1', 'Crew Goals', 'Fill your crew tank before the week ends', 100, function (c) { return c.crw >= 1; }, 'crew'],
-  ['og', 'Founder', 'Join Creamer in its first year', 50, function (c) { return c.og; }, 'og', '2026'],
-  ['w26', 'Winter Pour', 'Log 15 sessions in December 2026', 80, function (c) { return c.dec26 >= 15; }, 'win', 'Dec 2026'],
-  ['ny27', 'New Year 2027', 'Log a session on January 1, 2027', 50, function (c) { return c.ny27; }, 'ny', 'Jan 1, 2027'],
-  ['v27', 'Valentine', 'Log a session on February 14, 2027', 40, function (c) { return c.v27; }, 'val', 'Feb 14, 2027']
-].map(function (b) { return {id: b[0], n: b[1], d: b[2], r: b[3], f: b[4], s: false, des: b[5], lim: b[6] || '', rar: rarOf(b[3])}; });
+/* Awards: 20 designs. Most have numbered levels that step up through the same finishes (steel, chrome, gold, enamel, obsidian; the top level is always obsidian). */
+var AWF = [
+  ['droplet', 'Droplet', 'Loads', ['load', 'loads'], [1, 10, 50, 100, 500], 'loads', 'Log {n} {u}.'],
+  ['egg', 'Cracked egg', 'Sessions', ['session', 'sessions'], [1, 10, 50, 100, 500], 'n', 'Log {n} {u}.'],
+  ['tally', 'Tally plaque', 'Active days', ['active day', 'active days'], [10, 50, 100, 365, 1000], 'days', 'Log on {n} different days.'],
+  ['coins', 'Coin string', 'Streak', ['day streak', 'day streak'], [7, 30, 100, 180, 365], 'streak', 'Log {n} days in a row.'],
+  ['cap', 'Bottle cap', 'Daily challenges', ['daily challenge', 'daily challenges'], [1, 7, 30, 100, 365], 'dch', 'Finish the daily challenge on {n} days.', 1],
+  ['lava', 'Lava capsule', 'Hours logged', ['hour', 'hours'], [10, 50, 100, 250, 500], 'hours', 'Log {n} hours in total.'],
+  ['liquid', 'Liquid chrome', 'Perfect 10s', ['perfect 10', 'perfect 10s'], [1, 10, 50, 100], 'tens', 'Rate {n} sessions 10 out of 10.'],
+  ['neon', 'Neon sign', 'Night sessions', ['night session', 'night sessions'], [1, 10, 50, 100], 'night', 'Log {n} sessions that start between 22:00 and 05:00.'],
+  ['melt', 'Melted trophy', 'Big days', ['big day', 'big days'], [1, 5, 10, 25], 'bigd', 'Have {n} days with 5 or more loads.'],
+  ['tags', 'Dog tags', 'Duels won', ['duel won', 'duels won'], [1, 5, 25, 100, 250], 'dw', 'Win {n} duels.', 1],
+  ['tank', 'Their tank, cast', 'Big wins', ['big win', 'big wins'], [1, 5, 25], 'bigw', 'Win {n} duels by a wide margin (5 or more).', 1],
+  ['spoon', 'Bent spoon', 'Hard-fought losses', ['hard loss', 'hard losses'], [1, 5, 25], 'hardl', 'Lose {n} duels after logging at least 5 sessions in them.', 1],
+  ['puzzle', 'Puzzle piece', 'Crew tanks filled', ['tank filled', 'tanks filled'], [1, 5, 10, 25, 50], 'crw', 'Fill {n} crew tanks.', 1],
+  ['cup', 'Cream trophy', 'Top of a crew tank', ['time on top', 'times on top'], [1, 5, 10, 25], 'crtop', 'Be the top contributor when a crew tank fills, {n} times.', 1],
+  ['shatter', 'Shattered, rebuilt', 'Comebacks', ['comeback', 'comebacks'], [1, 3, 5], 'comeb', 'Lose a streak of 30+ days, then build it back to the same length. {n} times.'],
+  ['patina', 'Patina copper', 'Years on Creamer', ['year', 'years'], [1, 2, 3, 5], 'years', 'Be on Creamer for {n} {u}.', 1]
+];
+var AWPTS = [10, 25, 50, 100, 200];
+var AWSEC = [['pal', 'Palindrome', 'A session that ends at a time that reads the same backwards, like 12:21.'], ['angel', 'Eleven eleven', 'A session that ends at 11:11 or 22:22.'], ['witch', 'Witching hour', 'A session that starts at 3 in the morning.'], ['lucky7', 'Lucky 7', 'A 7-minute session rated 7.'], ['bull', 'Bullseye', 'A 10-minute session rated 10.'], ['b2b', 'Back to back', 'Two sessions less than 30 minutes apart.'], ['f13', 'Friday the 13th', 'A session on a Friday the 13th.'], ['leap', 'Leap day', 'A session on February 29.']];
+var BADGES = [];
+AWF.forEach(function (f) {
+  var k = f[4].length;
+  f[4].forEach(function (th, i) {
+    var fi = f[0] === 'patina' ? i : 5 - k + i, u = th === 1 ? f[3][0] : f[3][1];
+    BADGES.push({id: f[0] + '.' + i, fam: f[0], fn: f[1], tier: i, tiers: k, th: th, fi: fi, n: f[0] === 'coins' ? th + '-day streak' : th + ' ' + u, d: f[6].replace('{n}', th).replace('{u}', u), r: f[0] === 'patina' ? AWPTS[Math.min(4, i + 1)] : AWPTS[fi], own: !!f[7], stat: f[5],
+      f: (function (st, t) { return function (c) { return (c[st] || 0) >= t; }; })(f[5], th), des: f[0] + '.' + fi + '.' + th, lim: ''});
+  });
+});
+[['og', 'Founder', 'Join Creamer in its first year', 50, function (c) { return c.og; }, 'tk.og', '2026'],
+ ['w26', 'Winter Pour', 'Log 15 sessions in December 2026', 80, function (c) { return c.dec26 >= 15; }, 'tk.w26', 'Dec 2026'],
+ ['ny27', 'New Year 2027', 'Log a session on January 1, 2027', 50, function (c) { return c.ny27; }, 'tk.ny27', 'Jan 1, 2027'],
+ ['v27', 'Valentine', 'Log a session on February 14, 2027', 40, function (c) { return c.v27; }, 'tk.v27', 'Feb 14, 2027']].forEach(function (b) { BADGES.push({id: b[0], fam: 'tk', n: b[1], d: b[2], r: b[3], f: b[4], des: b[5], lim: b[6], own: b[0] === 'og'}); });
+AWSEC.forEach(function (x) { BADGES.push({id: 'sec.' + x[0], fam: 'key', sec: true, n: x[1], d: x[2], r: 30, f: (function (k) { return function (c) { return !!c[k]; }; })(x[0]), des: 'key.1', lim: ''}); });
+BADGES.push({id: 'ruby', fam: 'ruby', n: '#1 worldwide', d: 'Hold the most loads of all time, worldwide. Only one person has it at a time.', r: 200, own: true, f: function (c) { return !!c.ruby; }, des: 'ruby', lim: ''});
+BADGES.forEach(function (b) { b.s = false; b.rar = rarOf(b.r); });
 var BMAP = {}; BADGES.forEach(function (b) { BMAP[b.id] = b; });
 function earnedSet() { var c = ctxOf(E), o = {}; BADGES.forEach(function (b) { if (b.f(c)) o[b.id] = 1; }); return o; }
 
@@ -5971,9 +6032,23 @@ function paSync() {
   if (first) { G.pas.init = 1; ch = true; }
   if (ch) saveG();
 }
-function awProg(id, c) {
-  var P = {m1: [c.n, 1], s7: [c.streak, 7], s30: [c.streak, 30], m100: [c.n, 100], r1: [c.hi === 10 ? 1 : 0, 1], z2: [c.dw, 1], z3: [c.dw, 5], cr1: [c.crw, 1], w26: [c.dec26, 15]};
-  var p = P[id]; return p ? Math.min(p[0], p[1]) + ' of ' + p[1] : '';
+function awProg(b, c) {
+  if (b.stat) return Math.min(c[b.stat] || 0, b.th) + ' of ' + b.th;
+  var P = {w26: [c.dec26, 15]}, p = P[b.id]; return p ? Math.min(p[0], p[1]) + ' of ' + p[1] : '';
+}
+/* rival rings: one per friend you have beaten at least 3 times */
+var RINGS = [3, 10, 25];
+function awRings() {
+  var by = {}, out = [];
+  (G.du || []).forEach(function (d) { if (d.done && d.res === 'w') (by[d.f] = by[d.f] || []).push(d.b || 0); });
+  Object.keys(by).forEach(function (n) {
+    var ws = by[n].sort(function (a, b) { return a - b; }), nm = nickOf(n) || n;
+    RINGS.forEach(function (th, i) {
+      if (ws.length < th) return;
+      out.push({key: 'ring:' + n + ':' + i, id: 'ring', fam: 'ring', des: 'ring.' + (2 + i) + '.' + th, name: nm.toUpperCase(), n: th + ' wins vs ' + nm, d: 'Beat @' + n + ' ' + th + ' times.', sub: awShort(ws[th - 1]), on: true, t: ws[th - 1], f: n, th: th, tier: i});
+    });
+  });
+  return out;
 }
 function awItems() {
   var es = earnedSet(), c = ctxOf(E), now = Date.now(), out = [];
@@ -5982,77 +6057,128 @@ function awItems() {
     var on = !!es[b.id], sub;
     if (on) sub = G.awt[b.id] ? awShort(G.awt[b.id]) : 'Earned';
     else if (b.lim) sub = now >= (AW_END[b.id] || 0) ? 'Missed' : (AW_START[b.id] && now < AW_START[b.id] ? b.lim : 'Now on');
-    else sub = awProg(b.id, c);
-    out.push({key: b.id, id: b.id, des: b.des, n: b.n, d: b.d, sub: sub, on: on, lim: !!b.lim, b: b});
+    else if (b.sec) sub = 'Secret';
+    else if (b.fam === 'ruby') sub = 'One holder';
+    else sub = awProg(b, c);
+    var x = {key: b.id, id: b.id, fam: b.fam, des: b.des, n: b.n, d: b.d, sub: sub, on: on, lim: !!b.lim, b: b};
+    if (b.sec) { x.name = b.n.toUpperCase(); if (!on) { x.des = 'key.0'; x.n = 'Secret'; x.d = 'Some things only show up when you do them. Keep logging.'; x.name = ''; } }
+    out.push(x);
   });
-  paList('d').forEach(function (p) { var nm = nickOf(p.n) || p.n.charAt(0).toUpperCase() + p.n.slice(1); out.push({key: 'pa:' + p.key, id: 'pd', des: 'pduel', name: nm, n: 'Beat ' + nm, d: 'Duel win against @' + p.n + '.', sub: awShort(p.t), on: true, stack: p.c, p: p}); });
-  paList('c').forEach(function (p) { out.push({key: 'pa:' + p.key, id: 'pc', des: 'pcrew', name: p.n, wk: 'WK ' + wkNo(p.t), n: p.n, d: 'Filled the crew tank.', sub: 'Week ' + wkNo(p.t), on: true, stack: p.c, p: p}); });
-  evAwards().forEach(function (x) { out.push(x); });
+  awRings().forEach(function (x) { out.push(x); });
+  evAwards().forEach(function (x) { x.des = 'tk.ev'; x.fam = 'tk'; out.push(x); });
   return out;
 }
 function awItem(key) { return awItems().filter(function (x) { return x.key === key; })[0]; }
-function awKey(x) { var k = x.des + '|' + (x.name || '') + '|' + (x.wk || ''); AWK[k] = {des: x.des, name: x.name, sub: x.wk}; return k; }
+function awKey(x) { var k = x.des + '|' + (x.name || '') + '|' + (x.wk || '') + (x.on === false ? '|L' : ''); AWK[k] = {des: x.des, name: x.name, sub: x.wk, locked: x.on === false}; return k; }
 function awTile(x) {
   var k = awKey(x), src = AWC[k];
   return '<button type="button" class="awt' + (x.on ? '' : ' lk') + '" data-aw="' + esc(x.key) + '" aria-label="' + esc(x.n + (x.on ? '' : ', locked')) + '">' + (x.stack > 1 ? '<i class="awx">×' + x.stack + '</i>' : '') +
     '<span class="awi" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span><b>' + esc(x.n) + '</b><span>' + esc(x.sub) + '</span></button>';
 }
-var AWMORE = false;
+var AWMORE = false, AWFO = AWF.map(function (f) { return f[0]; }).concat(['ring', 'tk', 'key', 'ruby']);
+function awOrd(x) { var i = AWFO.indexOf(x.fam); return (i < 0 ? 99 : i) * 100 - (x.b ? x.b.tier || 0 : x.tier || 0); }
 function awCase() {
-  paSync();
-  var L = awItems(), rank = function (x) { return x.lim ? 0 : x.b ? 1 : x.id === 'pd' ? 2 : x.id === 'pc' ? 3 : 4; };
-  L = L.slice().sort(function (a, b) { return rank(a) - rank(b); });
-  var on = L.filter(function (x) { return x.on; }), off = L.filter(function (x) { return !x.on; });
+  paSync(); awRubyCheck();
+  var L = awItems(), on = L.filter(function (x) { return x.on; }).sort(function (a, b) { return awOrd(a) - awOrd(b); });
+  // still to unlock: only the next level of each design, one secret, the live or coming limited editions, the ruby
+  var seen = {}, off = [], secLeft = 0;
+  L.forEach(function (x) {
+    if (x.on) return;
+    if (x.b && x.b.sec) { secLeft++; if (!seen.key) { seen.key = 1; off.push(x); } return; }
+    if (x.b && x.b.stat) { if (seen[x.fam]) return; seen[x.fam] = 1; off.push(x); return; }
+    if (x.lim && x.sub === 'Missed') return;
+    off.push(x);
+  });
+  off.forEach(function (x) { if (x.b && x.b.sec) x.sub = (AWSEC.length - secLeft) + ' of ' + AWSEC.length + ' found'; });
+  off.sort(function (a, b) { return awOrd(a) - awOrd(b); });
   var h = on.length ? '<div class="awg awbig">' + on.map(awTile).join('') + '</div>' : '';
-  if (off.length) h += '<button type="button" class="awmore" data-awmore aria-expanded="' + (AWMORE ? 'true' : 'false') + '"><span>' + off.length + ' more to unlock</span>' + v3i('chev', 18) + '</button>' +
+  if (off.length) h += '<button type="button" class="awmore" data-awmore aria-expanded="' + (AWMORE ? 'true' : 'false') + '"><span>Next to unlock · ' + off.length + '</span>' + v3i('chev', 18) + '</button>' +
     '<div class="awg awlk"' + (AWMORE ? '' : ' hidden') + '>' + off.map(awTile).join('') + '</div>';
   return h;
 }
+/* the ruby: are you #1 on the all-time loads board? checked now and then */
+function awRubyCheck() {
+  if (!CLOUD || !SOCIAL_OK || !uid) return;
+  if (G.rubyAt && Date.now() - G.rubyAt < 6 * 3600000) return;
+  G.rubyAt = Date.now();
+  sb.rpc('global_board', {p_metric: 'l', p_period: 'a'}).then(function (r) { awRubySet((r.data || []).map(function (x) { return {rk: x.rnk, me: !!x.is_me}; })); }, function () {});
+}
+function awRubySet(rows) {
+  if (!rows || !rows.length) return;
+  var top = rows.filter(function (r) { return r.rk === 1; }), mine = top.some(function (r) { return r.me; });
+  if (mine && !G.ruby) { G.ruby = {t: Date.now()}; saveG(); checkNotifs(); }
+  else if (!mine && G.ruby) { delete G.ruby; saveG(); }
+}
 function awThumbs() {
-  var el = document.querySelector('.awi[data-k]:empty'); if (!el) return;
+  var el = document.querySelector('.awi[data-k]:empty'); if (!el) { awLive(); return; }
   var A = window.AW3D; if (!A) { if (window.AW3Dload) AW3Dload().catch(function () {}); return; }
   if (AWBUSY) return;
   var k = el.getAttribute('data-k'), spec = AWK[k];
   if (AWC[k]) { document.querySelectorAll('.awi[data-k="' + k.replace(/"/g, '\\"') + '"]').forEach(function (s) { if (!s.firstChild) s.innerHTML = '<img alt="" src="' + AWC[k] + '">'; }); setTimeout(awThumbs, 0); return; }
   if (!spec) { el.innerHTML = '<img alt="">'; setTimeout(awThumbs, 0); return; }
   AWBUSY = true;
-  A.thumb(spec.des, {size: 300, name: spec.name, sub: spec.sub}).then(function (u) {
+  A.thumb(spec.des, {size: 300, name: spec.name, sub: spec.sub, locked: spec.locked}).then(function (u) {
     AWC[k] = u; AWBUSY = false;
     document.querySelectorAll('.awi[data-k]').forEach(function (s) { if (s.getAttribute('data-k') === k && !s.firstChild) s.innerHTML = '<img alt="" src="' + u + '">'; });
     setTimeout(awThumbs, 30);
   }).catch(function () { AWBUSY = false; });
 }
+/* the cream in earned awards keeps moving, like the tanks (only tiles on screen) */
+function awLive() {
+  var A = window.AW3D; if (!A || !A.live || (S && S.fx === false) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  document.querySelectorAll('.awt:not(.lk) .awi[data-k] img').forEach(function (img) {
+    var el = img.parentNode, spec = AWK[el.getAttribute('data-k')]; if (!spec || spec.locked || el.querySelector('canvas')) return;
+    try { A.live(el, spec.des, {name: spec.name, sub: spec.sub}); } catch (e) {}
+  });
+}
 function awStats(x) {
-  var c = ctxOf(E), s = E.slice().sort(function (a, b) { return a.t - b.t; }), T = function (k, v, sub) { return {k: k, v: String(v), sub: sub || ''}; };
-  var wins = (G.du || []).filter(function (q) { return q.done && q.res === 'w'; }).sort(function (a, b) { return b.b - a.b; }), et = G.awt && G.awt[x.id];
+  var c = ctxOf(E), T = function (k, v, sub) { return {k: k, v: String(v), sub: sub || ''}; }, b = x.b, et = b && G.awt && G.awt[b.id];
   if (x.id === 'evq') return {t: [T('How to get it', 'Surprise events', 'Up to twice a month, one day each. Meet the rule while it is live.')], f: ''};
+  if (x.fam === 'ring') {
+    var ws = (G.du || []).filter(function (q) { return q.done && q.f === x.f; }), w = ws.filter(function (q) { return q.res === 'w'; }).length, l = ws.filter(function (q) { return q.res === 'l'; }).length, nx = RINGS[x.tier + 1];
+    return {t: [T('Wins over them', w, nx ? (Math.max(0, nx - w)) + ' more for the next ring' : 'Top ring'), T('Head to head', w + ' – ' + l, w > l ? 'You lead @' + x.f : w === l ? 'Level' : '@' + x.f + ' leads'), T('This ring', x.th + ' wins'), T('Earned', awShort(x.t), String(new Date(x.t).getFullYear()))], f: ''};
+  }
+  if (x.fam === 'tk' && x.id === 'ev') return {t: [T('Event', x.n), T('Won', awShort(x.p.t), String(new Date(x.p.t).getFullYear()))], f: 'Secret award. Only people who met the rule on that day have it.'};
+  if (b && b.sec) return x.on ? {t: [T('Secret', b.n), T('Found', et ? awShort(et) : 'Yes'), T('Secrets found', AWSEC.filter(function (q) { return c[q[0]]; }).length + ' of ' + AWSEC.length)], f: b.d} : {t: [T('Secrets found', AWSEC.filter(function (q) { return c[q[0]]; }).length + ' of ' + AWSEC.length, 'Each one is a key')], f: 'No hints. They show up when you do them.'};
+  if (b && b.fam === 'ruby') return {t: [T('Holder', x.on ? 'You' : 'Someone else'), T('Your loads', c.loads, 'all time')], f: x.on ? 'If someone passes you, it moves to them.' : 'Only one person in the world holds it.'};
+  if (b && b.stat) {
+    var fam = BADGES.filter(function (q) { return q.fam === b.fam; }), next = fam.filter(function (q) { return !q.f(c); })[0], v = c[b.stat] || 0;
+    var lv = fam.map(function (q) { return q.th; }).join(' · ');
+    if (!x.on) return {t: [T('Progress', Math.min(v, b.th) + ' of ' + b.th, b.d), T('Levels', lv)], f: ''};
+    var t = [T('Now', v, AWF.filter(function (f) { return f[0] === b.fam; })[0][2].toLowerCase()), T('Level', (b.tier + 1) + ' of ' + b.tiers, FINN[b.fi] || ''), T('Next', next ? next.th : '—', next ? (next.th - v) + ' to go' : 'Top level'), T('Earned', et ? awShort(et) : '—', et ? String(new Date(et).getFullYear()) : '')];
+    if ((b.fam === 'puzzle' || b.fam === 'cup') && paList('c')[0]) { var pc = paList('c')[0]; t[3] = T('Last crew', pc.n, (pc.i && pc.i.names ? pc.i.names.slice(0, 4).join(', ') : '')); }
+    return {t: t, f: ''};
+  }
   if (!x.on) return {t: [T('Progress', x.sub || 'Not yet', x.d)], f: x.lim ? (x.sub === 'Missed' ? 'This edition has ended.' : 'Limited edition. Only on its dates.') : ''};
   switch (x.id) {
-    case 'm1': var f = s[0]; return {t: [T('First session', awShort(f.t), new Date(f.t).getFullYear() + ', ' + f.to), T('Rating', f.rate + ' / 10'), T('Length', fmtDur(f.dur)), T('Sessions since', E.length - 1)], f: 'Where it started.'};
-    case 's7': case 's30': return {t: [T('Best streak', c.streak + ' days'), T('Current', curStreak(E) + ' days'), T('Sessions', E.length), T('Earned', et ? awShort(et) : '—', et ? String(new Date(et).getFullYear()) : '')], f: ''};
-    case 'm100': return {t: [T('100th session', awShort(s[99].t), String(new Date(s[99].t).getFullYear())), T('Total now', E.length), T('First one', awShort(s[0].t), String(new Date(s[0].t).getFullYear())), T('Avg rating', avgOf(c.sum, c.n))], f: ''};
-    case 'r1': var tens = s.filter(function (q) { return q.rate === 10; }); return {t: [T('First 10', awShort(tens[0].t), new Date(tens[0].t).getFullYear() + ', ' + tens[0].to), T('Tens total', tens.length), T('Length', fmtDur(tens[0].dur)), T('Last 10', awShort(tens[tens.length - 1].t))], f: ''};
-    case 'z2': case 'z3': var lw = wins[0]; return {t: [T('Duel wins', c.dw), T('Last win', lw ? '@' + lw.f : '—', lw ? awShort(lw.b) : ''), T('Last score', lw ? dfmt(lw.st, lw.my) + ' – ' + dfmt(lw.st, lw.th) : '—', lw ? DS[lw.st][0] : ''), T('Earned', et ? awShort(et) : '—')], f: ''};
-    case 'cr1': return {t: [T('Full tanks', c.crw), T('Crew', CREW && CREW.name ? CREW.name : '—'), T('Goal', CREW && CREW.goal ? CREW.goal : '—', 'sessions a week'), T('Earned', et ? awShort(et) : '—')], f: ''};
-    case 'og': var jt = awJoined(); return {t: [T('Joined', awShort(jt), String(new Date(jt).getFullYear())), T('Sessions', E.length, 'since joining'), T('Edition', '2026', 'Limited'), T('First session', s[0] ? awShort(s[0].t) : '—')], f: 'No longer given out after Dec 31, 2026.'};
+    case 'og': var jt = awJoined(); return {t: [T('Joined', awShort(jt), String(new Date(jt).getFullYear())), T('Sessions', E.length, 'since joining'), T('Edition', '2026', 'Limited')], f: 'No longer given out after Dec 31, 2026.'};
     case 'w26': return {t: [T('December', c.dec26, 'sessions'), T('Needed', 15), T('Edition', 'Dec 2026', 'Limited'), T('Earned', et ? awShort(et) : '—')], f: 'Only in December 2026.'};
-    case 'ny27': case 'v27': var dd = x.id === 'ny27' ? [0, 1] : [1, 14], q = s.filter(function (e) { var d = new Date(e.t); return d.getFullYear() === 2027 && d.getMonth() === dd[0] && d.getDate() === dd[1]; })[0];
-      return {t: [T('Session', q ? q.to : '—', q ? awShort(q.t) + ' 2027' : ''), T('Rating', q ? q.rate + ' / 10' : '—'), T('Length', q ? fmtDur(q.dur) : '—'), T('Edition', x.id === 'ny27' ? 'Jan 1' : 'Feb 14', '2027 only')], f: 'Limited edition.'};
-    case 'pd': var p = x.p, i = p.i || {}, ws = (G.du || []).filter(function (q) { return q.done && q.f === p.n; }), w = ws.filter(function (q) { return q.res === 'w'; }).length, l = ws.filter(function (q) { return q.res === 'l'; }).length;
-      return {t: [T('Score', i.st ? dfmt(i.st, i.my) + ' – ' + dfmt(i.st, i.th) : '—', i.st ? DS[i.st][0] : ''), T('Head to head', w + ' – ' + l, w > l ? 'You lead @' + p.n : w === l ? 'Level' : '@' + p.n + ' leads'), T('Wins over them', p.c, p.c > 1 ? 'Stacked ×' + p.c : 'First one'), T('Last win', awShort(p.t), String(new Date(p.t).getFullYear()))], f: 'First win over @' + p.n + ': ' + awDate(p.t0)};
-    case 'ev': return {t: [T('Event', x.n), T('Won', awShort(x.p.t), String(new Date(x.p.t).getFullYear()))], f: 'Secret award. Only people who met the rule on that day have it.'};
-    case 'pc': var pc = x.p, ms = CREW && CREW.name === pc.n ? crewMembersIn() : [];
-      return {t: [T('Crew', pc.n), T('Full tanks', pc.c, pc.c > 1 ? 'Stacked ×' + pc.c : 'First one'), T('Last filled', 'Week ' + wkNo(pc.t), awShort(pc.t)), T('Members', ms.length || '—', ms.length ? ms.map(function (m) { return m.me ? 'you' : m.n; }).slice(0, 4).join(', ') : '')], f: 'First full tank: ' + awDate(pc.t0)};
   }
-  return {t: [T('Earned', et ? awShort(et) : 'Yes')], f: ''};
+  return {t: [T('Earned', et ? awShort(et) : 'Yes')], f: x.lim ? 'Limited edition.' : ''};
+}
+var FINN = ['Steel', 'Chrome', 'Gold', 'Enamel', 'Obsidian'];
+/* when a level was really reached, worked out from the log where we can */
+function awWhen(b) {
+  var s = E.slice().sort(asc), hit = function (f) { var k = 0; for (var i = 0; i < s.length; i++) if (f(s[i]) && ++k >= b.th) return s[i].t; return 0; };
+  if (b.stat === 'n') return hit(function () { return true; });
+  if (b.stat === 'loads') return hit(function (x) { return x.rel; });
+  if (b.stat === 'tens') return hit(function (x) { return x.rate === 10; });
+  if (b.stat === 'night') return hit(function (x) { var h = new Date(x.t - x.dur * 60000).getHours(); return h >= 22 || h < 5; });
+  if (b.stat === 'hours') { var m = 0; for (var i = 0; i < s.length; i++) { m += s[i].dur || 0; if (m >= b.th * 60) return s[i].t; } return 0; }
+  if (b.stat === 'days') { var d = {}, n = 0; for (var j = 0; j < s.length; j++) { var k = dstart(s[j].t); if (!d[k]) { d[k] = 1; if (++n >= b.th) return s[j].t; } } return 0; }
+  if (b.stat === 'dw') { var w = (G.du || []).filter(function (q) { return q.done && q.res === 'w'; }).sort(function (a, c) { return a.b - c.b; }); return w[b.th - 1] ? w[b.th - 1].b : 0; }
+  return 0;
 }
 function awJoined() { try { var j = CLOUD && CUSER ? CUSER.created_at : (ACC && ACC[uid] ? ACC[uid].created : 0); return j ? new Date(j).getTime() : 0; } catch (e) { return 0; } }
 function awMount() {
   var A = window.AW3D, x = AWCUR; if (!A || !x) return;
   if (AWV) { AWV.dispose(); AWV = null; }
   $('awStage').innerHTML = '';
-  var when = x.p ? awDate(x.p.t) : G.awt && G.awt[x.id] ? awDate(G.awt[x.id]) : '';
-  AWV = A.viewer($('awStage'), x.des, {name: x.name, sub: x.wk, locked: !x.on, back: [x.n.toUpperCase(), x.id === 'pd' ? 'WIN NO. ' + x.p.c : x.id === 'pc' ? 'TANK NO. ' + x.p.c : (x.on ? 'EARNED' : 'LOCKED'), when.toUpperCase(), '@' + (P.name || 'CREAMER').toUpperCase()]});
+  var when = x.p ? awDate(x.p.t) : x.t ? awDate(x.t) : G.awt && G.awt[x.id] ? awDate(G.awt[x.id]) : '';
+  var back = [x.n.toUpperCase(), x.on ? 'EARNED' : 'LOCKED', when.toUpperCase(), '@' + (P.name || 'CREAMER').toUpperCase()];
+  if (x.on && x.b && (x.b.fam === 'puzzle' || x.b.fam === 'cup')) { var pc = paList('c')[0]; if (pc && pc.i && pc.i.names) back.splice(2, 0, pc.n.toUpperCase(), pc.i.names.slice(0, 6).join(' · ').toUpperCase()); }
+  if (x.on && x.b && x.b.sec) back[1] = 'YOU FOUND IT';
+  AWV = A.viewer($('awStage'), x.des, {name: x.name, sub: x.wk, locked: !x.on, back: back});
 }
 function awOpen(key, isNew) {
   var x = awItem(key); if (!x) return;
@@ -6064,7 +6190,7 @@ function awOpen(key, isNew) {
   $('awF').textContent = st.f || ''; $('awF').hidden = !st.f;
   var b = x.b, can = b && x.on && !G.claimed['b:' + b.id] && b.r;
   $('awCl').innerHTML = '';
-  $('awHint').textContent = window.AW3D ? 'Drag to spin · tap to flip' : 'Loading the 3D view…';
+  $('awHint').textContent = window.AW3D ? 'Drag to spin · tap it' : 'Loading the 3D view…';
   if (!window.AW3D && window.AW3Dload) AW3Dload().catch(function () { $('awHint').textContent = 'The 3D view could not load. Check your connection.'; });
   $('awOv').hidden = false; document.documentElement.classList.add('awlock');
   if (isNew) buzz([20, 40, 30, 40, 60]);
@@ -6137,7 +6263,7 @@ function peDraw() {
   $('pePick').innerHTML = L.length ? L.map(function (x) {
     var i = PE.pin.indexOf(x.key), k = awKey(x), src = AWC[k];
     return '<button type="button" class="pep' + (i >= 0 ? ' on' : '') + '" data-pk="' + esc(x.key) + '" aria-pressed="' + (i >= 0) + '"><span class="awi" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span><span>' + esc(x.n) + '</span>' + (i >= 0 ? '<i>' + (i + 1) + '</i>' : '') + '</button>';
-  }).join('') : '<p class="note">No awards yet. Your first session earns First Drop.</p>';
+  }).join('') : '<p class="note">No awards yet. Your first session earns one.</p>';
   pePrev(); setTimeout(awThumbs, 30);
 }
 function pePrev() {
@@ -6699,7 +6825,9 @@ crewCheck = function () {
     if (!CLOUD && !c.done && (s.full || s.over)) cxDemoEdit(c.id, function (d) { d.done = Date.now(); d.filled = s.full; });
     if (s.full && !G.crdone[key]) {
       G.crdone[key] = 1; G.crw = (G.crw || 0) + 1; G.pas = G.pas || {}; G.pas.init = 1; saveG(); hit = true;
-      paAdd('c', c.name || 'Your crew', Date.now(), {goal: c.goal, unit: c.unit});
+      var mine = cxMine(c), ins = cxIn(c), top = ins.every(function (m) { return m.me || m.c == null || m.c <= mine; });
+      if (top) G.crtop = (G.crtop || 0) + 1;
+      paAdd('c', c.name || 'Your crew', Date.now(), {goal: c.goal, unit: c.unit, names: ins.map(function (m) { return m.me ? (P.name || 'you') : m.n; }).filter(Boolean)});
       notify({id: 'crew:' + key, title: 'Crew tank is full!', text: c.name + ' hit ' + cxFmt(c.goal, c.unit) + ' ' + cxUnitTxt(c.unit, c.goal) + '. Everyone gets the ' + c.name + ' award.', go: function () { lnOpenCrew(c.id); }});
     }
   });
@@ -7492,7 +7620,9 @@ function fpAwards(n, u) {
   if (u.priv) return [];
   var inf = FINFO[n] || {}, c = ctxOf(u.entries || []);
   c.dw = inf.dw || 0; c.crw = inf.ft || 0; c.og = !!(inf.joined && inf.joined < Date.UTC(2027, 0, 1));
-  return BADGES.filter(function (b) { try { return b.f(c); } catch (e) { return false; } });
+  var top = {};
+  BADGES.forEach(function (b) { if (b.own && b.fam !== 'tags' && b.fam !== 'puzzle') return; try { if (b.f(c) && (!top[b.fam] || b.sec || top[b.fam].tier < b.tier)) top[b.sec ? b.id : b.fam] = b; } catch (e) {} });
+  return Object.keys(top).map(function (k) { return top[k]; });
 }
 var FV = {};
 (function () {
@@ -7561,7 +7691,7 @@ function fpSheetRender() {
   } else {
     var aw = fpAwards(n, u), ps = (u.pins || []).filter(function (p) { return p && p.des; }).slice(0, 6);
     h += '<div class="fpshk">' + esc(dn) + '’s rewards</div>';
-    if (aw.length) h += '<div class="awg fpawg">' + aw.map(function (b) { var k = awKey({des: b.des}); return '<div class="awt"><span class="awi" data-k="' + esc(k) + '">' + (AWC[k] ? '<img alt="" src="' + AWC[k] + '">' : '') + '</span><b>' + esc(b.n) + '</b></div>'; }).join('') + '</div>';
+    if (aw.length) h += '<div class="awg fpawg">' + aw.map(function (b) { var k = awKey({des: b.des, name: b.sec ? b.n.toUpperCase() : undefined}); return '<div class="awt"><span class="awi" data-k="' + esc(k) + '">' + (AWC[k] ? '<img alt="" src="' + AWC[k] + '">' : '') + '</span><b>' + esc(b.n) + '</b></div>'; }).join('') + '</div>';
     if (inf.dw || inf.ft) h += '<p class="fpawn">' + (inf.dw ? inf.dw + (inf.dw === 1 ? ' duel won' : ' duels won') : '') + (inf.dw && inf.ft ? ' · ' : '') + (inf.ft ? inf.ft + (inf.ft === 1 ? ' crew tank filled' : ' crew tanks filled') : '') + '</p>';
     if (ps.length) h += '<div class="fpshk sm">Showcase</div><div class="awg fpawg">' + ps.map(function (p) { var x = {des: p.des, name: p.name || undefined, wk: p.sub || undefined}, k = awKey(x); return '<div class="awt"><span class="awi" data-k="' + esc(k) + '">' + (AWC[k] ? '<img alt="" src="' + AWC[k] + '">' : '') + '</span><b>' + esc(p.n || '') + '</b></div>'; }).join('') + '</div>';
     if (!aw.length && !ps.length) h += '<p class="fpawn">' + (u.priv ? esc(fn(n)) + ' keeps their stats private.' : 'No awards yet.') + '</p>';
@@ -7659,7 +7789,7 @@ function fzSync() { if (!uid || !G) return; var st = curStreak(E), got = Math.fl
 var RWV = 'rw';
 function rwNewest() {
   var L = awItems().filter(function (x) { return x.on; }), best = null, bt = 0;
-  L.forEach(function (x) { var t = x.p ? x.p.t : (G.awt && G.awt[x.id]) || 0; if (t >= bt) { bt = t; best = x; } });
+  L.forEach(function (x) { var t = x.p ? x.p.t : x.t || (G.awt && G.awt[x.id]) || 0; if (t >= bt) { bt = t; best = x; } });
   return best ? {x: best, t: bt} : null;
 }
 function lkSw(it) {
@@ -7675,7 +7805,7 @@ function renderRewards() {
   var L = awItems(), got = L.filter(function (x) { return x.on; }).length, tot = L.length, nb = rwNewest();
   var h = '<div class="rwhd"><span class="v3big">REWARDS</span><button type="button" class="lkb" data-rw="lk">' + v3i('locker', 22) + 'Locker' + (nNew ? '<span class="bdg">' + nNew + '</span>' : '') + '</button></div>';
   if (nb) { var k = awKey(nb.x), src = AWC[k]; h += '<button type="button" class="v3hero rwnew awt" data-aw="' + esc(nb.x.key) + '"><span class="awi" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span><span><span class="v3k">Newest</span><span class="v3big" style="display:block;margin-top:2px">' + esc(nb.x.n.toUpperCase()) + '</span><small>' + esc(nb.x.d || '') + (nb.t ? ' · ' + fmtDate(nb.t) : '') + '</small><em>Tap to spin it</em></span></button>'; }
-  else h += '<div class="v3hero" style="padding:18px;text-align:center"><span class="v3big" style="font-size:28px">YOUR FIRST AWARD IS ONE SESSION AWAY</span><p class="v3note" style="margin-top:6px">Log a session to earn First Drop.</p></div>';
+  else h += '<div class="v3hero" style="padding:18px;text-align:center"><span class="v3big" style="font-size:28px">YOUR FIRST AWARD IS ONE SESSION AWAY</span><p class="v3note" style="margin-top:6px">Log a session to earn your first award.</p></div>';
   h += '<div class="rwpr"><span class="v3cbar"><span><i style="width:' + Math.round(got / Math.max(1, tot) * 100) + '%"></i></span></span><span class="rwct">' + got + ' of ' + tot + ' earned</span></div>';
   h += '<div class="awcase">' + awCase() + '</div>';
   el.innerHTML = h;
@@ -8116,7 +8246,7 @@ function ldTank(lv, w, h, liq, top) { return '<span class="ldtk"' + (liq ? ' sty
     '<div class="ldlines">' + ldLine('users', 'Up to 30 people, up to 3 tanks at a time') + ldLine('target', 'Goal in loads, sessions or minutes') + ldLine('cal', 'Optional deadline') + '</div></section>';
   /* 05 awards */
   h += '<section class="lds ldaw">' + ldHead('05', 'Awards', 'Medals you can spin.', 'Every award is a 3D medal in chrome and enamel. Drag to spin it, tap to flip it and read the engraving on the back. Limited editions appear on special dates.') +
-    '<div class="ldawg">' + [['ten', 'Perfect 10', {}], ['pduel', 'Beat Dex', {name: 'DEX'}], ['pcrew', 'The Night Shift', {name: 'NIGHT SHIFT', sub: 'WK 48'}], ['og', 'Founder', {}]].map(function (a, i) { return '<div class="ldawc"><span class="ldawi" data-ldaw="' + i + '"></span><b>' + a[1] + '</b></div>'; }).join('') + '</div></section>';
+    '<div class="ldawg">' + [['droplet.4.500', '500 loads', {}], ['ring.3.10', '10 wins vs Dex', {name: 'DEX'}], ['puzzle.2.10', '10 crew tanks', {}], ['tk.og', 'Founder', {}]].map(function (a, i) { return '<div class="ldawc"><span class="ldawi" data-ldaw="' + i + '"></span><b>' + a[1] + '</b></div>'; }).join('') + '</div></section>';
   /* 06 stats */
   var wk = [2, 1, 3, 0, 2, 4, 2], mx = 4, hrs = [0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 1, 1, 0, 0, 1, 1, 2, 2, 3, 4, 6, 7, 5];
   h += '<section class="lds">' + ldHead('06', 'Stats', 'Your numbers, read clearly.', 'Week, month, year or all time. Activity, streaks, the hours and weekdays you log most, ratings and your records, in one place.') +
@@ -8162,7 +8292,7 @@ function ldTank(lv, w, h, liq, top) { return '<span class="ldtk"' + (liq ? ' sty
     Array.prototype.forEach.call(secs, function (s) { io.observe(s); });
   } else Array.prototype.forEach.call(secs, function (s) { s.classList.add('in'); });
   /* real 3D awards, rendered when the section comes into view */
-  var AWD = [['ten', {}], ['pduel', {name: 'DEX'}], ['pcrew', {name: 'NIGHT SHIFT', sub: 'WK 48'}], ['og', {}]], awGo = false;
+  var AWD = [['droplet.4.500', {}], ['ring.3.10', {name: 'DEX'}], ['puzzle.2.10', {}], ['tk.og', {}]], awGo = false;
   function ldAwards() {
     if (awGo) return; awGo = true;
     var run = function () { var i = 0; (function nx() { if (i >= AWD.length) return; var a = AWD[i], el = wrap.querySelector('[data-ldaw="' + i + '"]'); i++;

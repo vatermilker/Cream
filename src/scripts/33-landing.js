@@ -50,7 +50,7 @@ function ldTank(lv, w, h, liq, top) { return '<span class="ldtk"' + (liq ? ' sty
     '<div class="ldlines">' + ldLine('users', 'Up to 30 people, up to 3 tanks at a time') + ldLine('target', 'Goal in loads, sessions or minutes') + ldLine('cal', 'Optional deadline') + '</div></section>';
   /* 05 awards */
   h += '<section class="lds ldaw">' + ldHead('05', 'Awards', 'Medals you can spin.', 'Every award is a 3D medal in chrome and enamel. Drag to spin it, tap to flip it and read the engraving on the back. Limited editions appear on special dates.') +
-    '<div class="ldawg">' + [['ten', 'Perfect 10', {}], ['pduel', 'Beat Dex', {name: 'DEX'}], ['pcrew', 'The Night Shift', {name: 'NIGHT SHIFT', sub: 'WK 48'}], ['og', 'Founder', {}]].map(function (a, i) { return '<div class="ldawc"><span class="ldawi" data-ldaw="' + i + '"></span><b>' + a[1] + '</b></div>'; }).join('') + '</div></section>';
+    '<div class="ldawg">' + [['droplet.4.500', '500 loads', {}], ['ring.3.10', '10 wins vs Dex', {name: 'DEX'}], ['puzzle.2.10', '10 crew tanks', {}], ['tk.og', 'Founder', {}]].map(function (a, i) { return '<div class="ldawc"><span class="ldawi" data-ldaw="' + i + '"></span><b>' + a[1] + '</b></div>'; }).join('') + '</div></section>';
   /* 06 stats */
   var wk = [2, 1, 3, 0, 2, 4, 2], mx = 4, hrs = [0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 1, 1, 0, 0, 1, 1, 2, 2, 3, 4, 6, 7, 5];
   h += '<section class="lds">' + ldHead('06', 'Stats', 'Your numbers, read clearly.', 'Week, month, year or all time. Activity, streaks, the hours and weekdays you log most, ratings and your records, in one place.') +
@@ -96,7 +96,7 @@ function ldTank(lv, w, h, liq, top) { return '<span class="ldtk"' + (liq ? ' sty
     Array.prototype.forEach.call(secs, function (s) { io.observe(s); });
   } else Array.prototype.forEach.call(secs, function (s) { s.classList.add('in'); });
   /* real 3D awards, rendered when the section comes into view */
-  var AWD = [['ten', {}], ['pduel', {name: 'DEX'}], ['pcrew', {name: 'NIGHT SHIFT', sub: 'WK 48'}], ['og', {}]], awGo = false;
+  var AWD = [['droplet.4.500', {}], ['ring.3.10', {name: 'DEX'}], ['puzzle.2.10', {}], ['tk.og', {}]], awGo = false;
   function ldAwards() {
     if (awGo) return; awGo = true;
     var run = function () { var i = 0; (function nx() { if (i >= AWD.length) return; var a = AWD[i], el = wrap.querySelector('[data-ldaw="' + i + '"]'); i++;

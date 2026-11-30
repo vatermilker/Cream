@@ -34,7 +34,7 @@ function fzSync() { if (!uid || !G) return; var st = curStreak(E), got = Math.fl
 var RWV = 'rw';
 function rwNewest() {
   var L = awItems().filter(function (x) { return x.on; }), best = null, bt = 0;
-  L.forEach(function (x) { var t = x.p ? x.p.t : (G.awt && G.awt[x.id]) || 0; if (t >= bt) { bt = t; best = x; } });
+  L.forEach(function (x) { var t = x.p ? x.p.t : x.t || (G.awt && G.awt[x.id]) || 0; if (t >= bt) { bt = t; best = x; } });
   return best ? {x: best, t: bt} : null;
 }
 function lkSw(it) {
@@ -50,7 +50,7 @@ function renderRewards() {
   var L = awItems(), got = L.filter(function (x) { return x.on; }).length, tot = L.length, nb = rwNewest();
   var h = '<div class="rwhd"><span class="v3big">REWARDS</span><button type="button" class="lkb" data-rw="lk">' + v3i('locker', 22) + 'Locker' + (nNew ? '<span class="bdg">' + nNew + '</span>' : '') + '</button></div>';
   if (nb) { var k = awKey(nb.x), src = AWC[k]; h += '<button type="button" class="v3hero rwnew awt" data-aw="' + esc(nb.x.key) + '"><span class="awi" data-k="' + esc(k) + '">' + (src ? '<img alt="" src="' + src + '">' : '') + '</span><span><span class="v3k">Newest</span><span class="v3big" style="display:block;margin-top:2px">' + esc(nb.x.n.toUpperCase()) + '</span><small>' + esc(nb.x.d || '') + (nb.t ? ' · ' + fmtDate(nb.t) : '') + '</small><em>Tap to spin it</em></span></button>'; }
-  else h += '<div class="v3hero" style="padding:18px;text-align:center"><span class="v3big" style="font-size:28px">YOUR FIRST AWARD IS ONE SESSION AWAY</span><p class="v3note" style="margin-top:6px">Log a session to earn First Drop.</p></div>';
+  else h += '<div class="v3hero" style="padding:18px;text-align:center"><span class="v3big" style="font-size:28px">YOUR FIRST AWARD IS ONE SESSION AWAY</span><p class="v3note" style="margin-top:6px">Log a session to earn your first award.</p></div>';
   h += '<div class="rwpr"><span class="v3cbar"><span><i style="width:' + Math.round(got / Math.max(1, tot) * 100) + '%"></i></span></span><span class="rwct">' + got + ' of ' + tot + ' earned</span></div>';
   h += '<div class="awcase">' + awCase() + '</div>';
   el.innerHTML = h;
