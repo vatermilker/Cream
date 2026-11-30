@@ -109,3 +109,27 @@ html[data-theme] .fpsh .fpcancel{width:100%;height:52px!important;min-height:0!i
 .fpsh .fpawn{margin:10px 4px;font:600 15px "Barlow Condensed",sans-serif;color:#b9b9c7}
 @media (min-width:960px){.fpsh{align-items:center}.fpshc{border-radius:28px;border:1px solid rgba(255,255,255,.14)}}
 @media (prefers-reduced-motion:reduce){.fpshc,.fpshbg{animation:none}.fp1 .fplp i{animation:none}}
+
+/* ===================== favorites ===================== */
+#fDetail .fhead{gap:8px}
+#fDetail #fBack{margin-right:auto}
+html[data-theme] #fDetail #fStar svg{width:20px;height:20px;fill:none;stroke:#f4f4f7;stroke-width:1.8}
+html[data-theme] #fDetail #fStar[aria-pressed="true"]{border-color:rgba(255,107,136,.6)!important;background:linear-gradient(180deg,#3a0d1a,#1a0a10)!important}
+html[data-theme] #fDetail #fStar[aria-pressed="true"] svg{fill:#ff3d64;stroke:#ff3d64}
+.fnofav{display:flex!important;align-items:center;gap:10px;padding:14px 16px!important;margin:0!important;border-radius:18px;border:1px dashed #34343f;color:#9a9aa8;font:600 15px "Barlow Condensed",sans-serif}
+.fnofav svg{width:18px;height:18px;flex:none;fill:none;stroke:#b9bdc5;stroke-width:1.8}
+.frside{display:flex;flex-direction:column;gap:10px}
+.frall{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#18181f,#0f0f14);border:1px solid #2a2a33;border-top-color:rgba(255,255,255,.16)}
+.frall .frrow{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;border-top:1px solid rgba(255,255,255,.06);cursor:pointer}
+.frall .frrow:first-child{border-top:0}
+.frall .frrow .av{width:38px!important;height:38px!important;font-size:16px!important;flex:none;box-shadow:0 0 0 1.5px #b9bdc5}
+.frall .fart{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.frall .fart b{font:700 17px "Barlow Condensed",sans-serif;color:#f4f4f7;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frall .fart small{font:600 14px "Barlow Condensed",sans-serif;color:#8e8e9c}
+.frall .fart .ftag{margin-top:4px}
+html[data-theme] .frall .fav{width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border-radius:12px!important;border:1px solid #34343f!important;background:transparent!important;display:grid;place-items:center;box-shadow:none!important;flex:none}
+.frall .fav svg{width:20px;height:20px;fill:none;stroke:#9a9aa8;stroke-width:1.8}
+@media (min-width:960px){
+  #frE>.frside{grid-column:2!important;grid-row:2 / span 8!important}
+  #frE>.fnofav{grid-column:1 / -1}
+}

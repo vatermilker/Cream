@@ -201,6 +201,17 @@ async def main():
         check(await pg.evaluate("F.indexOf('quiet_fox')<0 && !!(S.blocked||{}).quiet_fox && !openF"), 'block asks twice, then removes them')
         check(not errs, 'no page errors on the friend page ' + '; '.join(errs)); await pg.close()
 
+        print('favorites')
+        pg, errs = await page(b)
+        await signup(pg)
+        await pg.evaluate("goTab('friends')"); await pg.wait_for_timeout(400)
+        check(await pg.evaluate("F.every(isFav)"), 'first friends become favorites automatically')
+        await pg.evaluate("favSet('quiet_fox', false)"); await pg.wait_for_timeout(300)
+        check(await pg.evaluate("![...document.querySelectorAll('#frE .fst')].some(x=>x.dataset.open==='quiet_fox') && ![...document.querySelectorAll('#frE .flr')].some(x=>x.dataset.open==='quiet_fox') && !!document.querySelector('#frE .frall [data-open=quiet_fox]')"), 'a non-favorite leaves the circles and leaderboard and shows under All friends')
+        await pg.evaluate("document.querySelector('#frE [data-fav=quiet_fox]').click()"); await pg.wait_for_timeout(300)
+        check(await pg.evaluate("isFav('quiet_fox') && !document.querySelector('#frE .frall')"), 'the star brings them back')
+        check(not errs, 'no page errors with favorites ' + '; '.join(errs)); await pg.close()
+
         print('first visit')
         pg, errs = await page(b)
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html'); await pg.wait_for_timeout(3600)

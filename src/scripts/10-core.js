@@ -2933,15 +2933,37 @@ function frLB(list) {
     return '<div class="flr' + (r.me ? ' me' : '') + '"' + (r.me ? '' : ' data-open="' + esc(r.n) + '" role="button" tabindex="0"') + '><span class="flk">' + (r.priv ? '' : rk) + '</span>' + tk + '<span class="flt"><b>' + nm + (un ? ' <small>' + un + '</small>' : '') + '</b><small>' + esc(sub) + '</small>' + tag + '</span>' + nb + '</div>';
   }).join('') + '</div>';
 }
+/* favorites: only you see them. New friends become favorites until you have 10; after that you star them yourself */
+function favSync() {
+  S.fav = S.fav || {}; S.favSeen = S.favSeen || {}; var ch = false;
+  F.forEach(function (n) {
+    if (S.favSeen[n]) return; S.favSeen[n] = 1; ch = true;
+    if (F.filter(function (x) { return S.fav[x]; }).length < 10) S.fav[n] = 1;
+  });
+  if (ch) saveS();
+}
+function isFav(n) { return !!(S.fav && S.fav[n]); }
+function favSet(n, on) { favSync(); if (on) S.fav[n] = 1; else delete S.fav[n]; saveS(); FRE_K = ''; render(); if (openF) renderFriendView(); toast(on ? frName(n) + ' added to favorites.' : frName(n) + ' removed from favorites.'); }
+function frAll(list) {
+  if (!list.length) return '';
+  var dl = CLOUD ? DUELING : DUELING_DEMO, inDuel = {}; (G.du || []).forEach(function (d) { if (!d.done && !d.pend) inDuel[d.f] = 1; });
+  return '<div class="fsec"><span>All friends</span><small>' + list.length + '</small></div><div class="frall">' + list.map(function (f) {
+    var u = f.u, ok = u && !u.priv, l = ok ? lastOf((u.entries || []).filter(function (x) { return x.rel; })) : null, duel = inDuel[f.n] || dl[f.n];
+    return '<div class="frrow" data-open="' + esc(f.n) + '" role="button" tabindex="0">' + avatar(f.n) + '<span class="fart"><b>' + esc(frName(f.n)) + '</b><small>' + (l ? 'Last one ' + agoS(l.t) + ' ago' : u && u.priv ? 'Keeps stats private' : 'Nothing logged yet') + '</small>' + (duel ? '<span class="ftag duel"><i></i>In a duel</span>' : '') + '</span>' +
+      '<button type="button" class="fav" data-fav="' + esc(f.n) + '" aria-pressed="false" aria-label="Add ' + esc(frName(f.n)) + ' to favorites">' + v3i('star', 20) + '</button></div>';
+  }).join('') + '</div>';
+}
 function frE() {
   var box = $('frE'); if (!box || !uid || !G) return;
+  favSync();
   var list = friendSort(), du = (G.du || []).filter(function (d) { return !d.done; }), act = du.filter(function (d) { return !d.pend; }), pend = du.filter(function (d) { return d.pend; });
   var key = [FRSEG, F.join(','), JSON.stringify(du.map(function (d) { var v = d.pend ? 0 : frDuelVals(d); return [d.cid || d.id, d.pend, v.me, v.th, Math.floor((v.lm || 0) * 50), Math.floor((v.lt || 0) * 50)]; })), list.map(function (f) { var u = f.u; return f.n + (u && !u.priv ? (u.entries || []).length + ':' + Math.floor(tankOf(u.entries, u.th) * 30) : 'p'); }).join(','), E.length, Math.floor(tankOf(E) * 30), $('ctCr').textContent, $('ctCrS').textContent, P.dname || ''].join('|');
-  key += '|' + lnKey() + '|' + Object.keys(DUELING).join(','); if (key === FRE_K) return; FRE_K = key;
+  key += '|' + lnKey() + '|' + Object.keys(DUELING).join(',') + '|' + Object.keys(S.fav || {}).join(','); if (key === FRE_K) return; FRE_K = key;
   if (!list.length) { box.innerHTML = ''; return; }
-  var h = frStories(list);
+  var fav = list.filter(function (f) { return isFav(f.n); }), rest = list.filter(function (f) { return !isFav(f.n); });
+  var h = fav.length ? frStories(fav) : '<div class="fsto fnofav">' + v3i('star', 18) + '<span>Star a friend to pin them here and on the leaderboard.</span></div>';
   h += lnSection(act, pend);
-  h += '<div class="fsec"><span>Leaderboard</span><small>Tap a friend to open</small></div>' + frLB(list);
+  h += '<div class="frside"><div class="fsec"><span>Leaderboard</span><small>You and your favorites</small></div>' + frLB(fav) + frAll(rest) + '</div>';
   box.innerHTML = h;
 }
 (function () {
@@ -2961,9 +2983,10 @@ $('frE').addEventListener('click', function (e) {
     else if (dc) { MINEC[dc] = 1; sb.rpc('cancel_duel', {duel_id: +dc}).then(done); }
     return;
   }
+  if ((b = t.closest('[data-fav]'))) { favSet(b.getAttribute('data-fav'), !isFav(b.getAttribute('data-fav'))); return; }
   if ((b = t.closest('[data-open]'))) { openF = b.getAttribute('data-open'); fMoreOn = false; fAllOn = false; renderFriendView(); window.scrollTo(0, 0); }
 });
-$('frE').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('data-open') && e.target.classList.contains('flr')) { e.preventDefault(); e.target.click(); } });
+$('frE').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('data-open') && (e.target.classList.contains('flr') || e.target.classList.contains('frrow'))) { e.preventDefault(); e.target.click(); } });
 setInterval(function () {
   if ($('friendsView').hidden) return;
   var els = document.querySelectorAll('#frE [data-end]'), now = Date.now();

@@ -2863,6 +2863,30 @@ html[data-theme] .fpsh .fpcancel{width:100%;height:52px!important;min-height:0!i
 .fpsh .fpawn{margin:10px 4px;font:600 15px "Barlow Condensed",sans-serif;color:#b9b9c7}
 @media (min-width:960px){.fpsh{align-items:center}.fpshc{border-radius:28px;border:1px solid rgba(255,255,255,.14)}}
 @media (prefers-reduced-motion:reduce){.fpshc,.fpshbg{animation:none}.fp1 .fplp i{animation:none}}
+
+/* ===================== favorites ===================== */
+#fDetail .fhead{gap:8px}
+#fDetail #fBack{margin-right:auto}
+html[data-theme] #fDetail #fStar svg{width:20px;height:20px;fill:none;stroke:#f4f4f7;stroke-width:1.8}
+html[data-theme] #fDetail #fStar[aria-pressed="true"]{border-color:rgba(255,107,136,.6)!important;background:linear-gradient(180deg,#3a0d1a,#1a0a10)!important}
+html[data-theme] #fDetail #fStar[aria-pressed="true"] svg{fill:#ff3d64;stroke:#ff3d64}
+.fnofav{display:flex!important;align-items:center;gap:10px;padding:14px 16px!important;margin:0!important;border-radius:18px;border:1px dashed #34343f;color:#9a9aa8;font:600 15px "Barlow Condensed",sans-serif}
+.fnofav svg{width:18px;height:18px;flex:none;fill:none;stroke:#b9bdc5;stroke-width:1.8}
+.frside{display:flex;flex-direction:column;gap:10px}
+.frall{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#18181f,#0f0f14);border:1px solid #2a2a33;border-top-color:rgba(255,255,255,.16)}
+.frall .frrow{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;border-top:1px solid rgba(255,255,255,.06);cursor:pointer}
+.frall .frrow:first-child{border-top:0}
+.frall .frrow .av{width:38px!important;height:38px!important;font-size:16px!important;flex:none;box-shadow:0 0 0 1.5px #b9bdc5}
+.frall .fart{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.frall .fart b{font:700 17px "Barlow Condensed",sans-serif;color:#f4f4f7;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frall .fart small{font:600 14px "Barlow Condensed",sans-serif;color:#8e8e9c}
+.frall .fart .ftag{margin-top:4px}
+html[data-theme] .frall .fav{width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border-radius:12px!important;border:1px solid #34343f!important;background:transparent!important;display:grid;place-items:center;box-shadow:none!important;flex:none}
+.frall .fav svg{width:20px;height:20px;fill:none;stroke:#9a9aa8;stroke-width:1.8}
+@media (min-width:960px){
+  #frE>.frside{grid-column:2!important;grid-row:2 / span 8!important}
+  #frE>.fnofav{grid-column:1 / -1}
+}
 </style>
 </head>
 <body>
@@ -6221,15 +6245,37 @@ function frLB(list) {
     return '<div class="flr' + (r.me ? ' me' : '') + '"' + (r.me ? '' : ' data-open="' + esc(r.n) + '" role="button" tabindex="0"') + '><span class="flk">' + (r.priv ? '' : rk) + '</span>' + tk + '<span class="flt"><b>' + nm + (un ? ' <small>' + un + '</small>' : '') + '</b><small>' + esc(sub) + '</small>' + tag + '</span>' + nb + '</div>';
   }).join('') + '</div>';
 }
+/* favorites: only you see them. New friends become favorites until you have 10; after that you star them yourself */
+function favSync() {
+  S.fav = S.fav || {}; S.favSeen = S.favSeen || {}; var ch = false;
+  F.forEach(function (n) {
+    if (S.favSeen[n]) return; S.favSeen[n] = 1; ch = true;
+    if (F.filter(function (x) { return S.fav[x]; }).length < 10) S.fav[n] = 1;
+  });
+  if (ch) saveS();
+}
+function isFav(n) { return !!(S.fav && S.fav[n]); }
+function favSet(n, on) { favSync(); if (on) S.fav[n] = 1; else delete S.fav[n]; saveS(); FRE_K = ''; render(); if (openF) renderFriendView(); toast(on ? frName(n) + ' added to favorites.' : frName(n) + ' removed from favorites.'); }
+function frAll(list) {
+  if (!list.length) return '';
+  var dl = CLOUD ? DUELING : DUELING_DEMO, inDuel = {}; (G.du || []).forEach(function (d) { if (!d.done && !d.pend) inDuel[d.f] = 1; });
+  return '<div class="fsec"><span>All friends</span><small>' + list.length + '</small></div><div class="frall">' + list.map(function (f) {
+    var u = f.u, ok = u && !u.priv, l = ok ? lastOf((u.entries || []).filter(function (x) { return x.rel; })) : null, duel = inDuel[f.n] || dl[f.n];
+    return '<div class="frrow" data-open="' + esc(f.n) + '" role="button" tabindex="0">' + avatar(f.n) + '<span class="fart"><b>' + esc(frName(f.n)) + '</b><small>' + (l ? 'Last one ' + agoS(l.t) + ' ago' : u && u.priv ? 'Keeps stats private' : 'Nothing logged yet') + '</small>' + (duel ? '<span class="ftag duel"><i></i>In a duel</span>' : '') + '</span>' +
+      '<button type="button" class="fav" data-fav="' + esc(f.n) + '" aria-pressed="false" aria-label="Add ' + esc(frName(f.n)) + ' to favorites">' + v3i('star', 20) + '</button></div>';
+  }).join('') + '</div>';
+}
 function frE() {
   var box = $('frE'); if (!box || !uid || !G) return;
+  favSync();
   var list = friendSort(), du = (G.du || []).filter(function (d) { return !d.done; }), act = du.filter(function (d) { return !d.pend; }), pend = du.filter(function (d) { return d.pend; });
   var key = [FRSEG, F.join(','), JSON.stringify(du.map(function (d) { var v = d.pend ? 0 : frDuelVals(d); return [d.cid || d.id, d.pend, v.me, v.th, Math.floor((v.lm || 0) * 50), Math.floor((v.lt || 0) * 50)]; })), list.map(function (f) { var u = f.u; return f.n + (u && !u.priv ? (u.entries || []).length + ':' + Math.floor(tankOf(u.entries, u.th) * 30) : 'p'); }).join(','), E.length, Math.floor(tankOf(E) * 30), $('ctCr').textContent, $('ctCrS').textContent, P.dname || ''].join('|');
-  key += '|' + lnKey() + '|' + Object.keys(DUELING).join(','); if (key === FRE_K) return; FRE_K = key;
+  key += '|' + lnKey() + '|' + Object.keys(DUELING).join(',') + '|' + Object.keys(S.fav || {}).join(','); if (key === FRE_K) return; FRE_K = key;
   if (!list.length) { box.innerHTML = ''; return; }
-  var h = frStories(list);
+  var fav = list.filter(function (f) { return isFav(f.n); }), rest = list.filter(function (f) { return !isFav(f.n); });
+  var h = fav.length ? frStories(fav) : '<div class="fsto fnofav">' + v3i('star', 18) + '<span>Star a friend to pin them here and on the leaderboard.</span></div>';
   h += lnSection(act, pend);
-  h += '<div class="fsec"><span>Leaderboard</span><small>Tap a friend to open</small></div>' + frLB(list);
+  h += '<div class="frside"><div class="fsec"><span>Leaderboard</span><small>You and your favorites</small></div>' + frLB(fav) + frAll(rest) + '</div>';
   box.innerHTML = h;
 }
 (function () {
@@ -6249,9 +6295,10 @@ $('frE').addEventListener('click', function (e) {
     else if (dc) { MINEC[dc] = 1; sb.rpc('cancel_duel', {duel_id: +dc}).then(done); }
     return;
   }
+  if ((b = t.closest('[data-fav]'))) { favSet(b.getAttribute('data-fav'), !isFav(b.getAttribute('data-fav'))); return; }
   if ((b = t.closest('[data-open]'))) { openF = b.getAttribute('data-open'); fMoreOn = false; fAllOn = false; renderFriendView(); window.scrollTo(0, 0); }
 });
-$('frE').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('data-open') && e.target.classList.contains('flr')) { e.preventDefault(); e.target.click(); } });
+$('frE').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('data-open') && (e.target.classList.contains('flr') || e.target.classList.contains('frrow'))) { e.preventDefault(); e.target.click(); } });
 setInterval(function () {
   if ($('friendsView').hidden) return;
   var els = document.querySelectorAll('#frE [data-end]'), now = Date.now();
@@ -7327,6 +7374,9 @@ var FV = {};
     if (openF && !$('fDetail').hidden) {
       var u = api.find(openF);
       if (u) { $('fBody').innerHTML = v3friendHtml(u); setTimeout(awThumbs, 30); }
+      var st = $('fStar');
+      if (!st) { st = document.createElement('button'); st.type = 'button'; st.id = 'fStar'; st.innerHTML = v3i('star', 20); $('fMore').parentNode.insertBefore(st, $('fMore')); st.addEventListener('click', function () { if (openF) favSet(openF, !isFav(openF)); }); }
+      favSync(); var on = isFav(openF); st.setAttribute('aria-pressed', on ? 'true' : 'false'); st.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites'); st.title = on ? 'Favorite' : 'Add to favorites';
     } else fpClose();
     return r;
   };
